@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marabunta Swimming Club — Sistem Laporan & Monitoring SPP Multi-Periode</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            deepsea: '#0f172a',
+            ocean: '#0284c7',
+            aqua: '#06b6d4',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Menyembunyikan scrollbar pada horizontal pill bar di HP agar bersih */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Tap target minimum 44px untuk kenyamanan sentuh di HP */
+    .touch-btn {
+      min-height: 44px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== HEADER & NAVIGASI PERIODE (RESPONSIVE MOBILE-FIRST) ==================== -->
+  <header class="bg-gradient-to-r from-[#0f172a] via-[#0c4a6e] to-[#0284c7] text-white shadow-lg sticky top-0 z-30 border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3">
+      <!-- Top Row: Club Branding & Primary Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Logo & Title -->
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#06b6d4] to-[#0284c7] flex items-center justify-center shadow-md shadow-cyan-950/50 border border-white/20 shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="5" r="2.2" />
+                <path d="M5 13l4.5-2.5 3.5 2 3.5-3.5 2.5 1.5" />
+                <path d="M2 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" />
+                <path d="M2 21c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white truncate">
+                  Marabunta Swimming Club
+                </h1>
+                <span id="headerActivePeriodBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-cyan-400/20 text-cyan-200 border border-cyan-400/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+                  <span>Desember 2026</span>
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-sm text-sky-200 mt-0.5 truncate">
+                Laporan, Rollover Bulanan & Rekap SPP Atlet
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Grid 2 kolom di HP agar mudah ditekan ibu jari, Flex di Desktop -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <button
+            id="btnOpenAddModal"
+            type="button"
+            class="touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#06b6d4] hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-950/30 transition active:scale-95 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Tambah Atlet</span>
+          </button>
+
+          <button
+            id="btnOpenRolloverModal"
+            type="button"
+            class="touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-emerald-950/30 transition active:scale-95 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <path d="M12 14v4"></path>
+              <path d="M10 16h4"></path>
+            </svg>
+            <span>Buka Bulan Baru</span>
+          </button>
+
+          <button
+            id="btnExportCSV"
+            type="button"
+            class="touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm backdrop-blur-xs transition active:scale-95 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Export CSV</span>
+          </button>
+
+          <button
+            id="btnOpenBackupModal"
+            type="button"
+            class="touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm backdrop-blur-xs transition active:scale-95 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+            <span>Backup / App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Period Selector & View Mode Switcher -->
+      <div class="pt-2.5 border-t border-white/15 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+        <!-- Period Dropdowns -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-sky-200 hidden sm:inline-flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Periode:
+          </span>
+
+          <select
+            id="selectPeriodMonth"
+            aria-label="Pilih Bulan"
+            class="flex-1 sm:flex-none min-h-[38px] rounded-xl bg-slate-900/75 border border-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
+          >
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12" selected>Desember</option>
+          </select>
+
+          <select
+            id="selectPeriodYear"
+            aria-label="Pilih Tahun"
+            class="min-h-[38px] rounded-xl bg-slate-900/75 border border-white/25 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-cyan-400 cursor-pointer"
+          >
+            <option value="2026" selected>2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+          </select>
+
+          <span id="periodStatusPill" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+            Arsip Aktif
+          </span>
+        </div>
+
+        <!-- View Mode Tabs: Full width 2-kolom di HP -->
+        <div class="grid grid-cols-2 md:inline-flex rounded-xl bg-slate-950/50 p-1 border border-white/15 w-full md:w-auto">
+          <button
+            id="tabViewMonthly"
+            type="button"
+            class="min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#06b6d4] text-slate-950 shadow-xs transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>Laporan Bulanan</span>
+          </button>
+
+          <button
+            id="tabViewYearly"
+            type="button"
+            class="min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 hover:text-white transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Rekap (<span id="tabYearLabel">2026</span>)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: LAPORAN BULANAN                                               -->
+    <!-- ===================================================================== -->
+    <div id="monthlyViewContainer" class="space-y-5 sm:space-y-6">
+      <!-- EMPTY PERIOD BANNER (Muncul saat memilih bulan yang belum dibuat) -->
+      <section id="emptyPeriodBanner" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border-2 border-dashed border-sky-300 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-[#0284c7] flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="12" y1="14" x2="12" y2="18"></line>
+            <line x1="10" y1="16" x2="14" y2="16"></line>
+          </svg>
+        </div>
+        <div class="max-w-xl mx-auto space-y-1.5">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            Data SPP Periode <span id="emptyPeriodName" class="text-[#0284c7]">Januari 2027</span> Belum Dibuat
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Anda dapat langsung menyalin seluruh daftar atlet aktif dari periode sebelumnya (Rollover Otomatis) dengan status di-reset menjadi <strong>BELUM LUNAS</strong> dan deteksi tunggakan otomatis, atau mulai dari daftar kosong.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            id="btnBannerRollover"
+            type="button"
+            class="touch-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-md transition active:scale-95 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <span>Salin Daftar Atlet dari Periode Sebelumnya (Rollover)</span>
+          </button>
+
+          <button
+            id="btnBannerCreateEmpty"
+            type="button"
+            class="touch-btn inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <span>Buat Periode Kosong</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ACTIVE PERIOD CONTENT -->
+      <div id="activePeriodContent" class="space-y-5 sm:space-y-6">
+        <!-- 1. DASHBOARD RINGKASAN EKSEKUTIF (KPI CARDS) -->
+        <section aria-label="Ringkasan Pembayaran SPP">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#0284c7]"></span>
+              Ringkasan Periode: <span id="kpiPeriodLabel" class="text-slate-800">Desember 2026</span>
+            </h2>
+            <span id="kpiScopeLabel" class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] text-xs font-bold">
+              Semua Kelas
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <!-- Card 1: Total Atlet -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200/80 hover:border-sky-300 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-slate-500">Total Atlet</p>
+                  <p id="kpiTotalAtlet" class="text-xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</p>
+                  <p id="kpiSubAtlet" class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">Atlet aktif & non-aktif</p>
+                </div>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Total Dana Terkumpul -->
+            <div class="bg-gradient-to-br from-[#0f172a] to-[#0369a1] text-white rounded-2xl p-3.5 sm:p-5 shadow-md">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-cyan-200">Dana Terkumpul</p>
+                  <p id="kpiTotalDana" class="text-lg sm:text-3xl font-extrabold text-white mt-1 truncate">Rp0</p>
+                  <p id="kpiTargetDana" class="text-[11px] sm:text-xs text-sky-200 mt-1 line-clamp-1">Target: Rp0</p>
+                </div>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-white/15 text-cyan-300 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <circle cx="12" cy="12" r="2"></circle>
+                    <path d="M6 12h.01M18 12h.01"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Atlet Lunas -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-emerald-200/80 hover:border-emerald-400 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-emerald-700">Atlet Lunas</p>
+                  <div class="flex items-baseline gap-1.5 sm:gap-2 mt-1">
+                    <p id="kpiLunasCount" class="text-xl sm:text-3xl font-extrabold text-emerald-600">0</p>
+                    <span id="kpiLunasPct" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">0%</span>
+                  </div>
+                  <p class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">Sudah bayar SPP</p>
+                </div>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Atlet Belum Lunas -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-5 shadow-sm border border-rose-200/80 hover:border-rose-400 transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wide text-rose-700">Belum Lunas</p>
+                  <div class="flex items-baseline gap-1.5 sm:gap-2 mt-1">
+                    <p id="kpiBelumLunasCount" class="text-xl sm:text-3xl font-extrabold text-rose-600">0</p>
+                    <span id="kpiBelumLunasPct" class="px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">0%</span>
+                  </div>
+                  <p id="kpiOffCount" class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">Termasuk 0 OFF/Cuti</p>
+                </div>
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ANALITIK PER KELAS -->
+        <section aria-label="Analitik Tingkat Pelunasan per Kelas" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 sm:w-5 sm:h-5 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                Pelunasan per Kelas
+              </h2>
+              <p class="text-[11px] sm:text-xs text-slate-500">Tap kartu kelas untuk filter cepat</p>
+            </div>
+            <button id="btnResetFilterAll" type="button" class="text-xs font-semibold text-[#0284c7] hover:text-sky-800 underline cursor-pointer py-1 px-2">
+              Semua Kelas
+            </button>
+          </div>
+
+          <div id="classAnalyticsGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2.5 sm:gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </section>
+
+        <!-- 3. FILTER & PENCARIAN INTERAKTIF (HORIZONTAL SWIPEABLE TABS DI HP) -->
+        <section aria-label="Filter dan Pencarian Data" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+          <!-- Tabs Kelas: Geser samping halus di HP (no-scrollbar) -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Filter Kelompok / Kelas</label>
+            <div id="classFilterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap">
+              <!-- Populated dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Filter Status & Search Bar -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-100">
+            <!-- Status Filter -->
+            <div class="md:col-span-5 lg:col-span-4">
+              <label for="statusFilter" class="block text-xs font-semibold text-slate-600 mb-1">Status Pembayaran</label>
+              <select
+                id="statusFilter"
+                class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition"
+              >
+                <option value="ALL">Semua Status Pembayaran</option>
+                <option value="LUNAS">LUNAS (Sudah Bayar)</option>
+                <option value="BELUM LUNAS">BELUM LUNAS (Tunggakan)</option>
+                <option value="OFF_CUTI">Status Khusus: OFF / Cuti</option>
+                <option value="HAS_TUNGGAKAN_LAMA">Ada Catatan Tunggakan Lama</option>
+                <option value="HAS_NOTE">Semua Catatan / Keterangan Khusus</option>
+              </select>
+            </div>
+
+            <!-- Search Input -->
+            <div class="md:col-span-7 lg:col-span-8">
+              <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">Cari Nama Atlet atau Keterangan</label>
+              <div class="relative">
+                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+                <input
+                  type="text"
+                  id="searchInput"
+                  placeholder="Ketik nama atlet (misal: Abizar, Azka, Salampessy)..."
+                  class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-11 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:border-[#0284c7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition"
+                />
+                <button
+                  id="btnClearSearch"
+                  type="button"
+                  class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  title="Hapus pencarian"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DAFTAR DATA PEMBAYARAN SPP (MOBILE CARD VIEW + DESKTOP TABLE VIEW) -->
+        <section aria-label="Daftar Data Pembayaran SPP" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-slate-50/60">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">
+                Daftar Pembayaran SPP — <span id="tablePeriodTitle" class="text-[#0284c7]">Desember 2026</span>
+              </h2>
+              <p id="tableResultSummary" class="text-xs text-slate-500 mt-0.5">Menampilkan 0 data atlet</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
+              <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-medium border border-emerald-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Lunas
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-rose-50 text-rose-700 font-medium border border-rose-200">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span> Belum Lunas
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-amber-50 text-amber-700 font-medium border border-amber-200">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span> OFF / Cuti
+              </span>
+            </div>
+          </div>
+
+          <!-- A. MOBILE CARD LIST VIEW (< 768px / md:hidden) — TANPA SCROLL SAMPING -->
+          <div id="mobileAthleteCards" class="md:hidden divide-y divide-slate-200/80">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- B. DESKTOP TABLE VIEW (>= 768px / hidden md:block) -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                  <th class="py-3.5 px-4 w-12 text-center">No</th>
+                  <th class="py-3.5 px-4 min-w-[210px]">Nama Lengkap Atlet</th>
+                  <th class="py-3.5 px-4 min-w-[150px]">Kelas / Kelompok</th>
+                  <th class="py-3.5 px-4 min-w-[125px] text-right">Nominal SPP</th>
+                  <th class="py-3.5 px-4 min-w-[140px] text-center">Status</th>
+                  <th class="py-3.5 px-4 min-w-[120px]">Tgl Bayar</th>
+                  <th class="py-3.5 px-4 min-w-[200px]">Catatan / Keterangan</th>
+                  <th class="py-3.5 px-4 min-w-[235px] text-center">Aksi Pengurus</th>
+                </tr>
+              </thead>
+              <tbody id="athleteTableBody" class="divide-y divide-slate-100 text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="hidden py-12 px-4 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">Data atlet tidak ditemukan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-md mx-auto">
+              Tidak ada atlet yang cocok dengan kombinasi filter kelas, status, atau kata kunci pencarian saat ini.
+            </p>
+            <button id="btnEmptyReset" type="button" class="touch-btn mt-4 px-5 py-2.5 rounded-xl bg-[#0284c7] text-white text-xs font-semibold hover:bg-sky-700 transition cursor-pointer">
+              Reset Semua Filter
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: REKAP TAHUNAN & TUNGGAKAN BERUNTUN                            -->
+    <!-- ===================================================================== -->
+    <div id="yearlyViewContainer" class="hidden space-y-6">
+      <!-- Yearly Header Card -->
+      <section class="bg-gradient-to-r from-[#0f172a] via-[#0c4a6e] to-[#0284c7] text-white rounded-2xl p-6 shadow-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-400/20 text-cyan-200 border border-cyan-400/30 mb-2">
+            Laporan Lintas Bulan
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Rekapitulasi Keuangan & Kehadiran SPP Tahun <span id="yearlyHeadingYear">2026</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-sky-200 mt-1">
+            Klik pada salah satu bulan untuk membuka detail daftar pembayaran bulan tersebut.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl px-5 py-4 text-left md:text-right shrink-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan-200">Total Pemasukan Tahun <span id="yearlyBoxYear">2026</span></p>
+          <p id="yearlyGrandTotal" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Rp0</p>
+          <p id="yearlyActiveMonthsCount" class="text-xs text-sky-200 mt-0.5">Dari 1 periode tercatat</p>
+        </div>
+      </section>
+
+      <!-- 12-Month Breakdown Table -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/80 flex items-center justify-between bg-slate-50/70">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Ringkasan Pemasukan Bulanan (Januari – Desember <span id="yearlyTableYear">2026</span>)</h3>
+            <p class="text-xs text-slate-500">Perbandingan jumlah atlet lunas, belum lunas, dan total kas SPP masuk per bulan</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100/80 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-4">Bulan</th>
+                <th class="py-3.5 px-4 text-center">Status Arsip</th>
+                <th class="py-3.5 px-4 text-center">Total Atlet</th>
+                <th class="py-3.5 px-4 text-center">Lunas</th>
+                <th class="py-3.5 px-4 text-center">Belum Lunas</th>
+                <th class="py-3.5 px-4 min-w-[160px]">Tingkat Pelunasan</th>
+                <th class="py-3.5 px-4 text-right">Dana Terkumpul</th>
+                <th class="py-3.5 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="yearlyMonthsTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Consecutive / Multi-Month Arrears Watchlist -->
+      <section class="bg-white rounded-2xl shadow-sm border border-rose-200/80 overflow-hidden">
+        <div class="px-5 py-4 border-b border-rose-100 bg-rose-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-rose-900 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Daftar Pantauan Tunggakan Beruntun & Tunggakan Lama
+            </h3>
+            <p class="text-xs text-rose-700 mt-0.5">
+              Atlet aktif (non-OFF) yang tercatat belum lunas di lebih dari 1 periode atau memiliki catatan tunggakan bulan sebelumnya
+            </p>
+          </div>
+          <span id="consecutiveArrearsCountBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 self-start sm:self-auto">
+            0 Atlet Perlu Perhatian
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3 px-4 w-12 text-center">No</th>
+                <th class="py-3 px-4">Nama Lengkap Atlet</th>
+                <th class="py-3 px-4">Kelas Terakhir</th>
+                <th class="py-3 px-4">Bulan Belum Lunas / Riwayat Tunggakan</th>
+                <th class="py-3 px-4 text-center">Tindak Lanjut</th>
+              </tr>
+            </thead>
+            <tbody id="consecutiveArrearsBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-medium text-slate-700">Marabunta Swimming Club — Sistem Manajemen SPP Multi-Periode (2026–2030+)</p>
+      <p>Gunakan fitur <strong class="text-slate-700">Backup / Restore (.JSON)</strong> secara berkala untuk mengamankan arsip klub</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: BUKA BULAN BARU (ROLLOVER OTOMATIS) ==================== -->
+  <div id="rolloverModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-[#0f172a] via-[#0c4a6e] to-emerald-700 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <h3 class="text-base font-bold">Buka Periode Bulan Baru (Rollover Atlet)</h3>
+        </div>
+        <button id="btnCloseRolloverModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="rolloverForm" class="p-6 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Salin seluruh daftar atlet dari periode sumber ke bulan tujuan. Status pembayaran otomatis di-reset menjadi <strong>BELUM LUNAS</strong> dan nominal <strong>Rp0</strong>.
+        </p>
+
+        <!-- Periode Sumber -->
+        <div>
+          <label for="rolloverSourcePeriod" class="block text-xs font-bold text-slate-700 mb-1">Salin Daftar Atlet Dari Periode Sumber:</label>
+          <select
+            id="rolloverSourcePeriod"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#0284c7] focus:bg-white focus:outline-none"
+          >
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Periode Tujuan -->
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="rolloverTargetMonth" class="block text-xs font-bold text-slate-700 mb-1">Bulan Tujuan:</label>
+            <select
+              id="rolloverTargetMonth"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#0284c7] focus:outline-none"
+            >
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select>
+          </div>
+          <div>
+            <label for="rolloverTargetYear" class="block text-xs font-bold text-slate-700 mb-1">Tahun Tujuan:</label>
+            <select
+              id="rolloverTargetYear"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#0284c7] focus:outline-none"
+            >
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+              <option value="2030">2030</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Opsi Rollover Cerdas -->
+        <div class="bg-sky-50/70 rounded-xl p-3.5 border border-sky-200/80 space-y-2.5">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="chkCarryArrears" checked class="mt-0.5 rounded border-slate-300 text-[#0284c7] focus:ring-sky-500" />
+            <span class="text-xs text-slate-700 leading-snug">
+              <strong>Deteksi Tunggakan Otomatis:</strong> Tambahkan catatan tunggakan otomatis (misal: <em>"Tunggakan SPP Desember 2026"</em>) bagi atlet aktif yang masih <strong>BELUM LUNAS</strong> di periode sumber.
+            </span>
+          </label>
+
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="chkExcludeOff" class="mt-0.5 rounded border-slate-300 text-[#0284c7] focus:ring-sky-500" />
+            <span class="text-xs text-slate-700 leading-snug">
+              <strong>Kecualikan Atlet Berstatus OFF:</strong> Jangan ikut sertakan atlet yang sudah ditandai <em>OFF</em> pada bulan sumber (atlet Cuti tetap disalin).
+            </span>
+          </label>
+        </div>
+
+        <div id="rolloverOverwriteWarning" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-800">
+          <strong>Perhatian:</strong> Periode tujuan sudah memiliki data. Melanjutkan proses ini akan menimpa data pada periode tujuan.
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button
+            type="button"
+            id="btnCancelRolloverModal"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+          >
+            Buat & Buka Periode Baru
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: TAMBAH / EDIT / NAIK KELAS ATLET ==================== -->
+  <div id="athleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#0f172a] to-[#0284c7] px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <h3 id="modalTitle" class="text-base font-bold">Edit Data Pembayaran Atlet</h3>
+        <button id="btnCloseAthleteModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="athleteForm" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="fieldId" />
+        <input type="hidden" id="fieldOriginalClass" />
+
+        <div>
+          <label for="fieldName" class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Atlet <span class="text-rose-500">*</span></label>
+          <input
+            type="text"
+            id="fieldName"
+            required
+            placeholder="Contoh: ABIZAR ALKASYAFANI AZKA"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldClass" class="block text-xs font-bold text-slate-700 mb-1">Kelas / Kelompok <span class="text-rose-500">*</span></label>
+            <select
+              id="fieldClass"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            >
+              <option value="Dasar 0 Rampal">Dasar 0 Rampal (Rp225.000)</option>
+              <option value="Dasar 1 Rampal">Dasar 1 Rampal (Rp250.000)</option>
+              <option value="Dasar 2 Rampal">Dasar 2 Rampal (Rp275.000)</option>
+              <option value="Pemula Rampal">Pemula Rampal (Rp300.000)</option>
+              <option value="Prapres">Prapres (Rp350.000)</option>
+              <option value="Prestasi 2026">Prestasi 2026 (Rp350.000)</option>
+            </select>
+            <button type="button" id="btnPromoteNextClass" class="text-[11px] font-bold text-emerald-600 hover:underline mt-1 flex items-center gap-1 cursor-pointer">
+              <span>↑ Naikkan ke kelas berikutnya</span>
+            </button>
+          </div>
+
+          <div>
+            <label for="fieldStatus" class="block text-xs font-bold text-slate-700 mb-1">Status Pembayaran <span class="text-rose-500">*</span></label>
+            <select
+              id="fieldStatus"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            >
+              <option value="LUNAS">LUNAS</option>
+              <option value="BELUM LUNAS">BELUM LUNAS</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldNominal" class="block text-xs font-bold text-slate-700 mb-1">Nominal Dibayar (Rp)</label>
+            <input
+              type="number"
+              id="fieldNominal"
+              min="0"
+              step="500"
+              placeholder="0"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+            <button type="button" id="btnUseStandardTariff" class="text-[11px] font-semibold text-[#0284c7] hover:underline mt-1 cursor-pointer">
+              Isi tarif standar kelas
+            </button>
+          </div>
+
+          <div>
+            <label for="fieldDate" class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pembayaran</label>
+            <input
+              type="text"
+              id="fieldDate"
+              placeholder="DD/MM/YYYY atau -"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+            />
+            <button type="button" id="btnUseTodayDate" class="text-[11px] font-semibold text-[#0284c7] hover:underline mt-1 cursor-pointer">
+              Isi tanggal hari ini
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldNote" class="block text-xs font-bold text-slate-700 mb-1">Catatan / Keterangan</label>
+          <textarea
+            id="fieldNote"
+            rows="2"
+            placeholder="Contoh: Cash, Pengurus, Cuti sakit, Naik kelas dari Dasar 0, atau rincian tunggakan..."
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-[#0284c7] focus:outline-none focus:ring-2 focus:ring-sky-500/20"
+          ></textarea>
+        </div>
+
+        <!-- Opsi Tambah ke Periode Lain (Hanya saat Tambah Atlet Baru jika ada >1 periode) -->
+        <div id="syncNewAthleteWrapper" class="hidden bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <label class="flex items-start gap-2 cursor-pointer">
+            <input type="checkbox" id="chkSyncNewAthlete" class="mt-0.5 rounded border-slate-300 text-[#0284c7]" />
+            <span class="text-xs text-slate-700">
+              Tambahkan juga atlet ini ke seluruh periode bulan setelah <strong id="syncAfterPeriodName">Desember 2026</strong> yang sudah dibuat (status Belum Lunas).
+            </span>
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btnDeleteAthlete"
+            class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition cursor-pointer"
+          >
+            Hapus Atlet
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button
+              type="button"
+              id="btnCancelAthleteModal"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+            >
+              Simpan Perubahan
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PENGINGAT WHATSAPP (WA) ==================== -->
+  <div id="waModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 to-teal-600 px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <h3 class="text-base font-bold">Template Pengingat SPP WhatsApp</h3>
+        </div>
+        <button id="btnCloseWaModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600">
+          Pesan otomatis disiapkan untuk orang tua/wali dari <strong id="waAthleteName" class="text-slate-900"></strong> pada periode <strong id="waPeriodLabel" class="text-emerald-700"></strong>.
+        </p>
+
+        <div>
+          <label for="waMessageText" class="block text-xs font-bold text-slate-700 mb-1.5">Isi Pesan Pengingat:</label>
+          <textarea
+            id="waMessageText"
+            rows="9"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+          <button
+            id="btnCopyWaMessage"
+            type="button"
+            class="touch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Salin Pesan</span>
+          </button>
+
+          <a
+            id="btnOpenWaLink"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="touch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Buka WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: BACKUP, RESTORE & SIMPAN APLIKASI ==================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="bg-gradient-to-r from-[#0f172a] to-[#0284c7] px-6 py-4 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <h3 class="text-base font-bold">Backup Database & Simpan Aplikasi</h3>
+        </div>
+        <button id="btnCloseBackupModal" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white/80 hover:text-white transition cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+        <!-- Info Ringkasan Database -->
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex items-center justify-between text-xs">
+          <span class="text-slate-600 font-medium">Total Arsip Periode Tersimpan:</span>
+          <span id="backupPeriodCountBadge" class="px-2.5 py-1 rounded-lg bg-sky-100 text-[#0284c7] font-bold">1 Periode</span>
+        </div>
+
+        <!-- Bagian 1: Export JSON -->
+        <div class="space-y-2">
+          <h4 class="text-sm font-bold text-slate-900">1. Unduh File Backup Data (.JSON)</h4>
+          <p class="text-xs text-slate-500">
+            Menyimpan seluruh data pembayaran semua bulan & tahun ke dalam satu file <code>.json</code> untuk dicadangkan ke Google Drive atau dibagikan ke pengurus lain.
+          </p>
+          <button
+            id="btnDownloadJsonBackup"
+            type="button"
+            class="touch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#0284c7] hover:bg-sky-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Backup Database (.JSON)</span>
+          </button>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Bagian 2: Restore JSON -->
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-bold text-slate-900">2. Muat / Gabungkan dari File Backup (.JSON)</h4>
+          <p class="text-xs text-slate-500">
+            Pilih file <code>.json</code> dari HP pelatih atau laptop bendahara untuk memulihkan atau menggabungkan arsip bulan.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input type="radio" name="restoreMode" value="merge" checked class="text-[#0284c7]" />
+              <span><strong>Gabung Per Bulan</strong> (Aman)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input type="radio" name="restoreMode" value="replace" class="text-rose-600" />
+              <span><strong>Ganti Total</strong> Semua Arsip</span>
+            </label>
+          </div>
+
+          <input
+            type="file"
+            id="inputRestoreJsonFile"
+            accept=".json,application/json"
+            class="block w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-slate-800 file:text-white hover:file:bg-slate-900 cursor-pointer"
+          />
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Bagian 3: Download Aplikasi HTML Mandiri -->
+        <div class="space-y-2 bg-sky-50/70 p-3.5 rounded-xl border border-sky-200">
+          <h4 class="text-sm font-bold text-slate-900">3. Simpan Aplikasi ke HP / Laptop (.HTML)</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Unduh file aplikasi mandiri ini (<code>index.html</code>) agar bisa dibuka langsung dari penyimpanan HP, dibagikan ke grup pelatih, atau di-upload gratis ke <strong>Netlify Drop / GitHub Pages</strong>.
+          </p>
+          <button
+            id="btnDownloadStandaloneHtml"
+            type="button"
+            class="touch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M12 18v-6"></path>
+              <path d="M9 15l3 3 3-3"></path>
+            </svg>
+            <span>Download File Aplikasi (index.html)</span>
+          </button>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Bagian 4: Reset ke Data Awal PDF -->
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="text-xs text-slate-500">Kembalikan ke data awal PDF Desember 2026:</span>
+          <button
+            id="btnTriggerResetConfirm"
+            type="button"
+            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition cursor-pointer"
+          >
+            Reset Awal
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: KONFIRMASI RESET DATA ==================== -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden p-6 text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-slate-900">Reset Seluruh Database ke Data Awal PDF?</h3>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Semua periode tambahan dan perubahan manual akan dihapus, dan database akan kembali memuat 209 atlet awal pada periode <strong>Desember 2026</strong>.
+        </p>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button
+          id="btnCancelReset"
+          type="button"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          id="btnConfirmReset"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+        >
+          Ya, Reset Database
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & COMPLETE DATASET ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Konstanta Konfigurasi Multi-Periode
+      const STORAGE_KEY_V2 = 'marabunta_spp_multiperiod_v2';
+      const LEGACY_STORAGE_KEY_V1 = 'marabunta_spp_desember_2026_v1';
+      const DEFAULT_PERIOD_KEY = '2026-12';
+
+      const MONTHS_ID = [
+        { code: '01', name: 'Januari' },
+        { code: '02', name: 'Februari' },
+        { code: '03', name: 'Maret' },
+        { code: '04', name: 'April' },
+        { code: '05', name: 'Mei' },
+        { code: '06', name: 'Juni' },
+        { code: '07', name: 'Juli' },
+        { code: '08', name: 'Agustus' },
+        { code: '09', name: 'September' },
+        { code: '10', name: 'Oktober' },
+        { code: '11', name: 'November' },
+        { code: '12', name: 'Desember' },
+      ];
+
+      const MONTH_NAME_MAP = MONTHS_ID.reduce((acc, m) => {
+        acc[m.code] = m.name;
+        return acc;
+      }, {});
+
+      const CLASS_CONFIG = [
+        { name: 'Dasar 0 Rampal', tariff: 225000, short: 'Dasar 0' },
+        { name: 'Dasar 1 Rampal', tariff: 250000, short: 'Dasar 1' },
+        { name: 'Dasar 2 Rampal', tariff: 275000, short: 'Dasar 2' },
+        { name: 'Pemula Rampal', tariff: 300000, short: 'Pemula' },
+        { name: 'Prapres', tariff: 350000, short: 'Prapres' },
+        { name: 'Prestasi 2026', tariff: 350000, short: 'Prestasi' },
+      ];
+
+      const TARIFF_MAP = CLASS_CONFIG.reduce((acc, item) => {
+        acc[item.name] = item.tariff;
+        return acc;
+      }, {});
+
+      // ==================== DATASET LENGKAP DARI 6 FILE PDF (209 ATLET) ====================
+      const INITIAL_ATHLETES_RAW = [
+        // 1. KELAS: DASAR 0 RAMPAL (47 Atlet)
+        { kelas: 'Dasar 0 Rampal', nama: 'ARESA MAHERA RAFIKA', status: 'LUNAS', tanggal: '01/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'JOVANKA ERIZA ANANDHITA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KHALEED ARSYAD DARMATARA', status: 'LUNAS', tanggal: '01/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ARZIKI ARTANABIL ZAVIER', status: 'LUNAS', tanggal: '04/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MUHAMMAD ZAKARIYA ALHAN', status: 'LUNAS', tanggal: '09/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'REKA GAJENDRA DARYONO', status: 'LUNAS', tanggal: '02/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'SYAIMA HAFIDZ BAHMID', status: 'LUNAS', tanggal: '11/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'SABRINA KHOIRUNNISA HARDIKO', status: 'LUNAS', tanggal: '10/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ALVIN ZAIDAN PRADANA', status: 'LUNAS', tanggal: '02/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'CHEISYA HAFIZAH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'HELEN ERNESTA HERSA AULIA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KYN ALVEASESHA ANDERIO', status: 'LUNAS', tanggal: '11/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ZIANDRA NAYAKA IBRAHIM', status: 'LUNAS', tanggal: '06/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MISHAEL ARSYILA WICAKSONO', status: 'LUNAS', tanggal: '10/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ADAM SYAQIF ALFARIZQI', status: 'LUNAS', tanggal: '03/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ARZAQILLA AISYAH MUTIARA HUDA', status: 'LUNAS', tanggal: '03/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'SALMA ZAHIRA ISNANIA PUTRI', status: 'LUNAS', tanggal: '06/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KEN AYDAN SAYYID NIZAMI', status: 'LUNAS', tanggal: '04/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KHAYLA ALMEERA RAFANI SAPUTRI', status: 'LUNAS', tanggal: '06/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KALANDRA YUSUF ALANAKHALEED ROHMAN', status: 'LUNAS', tanggal: '07/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'AHMAD BRAIDEN RYUU ABDILLAH', status: 'LUNAS', tanggal: '05/12/2026', nominal: 225000, catatan: 'naik kelas' },
+        { kelas: 'Dasar 0 Rampal', nama: 'IBRAHIM ZINEDINE ALFARAZKY', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'cuti sakit' },
+        { kelas: 'Dasar 0 Rampal', nama: 'HILMI AHMAD RAFLI', status: 'LUNAS', tanggal: '07/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ELVANO RAVINDRA JAYA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MALIHAH RAFANIA FAKHIRA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'KAUTSAR ADIWANGSA PRAYOGI', status: 'LUNAS', tanggal: '03/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MUHAMMAD BENTANG BUANA', status: 'LUNAS', tanggal: '26/11/2026', nominal: 225000, catatan: 'naik kelas' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MAHIRA KHAIRANI A', status: 'LUNAS', tanggal: '03/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'NATHANIA CALLISTA PD', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'SHOLEH ZACKY', status: 'BELUM LUNAS', tanggal: 'OFF', nominal: 0, catatan: 'OFF' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ZAID HAMUD', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ANDRA RAMADHAN ARDIANSYAH', status: 'LUNAS', tanggal: '05/12/2026', nominal: 225000, catatan: 'hari Minggu' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MUHAMMAD RAMDHAN AWWALIY', status: 'LUNAS', tanggal: '11/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'REYNA MAULIDYA DARA JELITA', status: 'LUNAS', tanggal: '09/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'AHMAD ALWY MUSTOFA', status: 'LUNAS', tanggal: '07/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MUHAMMAD ABDULLAH MUSTOFA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'NAJMA MULAN SARISHA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'MAFAZA HILYA BANAFSHA', status: 'LUNAS', tanggal: '01/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'HISYAM AL GHIFARI', status: 'LUNAS', tanggal: '02/12/2026', nominal: 225000, catatan: 'naik kelas' },
+        { kelas: 'Dasar 0 Rampal', nama: 'ARFADHIA', status: 'LUNAS', tanggal: '02/12/2026', nominal: 225000, catatan: 'baru' },
+        { kelas: 'Dasar 0 Rampal', nama: "MUHAMMAD KARIM AR' RAFIF", status: 'LUNAS', tanggal: '04/12/2026', nominal: 200000, catatan: '- Rp.25.000' },
+        { kelas: 'Dasar 0 Rampal', nama: 'NADA ADILAH', status: 'LUNAS', tanggal: '05/12/2026', nominal: 225000, catatan: 'baru' },
+        { kelas: 'Dasar 0 Rampal', nama: 'CHRISYABIL ELVANO RUMI', status: 'LUNAS', tanggal: '05/12/2026', nominal: 225000, catatan: '' },
+        { kelas: 'Dasar 0 Rampal', nama: 'IQBAL PUTRA ARMADANI', status: 'LUNAS', tanggal: '05/12/2026', nominal: 225000, catatan: 'baru' },
+        { kelas: 'Dasar 0 Rampal', nama: 'AZKA MEGAN PRASETHIYO', status: 'LUNAS', tanggal: '08/12/2026', nominal: 225000, catatan: 'baru' },
+        { kelas: 'Dasar 0 Rampal', nama: 'SATRYO MANGKU ALAM', status: 'LUNAS', tanggal: '06/12/2026', nominal: 225000, catatan: 'baru' },
+        { kelas: 'Dasar 0 Rampal', nama: 'Kanaya Kafinza', status: 'LUNAS', tanggal: '11/12/2026', nominal: 225000, catatan: 'baru' },
+
+        // 2. KELAS: DASAR 1 RAMPAL (53 Atlet)
+        { kelas: 'Dasar 1 Rampal', nama: 'ADREENA SHAQUEENA SHANUM', status: 'BELUM LUNAS', tanggal: 'OFF', nominal: 0, catatan: 'OFF - DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AISYAH TSAMIRA HURI', status: 'BELUM LUNAS', tanggal: 'OFF', nominal: 0, catatan: 'OFF - SEPTEMBER OKTOBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AL FATIH ROSYID HARDIKO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ALEXA YUDHISTIRA ALWAN QUDDUS', status: 'LUNAS', tanggal: '01/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ANANDA SHAQEENA HUMIROH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ANINDYA INARA PRAMESWARI', status: 'LUNAS', tanggal: '11/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ARISHA SHAKAYLA NABILA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ARJUNA RAIHAN AL FARIDZI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ARSYILA MAULIDA AURA YASIN', status: 'LUNAS', tanggal: '10/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ARYASATYA RADITYA WIJAYA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ASYRAF ZAFRAN ALMUSTOFA', status: 'LUNAS', tanggal: '06/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ATHAYA NUR ALFAEZA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AURA AZZAHRA TRI CAHYANTI', status: 'LUNAS', tanggal: '02/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AVYANNA ZOELLA DARMAWAN', status: 'LUNAS', tanggal: '03/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AZKA BAIHAQI RAMADHAN', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AZKARADIPTA ADIPRABU DEWANGGA PAMUNGKAS', status: 'LUNAS', tanggal: '30/10/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AZZAM DZULQARNAIN HARDIKO', status: 'LUNAS', tanggal: '10/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'DENJUNA DIRJA AL GHIFARI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'DYANDRA MELATI PUTRI', status: 'LUNAS', tanggal: '06/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ELSA AZKIYA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'FAHREZA TRISNATHAN MAULANA', status: 'LUNAS', tanggal: '10/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'FAREZA KHALID AL FATA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'FATIH ABYASA MUAZZAM', status: 'LUNAS', tanggal: '05/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'GISHELLA PARAMITHA FERIANTO', status: 'LUNAS', tanggal: '07/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'KAVIN RIO ARDANA', status: 'BELUM LUNAS', tanggal: 'OFF', nominal: 0, catatan: 'OFF - DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'KEITH ALVAROSENO ANDERIO', status: 'LUNAS', tanggal: '11/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MAULANA MAQDUM ALKAAFI', status: 'LUNAS', tanggal: '08/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MOHAMAD FAHRI JAILANI', status: 'LUNAS', tanggal: '10/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD AL FATIH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD AZRIL FAUZAN RASHYA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD HUSEIN ALAUNA R', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD KENZO MAULANA CHANDRA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NAUFAL KHAIRUL KAMIL', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NAURA KHANZA ALMAHYRA', status: 'LUNAS', tanggal: '06/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NI PUTU ESHAL KAMANIYA PUTRI ARYA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER OKTOBER NOVEMBER DAN DESEMBER BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NINO RAFANDRA PUTRA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'OKTOBER NOVEMBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NOVINA PARAMITHA FERIANTO', status: 'LUNAS', tanggal: '07/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'NUR AZZAHRA WIDYA KARTIKA', status: 'LUNAS', tanggal: '12/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'PAMUNGKAS ABRAHAM SAMUDERA', status: 'LUNAS', tanggal: '15/10/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'RACHEL DANIELA APRILIA ALBERTUS', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER OKTOBER DAN DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'SAIRA LABIBAH ATTAYA PUTRI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER OKTOBER NOVEMBER DAN DESEMBER BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 1 Rampal', nama: 'TARFIEL DUDI PARGATA', status: 'BELUM LUNAS', tanggal: 'OFF', nominal: 0, catatan: 'OFF' },
+        { kelas: 'Dasar 1 Rampal', nama: 'VARISHA NUR DEWI A', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'ZHAFRAN YAFIQ HAMZAH', status: 'LUNAS', tanggal: '04/12/2026', nominal: 250000, catatan: 'OKTOBER DAN NOVEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AQUEENARA AZMI GANTARI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'SEPTEMBER OKTOBER NOVEMBER DAN DESEMBER BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 1 Rampal', nama: 'QUIN CAGIVA BUNGARANIA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD BIMA SAKTI AL-KAHFI', status: 'LUNAS', tanggal: '27/11/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'Saladin Buana Putra', status: 'LUNAS', tanggal: '04/12/2026', nominal: 250000, catatan: '' },
+        { kelas: 'Dasar 1 Rampal', nama: 'Damar Gesang Mandallasena', status: 'LUNAS', tanggal: '05/12/2026', nominal: 250000, catatan: 'SEPTEMBER OKTOBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'Fahreza Trisnathan Maulana (Baru Naik)', status: 'LUNAS', tanggal: '-', nominal: 0, catatan: 'baru naik' },
+        { kelas: 'Dasar 1 Rampal', nama: 'HALIMATUSSADIYA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 1 Rampal', nama: 'AHMAD BRAIDEN RYUU ABDILLAH', status: 'LUNAS', tanggal: '-', nominal: 0, catatan: 'baru naik' },
+        { kelas: 'Dasar 1 Rampal', nama: 'MUHAMMAD BENTANG BUANA', status: 'LUNAS', tanggal: '-', nominal: 0, catatan: 'baru naik' },
+
+        // 3. KELAS: DASAR 2 RAMPAL (43 Atlet)
+        { kelas: 'Dasar 2 Rampal', nama: 'ABIZAR ALKASYAFANI AZKA', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'ALIFI BELVIRA NIZMI SUSANTO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'BARU NAIK KELAS' },
+        { kelas: 'Dasar 2 Rampal', nama: 'AQILA RAYSHA PUTRI', status: 'LUNAS', tanggal: '01/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'AQUEENARA AZMI GANTARI', status: 'LUNAS', tanggal: '02/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'ARJUNA AHMAD FAHRUDDIN', status: 'LUNAS', tanggal: '08/11/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'ARSHAKA RAAFID PRASETYO', status: 'LUNAS', tanggal: '05/12/2026', nominal: 275000, catatan: 'iuran 25.000' },
+        { kelas: 'Dasar 2 Rampal', nama: 'ARSYA GHANI ABDILLAH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 2 Rampal', nama: 'AZKA REYNAND UTOMO', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'BANICCA SHAQUEEN ZAENI', status: 'LUNAS', tanggal: '28/11/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'BHISMA RAJENDRA ARDIYANSYAH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'DESEMBER BELUM ADA PEMBAYARAN SPP' },
+        { kelas: 'Dasar 2 Rampal', nama: 'DAMAR PRADIPTA HIDAYAT', status: 'LUNAS', tanggal: '01/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'DZAKY DIANDRA AHZAFANI', status: 'LUNAS', tanggal: '02/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: "ELIVIA THAHAYA SYA'BANA", status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'FIRMAN MORI AZKA ATHAYA', status: 'LUNAS', tanggal: '12/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'GILBERT AKWILA LAKE', status: 'LUNAS', tanggal: '05/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'JENITRA LASHIRA', status: 'LUNAS', tanggal: '26/11/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'KAYSA JEEHAN AZZAHRA', status: 'LUNAS', tanggal: '06/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'KINZA ATHAREDYA', status: 'LUNAS', tanggal: '05/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'LAUTA NALA PUTRI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'NOVEMBER DESEMBER BELUM ADA PEMBAYRAN' },
+        { kelas: 'Dasar 2 Rampal', nama: 'M RAFLY ALFIANSYAH', status: 'LUNAS', tanggal: '04/12/2026', nominal: 275000, catatan: 'NOV n Des' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MARCELLO AGSEL FITRAHZUARDY', status: 'LUNAS', tanggal: '03/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MOCH. ADITYA ALVARO ARMACETTA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUCHAMMAD DHOIFFURAHMAN PUTRA ANWAR', status: 'LUNAS', tanggal: '01/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD AZKA GIBRAN PRASETIYO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD EMIR AMSYAR', status: 'LUNAS', tanggal: '26/11/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD GANI PAWITRA', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD ISA AL-MASIH FAHRIZAL', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'NOVEMBER DESEMBER BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD MUSA FAHRIZAL', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'NOVEMBER DESEMBER BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD ZAFRAN JOVIANSYAH', status: 'LUNAS', tanggal: '09/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'MUHAMMAD ZAIDAN AZKA IBRAHIM PUTRA ANWAR', status: 'LUNAS', tanggal: '01/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'NABILA SALFINA WULANSARI', status: 'LUNAS', tanggal: '10/12/2026', nominal: 206500, catatan: 'CUTI' },
+        { kelas: 'Dasar 2 Rampal', nama: 'NADHIRA AULIA ALFADI', status: 'LUNAS', tanggal: '01/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'NAYLA YUVITA AZZAHRA', status: 'LUNAS', tanggal: '12/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'NINO RAFANDRA PUTRA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 2 Rampal', nama: 'QIANO ARSHAKA KURNIAWAN', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'RAFANDRA AQLAN AS SOFYAN', status: 'LUNAS', tanggal: '08/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'RIZKA ATHAWIDYA BHASKORO', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'SALWA SYAFIYULLAH RAMADHAN', status: 'LUNAS', tanggal: '02/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'SHAQIA ALMAHYRA GATIKTA', status: 'LUNAS', tanggal: '05/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'SHEFKI ELZHAR IBRAHIM', status: 'LUNAS', tanggal: '06/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'TRI RAFI GATRA WIRA YUDA', status: 'LUNAS', tanggal: '05/12/2026', nominal: 275000, catatan: '' },
+        { kelas: 'Dasar 2 Rampal', nama: 'WIGATA RAFA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: 'BELUM ADA PEMBAYARAN' },
+        { kelas: 'Dasar 2 Rampal', nama: 'ZAHRA MALIKA KYAN ARAFAH', status: 'LUNAS', tanggal: '10/12/2026', nominal: 275000, catatan: '' },
+
+        // 4. KELAS: PEMULA RAMPAL (19 Atlet)
+        { kelas: 'Pemula Rampal', nama: 'ADHYASTHA ADELIO ALFAHRIZI', status: 'LUNAS', tanggal: '05/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'ALVEERA NAYLA SALSABILA PRASETIYO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'AQUINO PUTRA BAKTI GUNAWAN', status: 'LUNAS', tanggal: '01/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'BERNICE BUTSAINAH CASILDA', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'CLARISSA VEGA ARDIYANSYAH', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'FAHRANI RIZQYA HAVIYANI', status: 'LUNAS', tanggal: '04/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'FAQIH AZKA PUTRA DARMAWAN', status: 'LUNAS', tanggal: '23/11/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'GEDE DEWA ARYA MAHESWARA', status: 'LUNAS', tanggal: '01/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'LAVERO AGSEL RAMADHAN', status: 'LUNAS', tanggal: '03/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'M. NABIL ALFARIZQI WIDODO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD ABRISAM RAFA HAMIZAN', status: 'LUNAS', tanggal: '04/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD ALVINO ZAQHI PRASETIYO', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD AZKA AL FATAHILLAH', status: 'LUNAS', tanggal: '10/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD ISMAIL FAHRIZAL', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD RIZKY DHIKA PRADIPTA', status: 'LUNAS', tanggal: '04/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD SULAIMAN FAHRIZAL', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'NABILA YUVITA AZZAHRA', status: 'LUNAS', tanggal: '12/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'WINONA IXCHEL DIALEANDRA', status: 'LUNAS', tanggal: '09/12/2026', nominal: 300000, catatan: '' },
+        { kelas: 'Pemula Rampal', nama: 'MUHAMMAD ASSEGAF', status: 'LUNAS', tanggal: '05/12/2025', nominal: 300000, catatan: '' },
+
+        // 5. KELAS: PRAPRES (26 Atlet)
+        { kelas: 'Prapres', nama: 'Tristan Fauzan Andyatama', status: 'LUNAS', tanggal: '12/12/2026', nominal: 350000, catatan: 'Cash' },
+        { kelas: 'Prapres', nama: 'Danendra Arka S', status: 'LUNAS', tanggal: '12/12/2026', nominal: 350000, catatan: 'Cash' },
+        { kelas: 'Prapres', nama: 'Ezio Chandra Agustav', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Prapres', nama: 'MUHAMMAD ALVINO ZAQHI P.', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Prapres', nama: 'Rahelliza Avira Windria B', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Keishafa Al Khansa S.', status: 'LUNAS', tanggal: '09/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Chyka Nashya Putri S', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Ahmad Albani And', status: 'LUNAS', tanggal: '07/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Joenior Anindyto Ozora', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Prapres', nama: 'Raisa Humaira Wange S', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Ibnu Arkananta', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prapres', nama: 'Radinka Inesta', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Prapres', nama: 'Ferdinand anugrah sugiarto', status: 'LUNAS', tanggal: '12/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Almira Zaskia Kirana Putri', status: 'LUNAS', tanggal: '04/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Elsa Geovani Fariza Wibowo', status: 'LUNAS', tanggal: '04/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'M. Risang Alfatih', status: 'LUNAS', tanggal: '12/01/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Kenzi Adirajada Prayogi', status: 'LUNAS', tanggal: '03/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Abizar Malikil Hisyam', status: 'LUNAS', tanggal: '03/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'M. Revalleo Ashari', status: 'LUNAS', tanggal: '05/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Afwan Maulana Azidan', status: 'LUNAS', tanggal: '04/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Zakaria Bismawarna', status: 'LUNAS', tanggal: '04/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Muhammad Arka Alfaqih', status: 'LUNAS', tanggal: '08/12/2026', nominal: 350000, catatan: 'Cash' },
+        { kelas: 'Prapres', nama: 'Gioborneo Tegar Bachtiar', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Marwah Hafiza Putri Ramadhani', status: 'LUNAS', tanggal: '27/11/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'Muhammad Brian Pradipta', status: 'LUNAS', tanggal: '12/05/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prapres', nama: 'AI NAYLA AYUNINDIYA', status: 'LUNAS', tanggal: '11/12/2026', nominal: 350000, catatan: '' },
+
+        // 6. KELAS: PRESTASI 2026 (21 Atlet)
+        { kelas: 'Prestasi 2026', nama: 'ANDHIKA DAISTYAJI PURWADI', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'ABDUL KADIR MALIK SALAMPESSY', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'AGASTYA PARAMAYOGA', status: 'LUNAS', tanggal: '10/11/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'FITRAH FADILLAH SUBAGYO', status: 'LUNAS', tanggal: '05/12/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'MUHAMAD ZIDAN ZUHRI', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'JAVIER ADIBRATA GARUDA WIJAYA', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'M. IFFAT NABIL JANUGROHO', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'KALYCA AZKIYA LEILANI AHMAD', status: 'LUNAS', tanggal: '02/12/2029', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'EL SHAKIRA PUTRI AQEELA', status: 'LUNAS', tanggal: '10/12/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'GISELLA PUTRI HADISTYA MAHESWARI', status: 'LUNAS', tanggal: '05/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'AQILAH FIKRIYYAH ROBBANI', status: 'BELUM LUNAS', tanggal: '-', nominal: 0, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'SALPUNG PYANKA SALAMPESSY', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'CHLOE DAFINA PUTRI', status: 'LUNAS', tanggal: '-', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'NUR WANDA SALAMPESSY', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'SADINA WIDYADHANA', status: 'LUNAS', tanggal: '07/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'ELANG HARDJO UTOMO', status: 'LUNAS', tanggal: '27/11/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'PRISCA JAYNA SOUMOKIL', status: 'LUNAS', tanggal: '02/12/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'ALIF ZHAFRAN ZAHABI', status: 'LUNAS', tanggal: '31/10/2026', nominal: 350000, catatan: 'Pengurus' },
+        { kelas: 'Prestasi 2026', nama: 'AHMAD GALIH SYARIF R', status: 'LUNAS', tanggal: '11/12/2026', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'TRISHA RATIFAH M', status: 'LUNAS', tanggal: '-', nominal: 350000, catatan: '' },
+        { kelas: 'Prestasi 2026', nama: 'GISELINA', status: 'LUNAS', tanggal: '01/12/2026', nominal: 350000, catatan: '' },
+      ];
+
+      // ==================== STATE MULTI-PERIODE ====================
+      // Struktur database: { periods: { "2026-12": [ ...athletes ] }, activePeriod: "2026-12" }
+      let db = {
+        activePeriod: DEFAULT_PERIOD_KEY,
+        periods: {},
+      };
+
+      let viewMode = 'monthly'; // 'monthly' | 'yearly'
+      let activeClassFilter = 'ALL';
+      let activeStatusFilter = 'ALL';
+      let searchQuery = '';
+
+      // ==================== UTILITAS ====================
+      function formatRupiah(amount) {
+        const num = Number(amount) || 0;
+        return 'Rp' + num.toLocaleString('id-ID');
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatPeriodLabel(periodKey) {
+        const [year, month] = periodKey.split('-');
+        const monthName = MONTH_NAME_MAP[month] || month;
+        return `${monthName} ${year}`;
+      }
+
+      function getNextPeriodKey(periodKey) {
+        const [yStr, mStr] = periodKey.split('-');
+        let y = parseInt(yStr, 10);
+        let m = parseInt(mStr, 10);
+        m += 1;
+        if (m > 12) {
+          m = 1;
+          y += 1;
+        }
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function getSystemDateForPeriod(periodKey) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const [year, month] = periodKey.split('-');
+        return `${dd}/${month}/${year}`;
+      }
+
+      function isOffOrCuti(athlete) {
+        const text = `${athlete.tanggal || ''} ${athlete.catatan || ''}`.toUpperCase();
+        return text.includes('OFF') || text.includes('CUTI');
+      }
+
+      function isOffOnly(athlete) {
+        const text = `${athlete.tanggal || ''} ${athlete.catatan || ''}`.toUpperCase();
+        return text.includes('OFF') && !text.includes('CUTI');
+      }
+
+      function hasTunggakanLama(athlete) {
+        const note = (athlete.catatan || '').toUpperCase();
+        return (
+          note.includes('TUNGGAKAN') ||
+          note.includes('BELUM ADA PEMBAYARAN') ||
+          note.includes('BELUM ADA PEMBAYRAN')
+        );
+      }
+
+      function buildInitialDesember2026() {
+        return INITIAL_ATHLETES_RAW.map((item, idx) => ({
+          id: 'atlet_' + (idx + 1) + '_' + Math.random().toString(36).substring(2, 6),
+          nama: item.nama,
+          kelas: item.kelas,
+          status: item.status,
+          tanggal: item.tanggal || '-',
+          nominal: Number(item.nominal) || 0,
+          catatan: item.catatan || '',
+        }));
+      }
+
+      function loadDatabase() {
+        try {
+          const savedV2 = localStorage.getItem(STORAGE_KEY_V2);
+          if (savedV2) {
+            const parsed = JSON.parse(savedV2);
+            if (parsed && typeof parsed.periods === 'object' && Object.keys(parsed.periods).length > 0) {
+              db = parsed;
+              if (!db.activePeriod) {
+                db.activePeriod = DEFAULT_PERIOD_KEY;
+              }
+              return;
+            }
+          }
+
+          // Migrasi otomatis jika ada data versi sebelumnya (v1)
+          const savedV1 = localStorage.getItem(LEGACY_STORAGE_KEY_V1);
+          if (savedV1) {
+            const parsedV1 = JSON.parse(savedV1);
+            if (Array.isArray(parsedV1) && parsedV1.length > 0) {
+              db = {
+                activePeriod: DEFAULT_PERIOD_KEY,
+                periods: {
+                  [DEFAULT_PERIOD_KEY]: parsedV1,
+                },
+              };
+              saveDatabase();
+              return;
+            }
+          }
+        } catch (err) {
+          console.error('Gagal membaca database dari localStorage:', err);
+        }
+
+        // Default pertama kali: muat 209 atlet Desember 2026
+        db = {
+          activePeriod: DEFAULT_PERIOD_KEY,
+          periods: {
+            [DEFAULT_PERIOD_KEY]: buildInitialDesember2026(),
+          },
+        };
+        saveDatabase();
+      }
+
+      function saveDatabase() {
+        try {
+          localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(db));
+        } catch (err) {
+          console.error('Gagal menyimpan database ke localStorage:', err);
+          showToast('Peringatan: Penyimpanan browser penuh. Silakan lakukan Backup JSON.', 'error');
+        }
+      }
+
+      function getSortedPeriodKeys() {
+        return Object.keys(db.periods).sort();
+      }
+
+      function getCurrentAthletes() {
+        return db.periods[db.activePeriod] || null;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        const bgClass =
+          type === 'success'
+            ? 'bg-slate-900 text-white border-emerald-500/40'
+            : type === 'info'
+            ? 'bg-[#0284c7] text-white border-cyan-300/40'
+            : 'bg-rose-700 text-white border-rose-400/40';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 ${bgClass}`;
+        toast.innerHTML = `
+          <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-white'}"></span>
+          <span>${escapeHtml(message)}</span>
+        `;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // ==================== RENDER HEADER & PERIODE ====================
+      function syncPeriodHeaderUI() {
+        const [year, month] = db.activePeriod.split('-');
+        const periodLabel = formatPeriodLabel(db.activePeriod);
+        const exists = Array.isArray(db.periods[db.activePeriod]);
+
+        // Pastikan tahun ada di dropdown
+        const yearSelect = document.getElementById('selectPeriodYear');
+        if (!Array.from(yearSelect.options).some((opt) => opt.value === year)) {
+          const opt = document.createElement('option');
+          opt.value = year;
+          opt.textContent = year;
+          yearSelect.appendChild(opt);
+        }
+
+        document.getElementById('selectPeriodMonth').value = month;
+        yearSelect.value = year;
+
+        document.getElementById('headerActivePeriodBadge').innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full ${exists ? 'bg-cyan-300 animate-pulse' : 'bg-amber-300'}"></span>
+          <span>Periode: ${escapeHtml(periodLabel)}</span>
+        `;
+
+        const pill = document.getElementById('periodStatusPill');
+        if (exists) {
+          pill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+          pill.textContent = `Arsip Tersedia (${db.periods[db.activePeriod].length} Atlet)`;
+        } else {
+          pill.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/25 text-amber-200 border border-amber-400/40';
+          pill.textContent = 'Belum Dibuat';
+        }
+
+        document.getElementById('tabYearLabel').textContent = year;
+      }
+
+      // ==================== RENDER KPI CARDS (BULANAN) ====================
+      function renderKPIs(athletes) {
+        const scopedAthletes =
+          activeClassFilter === 'ALL'
+            ? athletes
+            : athletes.filter((a) => a.kelas === activeClassFilter);
+
+        const total = scopedAthletes.length;
+        const lunasList = scopedAthletes.filter((a) => a.status === 'LUNAS');
+        const belumLunasList = scopedAthletes.filter((a) => a.status !== 'LUNAS');
+        const offCutiCount = scopedAthletes.filter((a) => isOffOrCuti(a)).length;
+
+        const totalDana = scopedAthletes.reduce((sum, a) => sum + (Number(a.nominal) || 0), 0);
+        const potensiDana = scopedAthletes.reduce((sum, a) => {
+          if (isOffOrCuti(a) && a.status !== 'LUNAS') return sum;
+          const std = TARIFF_MAP[a.kelas] || 0;
+          return sum + (a.nominal > 0 ? a.nominal : std);
+        }, 0);
+
+        const lunasPct = total > 0 ? Math.round((lunasList.length / total) * 100) : 0;
+        const belumPct = total > 0 ? Math.round((belumLunasList.length / total) * 100) : 0;
+
+        document.getElementById('kpiPeriodLabel').textContent = formatPeriodLabel(db.activePeriod);
+        document.getElementById('kpiScopeLabel').textContent =
+          activeClassFilter === 'ALL' ? 'Semua Kelas' : activeClassFilter;
+        document.getElementById('kpiTotalAtlet').textContent = `${total} Atlet`;
+        document.getElementById('kpiSubAtlet').textContent =
+          activeClassFilter === 'ALL'
+            ? 'Tersebar di 6 kelompok latihan'
+            : `Tarif standar: ${formatRupiah(TARIFF_MAP[activeClassFilter] || 0)}`;
+
+        document.getElementById('kpiTotalDana').textContent = formatRupiah(totalDana);
+        document.getElementById('kpiTargetDana').textContent = `Estimasi target aktif: ${formatRupiah(potensiDana)}`;
+
+        document.getElementById('kpiLunasCount').textContent = `${lunasList.length}`;
+        document.getElementById('kpiLunasPct').textContent = `${lunasPct}%`;
+
+        document.getElementById('kpiBelumLunasCount').textContent = `${belumLunasList.length}`;
+        document.getElementById('kpiBelumLunasPct').textContent = `${belumPct}%`;
+        document.getElementById('kpiOffCount').textContent = `Termasuk ${offCutiCount} atlet berstatus OFF / Cuti`;
+      }
+
+      // ==================== RENDER ANALITIK PER KELAS ====================
+      function renderClassAnalytics(athletes) {
+        const grid = document.getElementById('classAnalyticsGrid');
+        grid.innerHTML = '';
+
+        CLASS_CONFIG.forEach((cls) => {
+          const list = athletes.filter((a) => a.kelas === cls.name);
+          const total = list.length;
+          const lunas = list.filter((a) => a.status === 'LUNAS').length;
+          const pct = total > 0 ? Math.round((lunas / total) * 100) : 0;
+          const isSelected = activeClassFilter === cls.name;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `text-left p-3.5 rounded-xl border transition cursor-pointer flex flex-col justify-between ${
+            isSelected
+              ? 'bg-sky-50/90 border-[#0284c7] ring-2 ring-sky-500/20 shadow-xs'
+              : 'bg-slate-50/70 border-slate-200 hover:border-sky-300 hover:bg-white'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-1 mb-2">
+              <div>
+                <p class="text-xs font-bold text-slate-800 line-clamp-1">${escapeHtml(cls.name)}</p>
+                <p class="text-[11px] text-slate-500">${formatRupiah(cls.tariff)}/bln</p>
+              </div>
+              <span class="text-xs font-extrabold ${
+                pct >= 80 ? 'text-emerald-600' : pct >= 55 ? 'text-[#0284c7]' : 'text-amber-600'
+              }">${pct}%</span>
+            </div>
+            <div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-1.5">
+                <div class="h-full rounded-full transition-all duration-500 ${
+                  pct >= 80 ? 'bg-emerald-500' : pct >= 55 ? 'bg-[#0284c7]' : 'bg-amber-500'
+                }" style="width: ${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span><strong class="text-slate-700">${lunas}</strong>/${total} Lunas</span>
+                <span>${total - lunas} Belum</span>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            activeClassFilter = activeClassFilter === cls.name ? 'ALL' : cls.name;
+            refreshAllViews();
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      // ==================== RENDER FILTER TABS ====================
+      function renderClassFilterTabs(athletes) {
+        const container = document.getElementById('classFilterTabs');
+        container.innerHTML = '';
+
+        const allTabs = [{ name: 'ALL', label: 'Semua Kelas', count: athletes.length }].concat(
+          CLASS_CONFIG.map((c) => ({
+            name: c.name,
+            label: c.name,
+            count: athletes.filter((a) => a.kelas === c.name).length,
+          }))
+        );
+
+        allTabs.forEach((tab) => {
+          const active = activeClassFilter === tab.name;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `shrink-0 min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ${
+            active
+              ? 'bg-[#0284c7] text-white shadow-xs'
+              : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
+          }`;
+          btn.innerHTML = `
+            <span>${escapeHtml(tab.label)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+              active ? 'bg-white/20 text-white' : 'bg-white text-slate-600'
+            }">${tab.count}</span>
+          `;
+          btn.addEventListener('click', () => {
+            activeClassFilter = tab.name;
+            refreshAllViews();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      // ==================== FILTERING DATA ====================
+      function getFilteredAthletes(athletes) {
+        return athletes.filter((a) => {
+          if (activeClassFilter !== 'ALL' && a.kelas !== activeClassFilter) {
+            return false;
+          }
+
+          if (activeStatusFilter === 'LUNAS' && a.status !== 'LUNAS') {
+            return false;
+          }
+          if (activeStatusFilter === 'BELUM LUNAS' && a.status === 'LUNAS') {
+            return false;
+          }
+          if (activeStatusFilter === 'OFF_CUTI' && !isOffOrCuti(a)) {
+            return false;
+          }
+          if (activeStatusFilter === 'HAS_TUNGGAKAN_LAMA' && !hasTunggakanLama(a)) {
+            return false;
+          }
+          if (activeStatusFilter === 'HAS_NOTE') {
+            const note = (a.catatan || '').trim();
+            if (!note || note === '-') return false;
+          }
+
+          if (searchQuery.trim() !== '') {
+            const q = searchQuery.trim().toLowerCase();
+            const matchName = (a.nama || '').toLowerCase().includes(q);
+            const matchNote = (a.catatan || '').toLowerCase().includes(q);
+            const matchClass = (a.kelas || '').toLowerCase().includes(q);
+            if (!matchName && !matchNote && !matchClass) {
+              return false;
+            }
+          }
+
+          return true;
+        });
+      }
+
+      // ==================== RENDER TABEL DESKTOP & KARTU MOBILE ====================
+      function renderTable(athletes) {
+        const tbody = document.getElementById('athleteTableBody');
+        const mobileCardsContainer = document.getElementById('mobileAthleteCards');
+        const emptyState = document.getElementById('emptyState');
+        const summaryEl = document.getElementById('tableResultSummary');
+        document.getElementById('tablePeriodTitle').textContent = formatPeriodLabel(db.activePeriod);
+
+        const filtered = getFilteredAthletes(athletes);
+        summaryEl.textContent = `Menampilkan ${filtered.length} dari ${athletes.length} total atlet terdaftar`;
+
+        tbody.innerHTML = '';
+        mobileCardsContainer.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        const systemDate = getSystemDateForPeriod(db.activePeriod);
+
+        filtered.forEach((athlete, index) => {
+          const offCuti = isOffOrCuti(athlete);
+          const isLunas = athlete.status === 'LUNAS';
+          const cleanNote = (athlete.catatan || '').trim();
+
+          let statusBadgeHtml = '';
+          if (isLunas) {
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                LUNAS
+              </span>
+            `;
+          } else if (offCuti) {
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+                OFF / CUTI
+              </span>
+            `;
+          } else {
+            statusBadgeHtml = `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                BELUM LUNAS
+              </span>
+            `;
+          }
+
+          let noteHtml = '<span class="text-slate-400 text-xs">-</span>';
+          let mobileNoteHtml = '';
+          if (cleanNote && cleanNote !== '-') {
+            const isTunggakanNote = hasTunggakanLama(athlete);
+            const isSpecialTag = ['PENGURUS', 'CASH', 'CUTI', 'OFF', 'BARU', 'NAIK KELAS', 'BARU NAIK', 'NAIK DARI'].some((k) =>
+              cleanNote.toUpperCase().includes(k)
+            );
+            const badgeClass = isTunggakanNote
+              ? 'bg-rose-50 text-rose-700 border border-rose-200/80'
+              : isSpecialTag
+              ? 'bg-sky-50 text-sky-800 border border-sky-200/80'
+              : 'bg-slate-100 text-slate-700';
+
+            noteHtml = `
+              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-medium leading-snug ${badgeClass}">
+                ${escapeHtml(cleanNote)}
+              </span>
+            `;
+            mobileNoteHtml = `
+              <div class="mt-2">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-medium leading-snug ${badgeClass}">
+                  ${escapeHtml(cleanNote)}
+                </span>
+              </div>
+            `;
+          }
+
+          // ---------------- 1. RENDER DESKTOP TABLE ROW ----------------
+          const tr = document.createElement('tr');
+          tr.className = `transition hover:bg-sky-50/50 ${
+            offCuti ? 'bg-amber-50/30' : !isLunas ? 'bg-rose-50/20' : ''
+          }`;
+
+          const quickLunasBtn = !isLunas
+            ? `<button
+                type="button"
+                data-action="quick-lunas"
+                data-id="${athlete.id}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-2xs transition active:scale-95 cursor-pointer"
+                title="Tandai Lunas (${systemDate})"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>Lunas</span>
+              </button>`
+            : '';
+
+          const waReminderBtn = !isLunas
+            ? `<button
+                type="button"
+                data-action="wa-reminder"
+                data-id="${athlete.id}"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 border border-teal-200 text-xs font-semibold transition active:scale-95 cursor-pointer"
+                title="Buat Pesan Pengingat WhatsApp"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>WA</span>
+              </button>`
+            : '';
+
+          const editBtn = `
+            <button
+              type="button"
+              data-action="edit"
+              data-id="${athlete.id}"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition active:scale-95 cursor-pointer"
+              title="Edit Data Pembayaran / Naik Kelas"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Edit</span>
+            </button>
+          `;
+
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 text-center text-xs font-semibold text-slate-500">${index + 1}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-900 leading-snug">${escapeHtml(athlete.nama)}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-[#0284c7] border border-sky-200/70">
+                ${escapeHtml(athlete.kelas)}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right font-bold ${
+              athlete.nominal > 0 ? 'text-slate-800' : 'text-slate-400'
+            }">
+              ${formatRupiah(athlete.nominal)}
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              ${statusBadgeHtml}
+            </td>
+            <td class="py-3.5 px-4 text-xs font-medium text-slate-600">
+              ${escapeHtml(athlete.tanggal || '-')}
+            </td>
+            <td class="py-3.5 px-4">
+              ${noteHtml}
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                ${quickLunasBtn}
+                ${waReminderBtn}
+                ${editBtn}
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+
+          // ---------------- 2. RENDER MOBILE CARD VIEW (< 768px) ----------------
+          const card = document.createElement('div');
+          card.className = `p-4 transition ${
+            offCuti ? 'bg-amber-50/35' : !isLunas ? 'bg-rose-50/20' : 'bg-white'
+          }`;
+
+          const mobileActionButtons = !isLunas
+            ? `<div class="grid grid-cols-12 gap-2 mt-3 pt-3 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-action="quick-lunas"
+                  data-id="${athlete.id}"
+                  class="col-span-5 touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white text-xs font-bold shadow-xs transition active:scale-95 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Lunas</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="wa-reminder"
+                  data-id="${athlete.id}"
+                  class="col-span-4 touch-btn inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 active:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition active:scale-95 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>WA</span>
+                </button>
+                <button
+                  type="button"
+                  data-action="edit"
+                  data-id="${athlete.id}"
+                  class="col-span-3 touch-btn inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 text-xs font-bold transition active:scale-95 cursor-pointer"
+                >
+                  <span>Edit</span>
+                </button>
+              </div>`
+            : `<div class="flex items-center justify-end mt-3 pt-2.5 border-t border-slate-100">
+                <button
+                  type="button"
+                  data-action="edit"
+                  data-id="${athlete.id}"
+                  class="touch-btn inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 active:bg-slate-200 text-slate-700 text-xs font-bold transition active:scale-95 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  <span>Edit / Naik Kelas</span>
+                </button>
+              </div>`;
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+                  <span>#${index + 1}</span>
+                  <span>•</span>
+                  <span class="text-[#0284c7] font-bold">${escapeHtml(athlete.kelas)}</span>
+                </div>
+                <h3 class="text-sm font-extrabold text-slate-900 leading-snug mt-0.5 break-words">
+                  ${escapeHtml(athlete.nama)}
+                </h3>
+              </div>
+              ${statusBadgeHtml}
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between text-xs bg-slate-50/90 px-3 py-2 rounded-xl border border-slate-100">
+              <div>
+                <span class="text-slate-400 block text-[10px] uppercase font-semibold">Nominal SPP</span>
+                <span class="font-extrabold ${athlete.nominal > 0 ? 'text-slate-900' : 'text-slate-400'}">
+                  ${formatRupiah(athlete.nominal)}
+                </span>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-400 block text-[10px] uppercase font-semibold">Tgl Bayar</span>
+                <span class="font-semibold text-slate-700">${escapeHtml(athlete.tanggal || '-')}</span>
+              </div>
+            </div>
+
+            ${mobileNoteHtml}
+            ${mobileActionButtons}
+          `;
+
+          mobileCardsContainer.appendChild(card);
+        });
+      }
+
+      // ==================== RENDER REKAP TAHUNAN ====================
+      function renderYearlyView() {
+        const selectedYear = db.activePeriod.split('-')[0];
+        document.getElementById('yearlyHeadingYear').textContent = selectedYear;
+        document.getElementById('yearlyBoxYear').textContent = selectedYear;
+        document.getElementById('yearlyTableYear').textContent = selectedYear;
+
+        const tbody = document.getElementById('yearlyMonthsTableBody');
+        tbody.innerHTML = '';
+
+        let grandTotalYear = 0;
+        let activeMonthsCount = 0;
+
+        MONTHS_ID.forEach((m) => {
+          const pKey = `${selectedYear}-${m.code}`;
+          const list = db.periods[pKey];
+          const hasData = Array.isArray(list);
+
+          const tr = document.createElement('tr');
+          tr.className = `transition ${hasData ? 'hover:bg-sky-50/60 bg-white' : 'bg-slate-50/40 text-slate-400'}`;
+
+          if (hasData) {
+            activeMonthsCount += 1;
+            const total = list.length;
+            const lunas = list.filter((a) => a.status === 'LUNAS').length;
+            const belum = total - lunas;
+            const pct = total > 0 ? Math.round((lunas / total) * 100) : 0;
+            const dana = list.reduce((sum, a) => sum + (Number(a.nominal) || 0), 0);
+            grandTotalYear += dana;
+
+            tr.innerHTML = `
+              <td class="py-3.5 px-4 font-bold text-slate-900">${m.name} ${selectedYear}</td>
+              <td class="py-3.5 px-4 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Arsip Aktif</span>
+              </td>
+              <td class="py-3.5 px-4 text-center font-semibold text-slate-700">${total}</td>
+              <td class="py-3.5 px-4 text-center font-bold text-emerald-600">${lunas}</td>
+              <td class="py-3.5 px-4 text-center font-bold text-rose-600">${belum}</td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-2">
+                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-[#0284c7] rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                  <span class="text-xs font-bold text-slate-700 w-9 text-right">${pct}%</span>
+                </div>
+              </td>
+              <td class="py-3.5 px-4 text-right font-extrabold text-slate-900">${formatRupiah(dana)}</td>
+              <td class="py-3.5 px-4 text-center">
+                <button
+                  type="button"
+                  data-open-period="${pKey}"
+                  class="px-3 py-1.5 rounded-lg bg-[#0284c7] hover:bg-sky-700 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  Buka Bulan
+                </button>
+              </td>
+            `;
+          } else {
+            tr.innerHTML = `
+              <td class="py-3.5 px-4 font-medium">${m.name} ${selectedYear}</td>
+              <td class="py-3.5 px-4 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-500">Belum Dibuat</span>
+              </td>
+              <td class="py-3.5 px-4 text-center">-</td>
+              <td class="py-3.5 px-4 text-center">-</td>
+              <td class="py-3.5 px-4 text-center">-</td>
+              <td class="py-3.5 px-4 text-xs">Belum ada data</td>
+              <td class="py-3.5 px-4 text-right">Rp0</td>
+              <td class="py-3.5 px-4 text-center">
+                <button
+                  type="button"
+                  data-create-period="${pKey}"
+                  class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 text-slate-600 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+                >
+                  + Buat
+                </button>
+              </td>
+            `;
+          }
+
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('yearlyGrandTotal').textContent = formatRupiah(grandTotalYear);
+        document.getElementById('yearlyActiveMonthsCount').textContent = `Dari ${activeMonthsCount} periode bulan tercatat pada ${selectedYear}`;
+
+        // Hitung Atlet dengan Tunggakan Beruntun atau Tunggakan Lama lintas periode
+        renderConsecutiveArrears();
+      }
+
+      function renderConsecutiveArrears() {
+        const tbody = document.getElementById('consecutiveArrearsBody');
+        const badge = document.getElementById('consecutiveArrearsCountBadge');
+        tbody.innerHTML = '';
+
+        const sortedKeys = getSortedPeriodKeys();
+        const athleteHistoryMap = new Map();
+
+        sortedKeys.forEach((pKey) => {
+          const list = db.periods[pKey] || [];
+          list.forEach((a) => {
+            const normName = a.nama.trim().toUpperCase();
+            if (!athleteHistoryMap.has(normName)) {
+              athleteHistoryMap.set(normName, {
+                nama: a.nama,
+                kelas: a.kelas,
+                latestPeriod: pKey,
+                latestId: a.id,
+                unpaidPeriods: [],
+                notes: [],
+                isOff: false,
+              });
+            }
+            const entry = athleteHistoryMap.get(normName);
+            entry.kelas = a.kelas;
+            entry.latestPeriod = pKey;
+            entry.latestId = a.id;
+            entry.isOff = isOffOnly(a);
+
+            if (a.status !== 'LUNAS' && !isOffOnly(a)) {
+              entry.unpaidPeriods.push(formatPeriodLabel(pKey));
+            }
+            if (hasTunggakanLama(a)) {
+              entry.notes.push(`${formatPeriodLabel(pKey)}: ${a.catatan}`);
+            }
+          });
+        });
+
+        const flagged = Array.from(athleteHistoryMap.values()).filter(
+          (entry) => !entry.isOff && (entry.unpaidPeriods.length > 1 || entry.notes.length > 0)
+        );
+
+        badge.textContent = `${flagged.length} Atlet Perlu Perhatian`;
+
+        if (flagged.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-8 px-4 text-center text-xs sm:text-sm text-slate-500">
+                Tidak ada atlet aktif dengan tunggakan beruntun saat ini.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        flagged.forEach((item, idx) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-rose-50/40 transition';
+
+          const detailParts = [];
+          if (item.unpaidPeriods.length > 0) {
+            detailParts.push(`Belum Lunas pada: <strong>${escapeHtml(item.unpaidPeriods.join(', '))}</strong>`);
+          }
+          if (item.notes.length > 0) {
+            detailParts.push(`Catatan: <em>${escapeHtml(item.notes[item.notes.length - 1])}</em>`);
+          }
+
+          tr.innerHTML = `
+            <td class="py-3 px-4 text-center text-xs font-semibold text-slate-500">${idx + 1}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(item.nama)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-50 text-[#0284c7] border border-sky-200/70">
+                ${escapeHtml(item.kelas)}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-xs text-rose-800 leading-relaxed">${detailParts.join('<br/>')}</td>
+            <td class="py-3 px-4 text-center">
+              <button
+                type="button"
+                data-jump-period="${item.latestPeriod}"
+                data-jump-name="${escapeHtml(item.nama)}"
+                class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer"
+              >
+                Lihat di ${escapeHtml(formatPeriodLabel(item.latestPeriod))}
+              </button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // ==================== MASTER REFRESH VIEW ====================
+      function refreshAllViews() {
+        syncPeriodHeaderUI();
+
+        const monthlyContainer = document.getElementById('monthlyViewContainer');
+        const yearlyContainer = document.getElementById('yearlyViewContainer');
+        const tabMonthly = document.getElementById('tabViewMonthly');
+        const tabYearly = document.getElementById('tabViewYearly');
+
+        if (viewMode === 'yearly') {
+          monthlyContainer.classList.add('hidden');
+          yearlyContainer.classList.remove('hidden');
+
+          tabYearly.className =
+            'min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#06b6d4] text-slate-950 shadow-xs transition cursor-pointer';
+          tabMonthly.className =
+            'min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 hover:text-white transition cursor-pointer';
+
+          renderYearlyView();
+          return;
+        }
+
+        // Mode Laporan Bulanan
+        yearlyContainer.classList.add('hidden');
+        monthlyContainer.classList.remove('hidden');
+
+        tabMonthly.className =
+          'min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#06b6d4] text-slate-950 shadow-xs transition cursor-pointer';
+        tabYearly.className =
+          'min-h-[36px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-sky-100 hover:text-white transition cursor-pointer';
+
+        const currentAthletes = getCurrentAthletes();
+        const emptyBanner = document.getElementById('emptyPeriodBanner');
+        const activeContent = document.getElementById('activePeriodContent');
+
+        if (!Array.isArray(currentAthletes)) {
+          emptyBanner.classList.remove('hidden');
+          activeContent.classList.add('hidden');
+          document.getElementById('emptyPeriodName').textContent = formatPeriodLabel(db.activePeriod);
+          return;
+        }
+
+        emptyBanner.classList.add('hidden');
+        activeContent.classList.remove('hidden');
+
+        renderKPIs(currentAthletes);
+        renderClassAnalytics(currentAthletes);
+        renderClassFilterTabs(currentAthletes);
+        renderTable(currentAthletes);
+      }
+
+      // ==================== ROLLOVER / BUKA BULAN BARU ====================
+      function openRolloverModal(prefillTargetKey = null) {
+        const sourceSelect = document.getElementById('rolloverSourcePeriod');
+        sourceSelect.innerHTML = '';
+
+        const keys = getSortedPeriodKeys();
+        keys.forEach((k) => {
+          const opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = `${formatPeriodLabel(k)} (${db.periods[k].length} Atlet)`;
+          sourceSelect.appendChild(opt);
+        });
+
+        // Pilih sumber terbaru yang tersedia
+        const latestSource = keys.includes(db.activePeriod) ? db.activePeriod : keys[keys.length - 1];
+        sourceSelect.value = latestSource;
+
+        const targetKey = prefillTargetKey || getNextPeriodKey(latestSource);
+        const [tYear, tMonth] = targetKey.split('-');
+
+        const targetYearSelect = document.getElementById('rolloverTargetYear');
+        if (!Array.from(targetYearSelect.options).some((o) => o.value === tYear)) {
+          const opt = document.createElement('option');
+          opt.value = tYear;
+          opt.textContent = tYear;
+          targetYearSelect.appendChild(opt);
+        }
+
+        document.getElementById('rolloverTargetMonth').value = tMonth;
+        targetYearSelect.value = tYear;
+
+        checkRolloverOverwriteWarning();
+
+        const modal = document.getElementById('rolloverModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeRolloverModal() {
+        const modal = document.getElementById('rolloverModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function checkRolloverOverwriteWarning() {
+        const tMonth = document.getElementById('rolloverTargetMonth').value;
+        const tYear = document.getElementById('rolloverTargetYear').value;
+        const targetKey = `${tYear}-${tMonth}`;
+        const warningEl = document.getElementById('rolloverOverwriteWarning');
+        if (Array.isArray(db.periods[targetKey])) {
+          warningEl.classList.remove('hidden');
+        } else {
+          warningEl.classList.add('hidden');
+        }
+      }
+
+      function executeRollover(sourceKey, targetKey, carryArrears, excludeOff) {
+        const sourceList = db.periods[sourceKey] || [];
+        const sourceLabel = formatPeriodLabel(sourceKey);
+
+        const rolledList = [];
+        sourceList.forEach((item, idx) => {
+          if (excludeOff && isOffOnly(item)) {
+            return;
+          }
+
+          let newNote = '';
+          const prevNote = (item.catatan || '').trim();
+
+          // Pertahankan tag peran/status khusus non-tunggakan
+          const preservedTags = [];
+          if (prevNote.toUpperCase().includes('PENGURUS')) preservedTags.push('Pengurus');
+          if (prevNote.toUpperCase().includes('CUTI')) preservedTags.push('Cuti');
+          if (prevNote.toUpperCase().includes('OFF')) preservedTags.push('OFF');
+
+          // Deteksi tunggakan otomatis jika bulan sebelumnya BELUM LUNAS dan bukan OFF
+          if (carryArrears && item.status !== 'LUNAS' && !isOffOnly(item)) {
+            const arrearsText = `Tunggakan SPP ${sourceLabel}`;
+            if (hasTunggakanLama(item) && !prevNote.toUpperCase().includes(sourceLabel.toUpperCase())) {
+              preservedTags.push(`${prevNote} + ${arrearsText}`);
+            } else {
+              preservedTags.push(arrearsText);
+            }
+          }
+
+          newNote = preservedTags.join(' | ');
+
+          rolledList.push({
+            id: 'atlet_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substring(2, 5),
+            nama: item.nama,
+            kelas: item.kelas,
+            status: 'BELUM LUNAS',
+            tanggal: isOffOnly(item) ? 'OFF' : '-',
+            nominal: 0,
+            catatan: newNote,
+          });
+        });
+
+        db.periods[targetKey] = rolledList;
+        db.activePeriod = targetKey;
+        viewMode = 'monthly';
+        saveDatabase();
+        closeRolloverModal();
+        refreshAllViews();
+        showToast(
+          `Periode ${formatPeriodLabel(targetKey)} berhasil dibuat (${rolledList.length} atlet disalin dari ${sourceLabel})`,
+          'success'
+        );
+      }
+
+      // ==================== AKSI CEPAT & EDIT ATLET ====================
+      function handleQuickLunas(id) {
+        const list = getCurrentAthletes();
+        if (!list) return;
+        const idx = list.findIndex((a) => a.id === id);
+        if (idx === -1) return;
+
+        const target = list[idx];
+        const stdNominal = TARIFF_MAP[target.kelas] || 0;
+        const todayStr = getSystemDateForPeriod(db.activePeriod);
+
+        list[idx] = {
+          ...target,
+          status: 'LUNAS',
+          tanggal: todayStr,
+          nominal: target.nominal > 0 ? target.nominal : stdNominal,
+        };
+
+        saveDatabase();
+        refreshAllViews();
+        showToast(`${target.nama} ditandai LUNAS pada ${todayStr} (${formatRupiah(list[idx].nominal)})`, 'success');
+      }
+
+      function openEditModal(id = null) {
+        if (!Array.isArray(db.periods[db.activePeriod])) {
+          showToast('Silakan buat/buka periode bulan ini terlebih dahulu sebelum menambah atlet.', 'error');
+          return;
+        }
+
+        const modal = document.getElementById('athleteModal');
+        const titleEl = document.getElementById('modalTitle');
+        const btnDelete = document.getElementById('btnDeleteAthlete');
+        const syncWrapper = document.getElementById('syncNewAthleteWrapper');
+
+        if (id) {
+          const item = db.periods[db.activePeriod].find((a) => a.id === id);
+          if (!item) return;
+          titleEl.textContent = `Edit Data Atlet (${formatPeriodLabel(db.activePeriod)})`;
+          document.getElementById('fieldId').value = item.id;
+          document.getElementById('fieldOriginalClass').value = item.kelas;
+          document.getElementById('fieldName').value = item.nama;
+          document.getElementById('fieldClass').value = item.kelas;
+          document.getElementById('fieldStatus').value = item.status;
+          document.getElementById('fieldNominal').value = item.nominal;
+          document.getElementById('fieldDate').value = item.tanggal === '-' ? '' : item.tanggal;
+          document.getElementById('fieldNote').value = item.catatan || '';
+          btnDelete.classList.remove('hidden');
+          syncWrapper.classList.add('hidden');
+        } else {
+          titleEl.textContent = `Tambah Atlet Baru (${formatPeriodLabel(db.activePeriod)})`;
+          const defaultClass = activeClassFilter !== 'ALL' ? activeClassFilter : 'Dasar 0 Rampal';
+          document.getElementById('fieldId').value = '';
+          document.getElementById('fieldOriginalClass').value = '';
+          document.getElementById('fieldName').value = '';
+          document.getElementById('fieldClass').value = defaultClass;
+          document.getElementById('fieldStatus').value = 'BELUM LUNAS';
+          document.getElementById('fieldNominal').value = 0;
+          document.getElementById('fieldDate').value = '';
+          document.getElementById('fieldNote').value = 'baru';
+          btnDelete.classList.add('hidden');
+
+          // Tampilkan opsi sinkronisasi ke bulan-bulan setelahnya jika ada
+          const futureKeys = getSortedPeriodKeys().filter((k) => k > db.activePeriod);
+          if (futureKeys.length > 0) {
+            syncWrapper.classList.remove('hidden');
+            document.getElementById('syncAfterPeriodName').textContent = formatPeriodLabel(db.activePeriod);
+            document.getElementById('chkSyncNewAthlete').checked = true;
+          } else {
+            syncWrapper.classList.add('hidden');
+          }
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeEditModal() {
+        const modal = document.getElementById('athleteModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openWaModal(id) {
+        const list = getCurrentAthletes();
+        if (!list) return;
+        const item = list.find((a) => a.id === id);
+        if (!item) return;
+
+        const periodLabel = formatPeriodLabel(db.activePeriod);
+        const stdNominal = TARIFF_MAP[item.kelas] || 0;
+        const cleanNote = (item.catatan || '').trim();
+        const extraNoteLine =
+          cleanNote && cleanNote !== '-'
+            ? `\n• Keterangan Administrasi: _${cleanNote}_`
+            : '';
+
+        const message =
+          `Assalamu'alaikum Wr. Wb. / Selamat Pagi/Siang Bapak/Ibu Orang Tua/Wali dari Ananda *${item.nama}*,\n\n` +
+          `Salam olahraga dari *Marabunta Swimming Club* 🏊‍♂️.\n` +
+          `Kami ingin menginformasikan rincian administrasi SPP periode *${periodLabel}* untuk Ananda:\n\n` +
+          `• Nama Atlet: *${item.nama}*\n` +
+          `• Kelompok/Kelas: *${item.kelas}*\n` +
+          `• Nominal SPP: *${formatRupiah(stdNominal)}*\n` +
+          `• Status Saat Ini: *BELUM LUNAS*${extraNoteLine}\n\n` +
+          `Mohon konfirmasinya apabila Bapak/Ibu sudah melakukan pembayaran agar dapat segera kami perbarui pada laporan klub.\n\n` +
+          `Terima kasih atas perhatian dan kerja samanya.\n` +
+          `— *Pengurus & Tim Pelatih Marabunta Swimming Club*`;
+
+        document.getElementById('waAthleteName').textContent = item.nama;
+        document.getElementById('waPeriodLabel').textContent = periodLabel;
+        const textarea = document.getElementById('waMessageText');
+        textarea.value = message;
+
+        const updateWaLink = () => {
+          const encoded = encodeURIComponent(textarea.value);
+          document.getElementById('btnOpenWaLink').href = `https://wa.me/?text=${encoded}`;
+        };
+
+        updateWaLink();
+        textarea.oninput = updateWaLink;
+
+        const modal = document.getElementById('waModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeWaModal() {
+        const modal = document.getElementById('waModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      // ==================== EXPORT CSV & BACKUP/RESTORE JSON ====================
+      function exportToCSV() {
+        const currentAthletes = getCurrentAthletes();
+        if (!currentAthletes) {
+          showToast('Periode ini belum memiliki data untuk diekspor.', 'error');
+          return;
+        }
+        const filtered = getFilteredAthletes(currentAthletes);
+        if (filtered.length === 0) {
+          showToast('Tidak ada baris data yang cocok dengan filter saat ini.', 'error');
+          return;
+        }
+
+        const periodLabel = formatPeriodLabel(db.activePeriod);
+        const headers = ['Periode', 'No', 'Nama Lengkap Atlet', 'Kelas', 'Status', 'Nominal (Rp)', 'Tanggal Pembayaran', 'Catatan'];
+        const rows = filtered.map((a, idx) => [
+          `"${periodLabel}"`,
+          idx + 1,
+          `"${(a.nama || '').replace(/"/g, '""')}"`,
+          `"${(a.kelas || '').replace(/"/g, '""')}"`,
+          `"${a.status}"`,
+          a.nominal || 0,
+          `"${(a.tanggal || '-').replace(/"/g, '""')}"`,
+          `"${(a.catatan || '').replace(/"/g, '""')}"`,
+        ]);
+
+        const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const scopeSlug =
+          activeClassFilter === 'ALL' ? 'Semua_Kelas' : activeClassFilter.replace(/\s+/g, '_');
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `Laporan_SPP_Marabunta_${db.activePeriod}_${scopeSlug}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(`Laporan CSV ${periodLabel} (${filtered.length} atlet) berhasil diunduh`, 'info');
+      }
+
+      function downloadJsonBackup() {
+        const payload = {
+          app: 'Marabunta Swimming Club SPP System',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          activePeriod: db.activePeriod,
+          periods: db.periods,
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const dateTag = new Date().toISOString().slice(0, 10);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `Backup_Database_SPP_Marabunta_${dateTag}.json`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast('File Backup Database (.JSON) berhasil diunduh!', 'success');
+      }
+
+      function handleRestoreJsonFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (!parsed || typeof parsed.periods !== 'object') {
+              throw new Error('Format file JSON tidak valid.');
+            }
+
+            const mode = document.querySelector('input[name="restoreMode"]:checked')?.value || 'merge';
+            const importedKeys = Object.keys(parsed.periods);
+
+            if (importedKeys.length === 0) {
+              throw new Error('File backup tidak memiliki data periode.');
+            }
+
+            if (mode === 'replace') {
+              db.periods = parsed.periods;
+              db.activePeriod = parsed.activePeriod && db.periods[parsed.activePeriod]
+                ? parsed.activePeriod
+                : importedKeys[importedKeys.length - 1];
+            } else {
+              // Merge per periode
+              importedKeys.forEach((k) => {
+                if (Array.isArray(parsed.periods[k])) {
+                  db.periods[k] = parsed.periods[k];
+                }
+              });
+            }
+
+            saveDatabase();
+            document.getElementById('backupModal').classList.add('hidden');
+            document.getElementById('backupModal').classList.remove('flex');
+            refreshAllViews();
+            showToast(`Berhasil memulihkan ${importedKeys.length} periode arsip dari file backup!`, 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Gagal membaca file JSON: pastikan file berasal dari Backup Marabunta SPP.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      function initEvents() {
+        // Pemilih Bulan & Tahun di Header
+        const handlePeriodDropdownChange = () => {
+          const m = document.getElementById('selectPeriodMonth').value;
+          const y = document.getElementById('selectPeriodYear').value;
+          db.activePeriod = `${y}-${m}`;
+          saveDatabase();
+          refreshAllViews();
+        };
+
+        document.getElementById('selectPeriodMonth').addEventListener('change', handlePeriodDropdownChange);
+        document.getElementById('selectPeriodYear').addEventListener('change', handlePeriodDropdownChange);
+
+        // Switcher Laporan Bulanan vs Rekap Tahunan
+        document.getElementById('tabViewMonthly').addEventListener('click', () => {
+          viewMode = 'monthly';
+          refreshAllViews();
+        });
+        document.getElementById('tabViewYearly').addEventListener('click', () => {
+          viewMode = 'yearly';
+          refreshAllViews();
+        });
+
+        // Empty Period Banner Buttons
+        document.getElementById('btnBannerRollover').addEventListener('click', () => {
+          openRolloverModal(db.activePeriod);
+        });
+        document.getElementById('btnBannerCreateEmpty').addEventListener('click', () => {
+          db.periods[db.activePeriod] = [];
+          saveDatabase();
+          refreshAllViews();
+          showToast(`Periode kosong ${formatPeriodLabel(db.activePeriod)} berhasil dibuat`, 'info');
+        });
+
+        // Delegasi klik pada tabel bulanan (Desktop) & kartu bulanan (Mobile)
+        const handleAthleteActionClick = (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+
+          if (action === 'quick-lunas') handleQuickLunas(id);
+          if (action === 'edit') openEditModal(id);
+          if (action === 'wa-reminder') openWaModal(id);
+        };
+
+        document.getElementById('athleteTableBody').addEventListener('click', handleAthleteActionClick);
+        document.getElementById('mobileAthleteCards').addEventListener('click', handleAthleteActionClick);
+
+        // Delegasi klik pada tabel rekap tahunan
+        document.getElementById('yearlyMonthsTableBody').addEventListener('click', (e) => {
+          const openBtn = e.target.closest('button[data-open-period]');
+          if (openBtn) {
+            db.activePeriod = openBtn.getAttribute('data-open-period');
+            viewMode = 'monthly';
+            saveDatabase();
+            refreshAllViews();
+            return;
+          }
+          const createBtn = e.target.closest('button[data-create-period]');
+          if (createBtn) {
+            const targetKey = createBtn.getAttribute('data-create-period');
+            openRolloverModal(targetKey);
+          }
+        });
+
+        // Delegasi klik pada daftar tunggakan beruntun
+        document.getElementById('consecutiveArrearsBody').addEventListener('click', (e) => {
+          const jumpBtn = e.target.closest('button[data-jump-period]');
+          if (!jumpBtn) return;
+          const pKey = jumpBtn.getAttribute('data-jump-period');
+          const name = jumpBtn.getAttribute('data-jump-name');
+
+          db.activePeriod = pKey;
+          viewMode = 'monthly';
+          activeClassFilter = 'ALL';
+          activeStatusFilter = 'ALL';
+          searchQuery = name;
+
+          document.getElementById('statusFilter').value = 'ALL';
+          document.getElementById('searchInput').value = name;
+          document.getElementById('btnClearSearch').classList.remove('hidden');
+
+          saveDatabase();
+          refreshAllViews();
+        });
+
+        // Filter Status & Search
+        document.getElementById('statusFilter').addEventListener('change', (e) => {
+          activeStatusFilter = e.target.value;
+          const list = getCurrentAthletes();
+          if (list) renderTable(list);
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const btnClearSearch = document.getElementById('btnClearSearch');
+
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          if (searchQuery.length > 0) {
+            btnClearSearch.classList.remove('hidden');
+          } else {
+            btnClearSearch.classList.add('hidden');
+          }
+          const list = getCurrentAthletes();
+          if (list) renderTable(list);
+        });
+
+        btnClearSearch.addEventListener('click', () => {
+          searchQuery = '';
+          searchInput.value = '';
+          btnClearSearch.classList.add('hidden');
+          const list = getCurrentAthletes();
+          if (list) renderTable(list);
+        });
+
+        // Reset Filters
+        const resetFilters = () => {
+          activeClassFilter = 'ALL';
+          activeStatusFilter = 'ALL';
+          searchQuery = '';
+          document.getElementById('statusFilter').value = 'ALL';
+          searchInput.value = '';
+          btnClearSearch.classList.add('hidden');
+          refreshAllViews();
+        };
+
+        document.getElementById('btnResetFilterAll').addEventListener('click', resetFilters);
+        document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+
+        // Header Action Buttons
+        document.getElementById('btnOpenAddModal').addEventListener('click', () => openEditModal(null));
+        document.getElementById('btnOpenRolloverModal').addEventListener('click', () => openRolloverModal(null));
+        document.getElementById('btnExportCSV').addEventListener('click', exportToCSV);
+
+        // Rollover Modal Events
+        document.getElementById('btnCloseRolloverModal').addEventListener('click', closeRolloverModal);
+        document.getElementById('btnCancelRolloverModal').addEventListener('click', closeRolloverModal);
+        document.getElementById('rolloverTargetMonth').addEventListener('change', checkRolloverOverwriteWarning);
+        document.getElementById('rolloverTargetYear').addEventListener('change', checkRolloverOverwriteWarning);
+
+        document.getElementById('rolloverForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const sourceKey = document.getElementById('rolloverSourcePeriod').value;
+          const tMonth = document.getElementById('rolloverTargetMonth').value;
+          const tYear = document.getElementById('rolloverTargetYear').value;
+          const targetKey = `${tYear}-${tMonth}`;
+          const carryArrears = document.getElementById('chkCarryArrears').checked;
+          const excludeOff = document.getElementById('chkExcludeOff').checked;
+
+          executeRollover(sourceKey, targetKey, carryArrears, excludeOff);
+        });
+
+        // Modal Athlete Form Events
+        document.getElementById('btnCloseAthleteModal').addEventListener('click', closeEditModal);
+        document.getElementById('btnCancelAthleteModal').addEventListener('click', closeEditModal);
+
+        // Fitur Cepat Naik Kelas
+        document.getElementById('btnPromoteNextClass').addEventListener('click', () => {
+          const classSelect = document.getElementById('fieldClass');
+          const currentIdx = CLASS_CONFIG.findIndex((c) => c.name === classSelect.value);
+          if (currentIdx === -1 || currentIdx >= CLASS_CONFIG.length - 1) {
+            showToast('Atlet sudah berada di kelas tertinggi (Prestasi 2026).', 'info');
+            return;
+          }
+          const prevClass = CLASS_CONFIG[currentIdx].name;
+          const nextClassObj = CLASS_CONFIG[currentIdx + 1];
+          classSelect.value = nextClassObj.name;
+
+          // Update nominal otomatis jika status LUNAS
+          if (document.getElementById('fieldStatus').value === 'LUNAS') {
+            document.getElementById('fieldNominal').value = nextClassObj.tariff;
+          }
+
+          const noteField = document.getElementById('fieldNote');
+          const promoNote = `Naik kelas dari ${prevClass}`;
+          if (!noteField.value.toLowerCase().includes('naik kelas')) {
+            noteField.value = noteField.value.trim() ? `${noteField.value.trim()} | ${promoNote}` : promoNote;
+          }
+          showToast(`Kelas dinaikkan ke ${nextClassObj.name} (${formatRupiah(nextClassObj.tariff)})`, 'success');
+        });
+
+        document.getElementById('btnUseStandardTariff').addEventListener('click', () => {
+          const cls = document.getElementById('fieldClass').value;
+          document.getElementById('fieldNominal').value = TARIFF_MAP[cls] || 0;
+        });
+
+        document.getElementById('btnUseTodayDate').addEventListener('click', () => {
+          document.getElementById('fieldDate').value = getSystemDateForPeriod(db.activePeriod);
+        });
+
+        document.getElementById('fieldStatus').addEventListener('change', (e) => {
+          if (e.target.value === 'LUNAS') {
+            const nomInput = document.getElementById('fieldNominal');
+            const dateInput = document.getElementById('fieldDate');
+            const cls = document.getElementById('fieldClass').value;
+            if (!Number(nomInput.value)) {
+              nomInput.value = TARIFF_MAP[cls] || 0;
+            }
+            if (!dateInput.value.trim()) {
+              dateInput.value = getSystemDateForPeriod(db.activePeriod);
+            }
+          }
+        });
+
+        document.getElementById('athleteForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const list = getCurrentAthletes();
+          if (!list) return;
+
+          const id = document.getElementById('fieldId').value;
+          const nama = document.getElementById('fieldName').value.trim();
+          const kelas = document.getElementById('fieldClass').value;
+          const status = document.getElementById('fieldStatus').value;
+          const nominal = Math.max(0, Number(document.getElementById('fieldNominal').value) || 0);
+          const tanggal = document.getElementById('fieldDate').value.trim() || '-';
+          const catatan = document.getElementById('fieldNote').value.trim();
+
+          if (!nama) return;
+
+          if (id) {
+            const idx = list.findIndex((a) => a.id === id);
+            if (idx !== -1) {
+              list[idx] = { id, nama, kelas, status, nominal, tanggal, catatan };
+              showToast(`Data ${nama} berhasil diperbarui`, 'success');
+            }
+          } else {
+            const newAthlete = {
+              id: 'atlet_' + Date.now(),
+              nama,
+              kelas,
+              status,
+              nominal,
+              tanggal,
+              catatan,
+            };
+            list.unshift(newAthlete);
+
+            // Sinkronisasi ke bulan-bulan berikutnya jika dicentang
+            const shouldSync = document.getElementById('chkSyncNewAthlete').checked;
+            if (shouldSync) {
+              const futureKeys = getSortedPeriodKeys().filter((k) => k > db.activePeriod);
+              futureKeys.forEach((fKey, fIdx) => {
+                db.periods[fKey].unshift({
+                  id: 'atlet_' + Date.now() + '_sync_' + fIdx,
+                  nama,
+                  kelas,
+                  status: 'BELUM LUNAS',
+                  nominal: 0,
+                  tanggal: '-',
+                  catatan: '',
+                });
+              });
+            }
+
+            showToast(`Atlet baru ${nama} ditambahkan ke ${kelas}`, 'success');
+          }
+
+          saveDatabase();
+          closeEditModal();
+          refreshAllViews();
+        });
+
+        document.getElementById('btnDeleteAthlete').addEventListener('click', () => {
+          const id = document.getElementById('fieldId').value;
+          const list = getCurrentAthletes();
+          if (!id || !list) return;
+          const target = list.find((a) => a.id === id);
+          db.periods[db.activePeriod] = list.filter((a) => a.id !== id);
+          saveDatabase();
+          closeEditModal();
+          refreshAllViews();
+          if (target) {
+            showToast(`Data ${target.nama} telah dihapus dari ${formatPeriodLabel(db.activePeriod)}`, 'error');
+          }
+        });
+
+        // Modal WA Events
+        document.getElementById('btnCloseWaModal').addEventListener('click', closeWaModal);
+        document.getElementById('btnCopyWaMessage').addEventListener('click', () => {
+          const textarea = document.getElementById('waMessageText');
+          textarea.select();
+          textarea.setSelectionRange(0, 99999);
+          try {
+            document.execCommand('copy');
+            showToast('Pesan pengingat WA berhasil disalin!', 'success');
+          } catch (err) {
+            showToast('Gagal menyalin otomatis, silakan salin manual dari kotak teks.', 'error');
+          }
+        });
+
+        // Modal Backup & Restore Events
+        const backupModal = document.getElementById('backupModal');
+        document.getElementById('btnOpenBackupModal').addEventListener('click', () => {
+          const count = getSortedPeriodKeys().length;
+          document.getElementById('backupPeriodCountBadge').textContent = `${count} Periode Tersimpan`;
+          document.getElementById('inputRestoreJsonFile').value = '';
+          backupModal.classList.remove('hidden');
+          backupModal.classList.add('flex');
+        });
+        document.getElementById('btnCloseBackupModal').addEventListener('click', () => {
+          backupModal.classList.add('hidden');
+          backupModal.classList.remove('flex');
+        });
+        document.getElementById('btnDownloadJsonBackup').addEventListener('click', downloadJsonBackup);
+        document.getElementById('btnDownloadStandaloneHtml').addEventListener('click', () => {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'index.html');
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          showToast('File aplikasi mandiri (index.html) berhasil diunduh!', 'success');
+        });
+        document.getElementById('inputRestoreJsonFile').addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleRestoreJsonFile(e.target.files[0]);
+          }
+        });
+
+        // Modal Reset Data Awal Events
+        const resetModal = document.getElementById('resetModal');
+        document.getElementById('btnTriggerResetConfirm').addEventListener('click', () => {
+          backupModal.classList.add('hidden');
+          backupModal.classList.remove('flex');
+          resetModal.classList.remove('hidden');
+          resetModal.classList.add('flex');
+        });
+        document.getElementById('btnCancelReset').addEventListener('click', () => {
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+        });
+        document.getElementById('btnConfirmReset').addEventListener('click', () => {
+          db = {
+            activePeriod: DEFAULT_PERIOD_KEY,
+            periods: {
+              [DEFAULT_PERIOD_KEY]: buildInitialDesember2026(),
+            },
+          };
+          saveDatabase();
+          resetModal.classList.add('hidden');
+          resetModal.classList.remove('flex');
+          viewMode = 'monthly';
+          resetFilters();
+          showToast('Database dikembalikan ke data awal PDF (Desember 2026)!', 'info');
+        });
+
+        // Tutup modal saat klik backdrop luar
+        [
+          document.getElementById('rolloverModal'),
+          document.getElementById('athleteModal'),
+          document.getElementById('waModal'),
+          backupModal,
+          resetModal,
+        ].forEach((modalEl) => {
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) {
+              modalEl.classList.add('hidden');
+              modalEl.classList.remove('flex');
+            }
+          });
+        });
+      }
+
+      // ==================== INISIALISASI APLIKASI ====================
+      window.addEventListener('DOMContentLoaded', () => {
+        loadDatabase();
+        initEvents();
+        refreshAllViews();
+      });
+    })();
+  </script>
+</body>
+</html>
