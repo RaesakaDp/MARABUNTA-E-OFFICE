@@ -8,6 +8,7 @@ const MONTH_NAMES = {
 };
 
 const CLASS_ORDER = [
+  'Cabang Pakisaji',
   'Dasar 0 Rampal',
   'Dasar 1 Rampal',
   'Dasar 2 Rampal',
@@ -17,6 +18,7 @@ const CLASS_ORDER = [
 ];
 
 const CLASS_FEES = {
+  'Cabang Pakisaji': 250000,
   'Dasar 0 Rampal': 225000,
   'Dasar 1 Rampal': 250000,
   'Dasar 2 Rampal': 275000,
@@ -27,6 +29,51 @@ const CLASS_FEES = {
 
 // Complete Initial Dataset from Marabunta Swimming Club PDFs (December 2026)
 const INITIAL_DEC_2026 = [
+  // ================= CABANG PAKISAJI (44) =================
+  { id: 'pk-1', name: 'Abid Azzan Rajendra (Azzam)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-2', name: 'Adnan Haritsya (Adnan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-3', name: 'Aesha Hiromi Salsabila (Hiromi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-4', name: 'Allianzul Azhar Pazky Rahman (Red)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '30/11/2026', amount: 250000, note: '' },
+  { id: 'pk-5', name: 'Andharu Biantara Hastama (Tama)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-6', name: 'Arkhanza Putra Dyandra (Arkha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 250000, note: '' },
+  { id: 'pk-7', name: 'Shalina', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 250000, note: '' },
+  { id: 'pk-8', name: 'Pratista', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-9', name: 'Maka Wijaya (Devand)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 115000, note: '' },
+  { id: 'pk-10', name: 'Farzana Nasyaua Elysia (Farza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-11', name: 'Fathen Al Ghilari (AA)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-12', name: 'Flonatta Shidole Adiva (Flo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
+  { id: 'pk-13', name: 'Gayatri Sekar Tunjung Murakabi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '07/12/2026', amount: 250000, note: '' },
+  { id: 'pk-14', name: 'Gevarie Andreas Suvanto (Varie)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '04/12/2026', amount: 250000, note: '' },
+  { id: 'pk-15', name: 'Mizan Ahmad Al Fatih', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-16', name: 'Anna Mae Ayudisha Wijaya (Vanna)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '10/12/2026', amount: 225000, note: '' },
+  { id: 'pk-17', name: 'Izz Abinaya Alla A (Alkar)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-18', name: 'Kartika Suci Hayuningrat (Kartika)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-19', name: 'Enzi Kaivan Al Ghifari (AL)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-20', name: 'Lanika Althafunnisa Wijaya (Alpha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 125000, note: '' },
+  { id: 'pk-21', name: 'Lingga Nur T (Lingga)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-22', name: 'Mayra Albehintan Hafiz (Memey)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: 'Cuti Sakit' },
+  { id: 'pk-23', name: 'Muhammad Fahrizal Hakim (Hakim)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-24', name: 'Muhammad Git (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-25', name: 'Muhammad Haidar', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-26', name: 'Muhammad Ri', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-27', name: 'Muhammad Zafran Aryadzaki (Zafhan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-28', name: 'Nayla Zahrotun Nafisah (Nafisah)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-29', name: 'Pradipta Bajra Wicaksono (Dipta)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-30', name: 'Putri Yuela (Qianzhi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '29/11/2026', amount: 125000, note: '' },
+  { id: 'pk-31', name: 'R. Darrendra Putra Wahyudi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 250000, note: 'Tertulis 03/12/2027 di PDF' },
+  { id: 'pk-32', name: 'Satrya Alhallah Burhanudin (Satrya)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-33', name: 'Tsania Nur Arifiyana (Tsania)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 225000, note: '' },
+  { id: 'pk-34', name: 'Tanpa Nama (Baris 34 PDF)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '12/2026', amount: 250000, note: 'Nama terpotong di PDF' },
+  { id: 'pk-35', name: 'Zaskia Haq Mecca Putri (Mecca)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-36', name: 'Zieda Asyraf A (Zieda)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-37', name: 'Aqilla Jovanka (Aqla)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 25000, note: '' },
+  { id: 'pk-38', name: 'Kenzo Nanarya Ihawan (Kenzo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 225000, note: 'Tertulis 02/12/2006 di PDF' },
+  { id: 'pk-39', name: 'Asyifa Nindya Putri Laksono (Syifa)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 150000, note: '' },
+  { id: 'pk-40', name: 'M. Harun Ar Rasyid (Harun)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-41', name: 'Attaya Uraningtiarum (Attaya)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-42', name: 'Farhana Mumtaza Shidoi (Vuntzza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 225000, note: '' },
+  { id: 'pk-43', name: 'Gibran Dijan Altaria (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-44', name: 'Muhammad Hafiz Ramadha', className: 'Cabang Pakisaji', status: 'LUNAS', date: '', amount: 0, note: 'Lunas+Pendaftaran (Cek nominal)' },
   // ================= DASAR 0 RAMPAL (47) =================
   { id: 'd0-1', name: 'ARESA MAHERA RAFIKA', className: 'Dasar 0 Rampal', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
   { id: 'd0-2', name: 'JOVANKA ERIZA ANANDHITA', className: 'Dasar 0 Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
