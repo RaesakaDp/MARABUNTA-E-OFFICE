@@ -491,6 +491,7 @@ function renderAthletesList() {
             <button data-action="quick-unpay" data-id="${a.id}" class="btn-touch col-span-2 py-2 px-2 bg-slate-100 active:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition cursor-pointer">
               Batalkan Lunas
             </button>
+            <button data-action="pdf" data-id="${a.id}" class="btn-touch py-2 px-2 bg-sky-700 text-white rounded-xl text-xs font-extrabold cursor-pointer">PDF</button>
           `}
           <button data-action="edit" data-id="${a.id}" class="btn-touch col-span-1 py-2 px-2 bg-sky-100 active:bg-sky-200 text-sky-900 rounded-xl text-xs font-extrabold transition cursor-pointer">
             Edit
@@ -1062,3 +1063,138 @@ document.getElementById('btnResetAllData').addEventListener('click', () => {
 // Initialize App
 loadDatabase();
 renderAll();
+
+// =======================================================
+// FITUR 1: CETAK KUITANSI PDF OTOMATIS (jsPDF)
+// =======================================================
+function generateReceiptPDF(athlete) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [148, 105] }); // Ukuran A6
+  const periodLabel = formatPeriodLabel(getPeriodKey());
+  const noKwitansi = `MSC/${activeYear}${activeMonth}/${athlete.id.toUpperCase()}`;
+
+  // Header Biru Marabunta
+  doc.setFillColor(12, 74, 110);
+  doc.rect(0, 0, 148, 22, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(14);
+  doc.setFont('helvetica', 'bold');
+  doc.text('MARABUNTA SWIMMING CLUB', 10, 11);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text('BUKTI PEMBAYARAN SPP RESMI', 10, 16.5);
+  doc.text(`No: ${noKwitansi}`, 138, 11, { align: 'right' });
+
+  // Isi Kuitansi
+  doc.setTextColor(30, 41, 59);
+  doc.setFontSize(9);
+  const startY = 34;
+  const rows = [
+    ['Telah terima dari', `: Orang Tua / Wali dari ${athlete.name}`],
+    ['Kelompok / Kelas', `: ${athlete.className}`],
+    ['Untuk Pembayaran', `: Iuran SPP Periode ${periodLabel}`],
+    ['Tanggal Bayar', `: ${athlete.date || getTodayFormatted()}`],
+    ['Keterangan', `: ${athlete.note || 'Lunas'}`]
+  ];
+  rows.forEach(([label, val], idx) => {
+    doc.setFont('helvetica', 'bold');
+    doc.text(label, 10, startY + idx * 8);
+    doc.setFont('helvetica', 'normal');
+    doc.text(val, 46, startY + idx * 8);
+  });
+
+  // Kotak Nominal
+  doc.setFillColor(236, 253, 245);
+  doc.setDrawColor(16, 185, 129);
+  doc.roundedRect(10, 76, 65, 16, 2, 2, 'FD');
+  doc.setTextColor(6, 95, 70);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.text('TOTAL DITERIMA:', 14, 82);
+  doc.setFontSize(12);
+  doc.text(formatRupiah(athlete.amount), 14, 89);
+
+  // Stempel / Tanda Tangan
+  doc.setTextColor(30, 41, 59);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Malang, ${getTodayFormatted()}`, 112, 76, { align: 'center' });
+  doc.setFont('helvetica', 'bold');
+  doc.text('Pengurus / Bendahara', 112, 92, { align: 'center' });
+
+  doc.save(`Kuitansi_SPP_${athlete.name.replace(/\s+/g, '_')}_${getPeriodKey()}.pdf`);
+  showToast(`Kuitansi PDF ${athlete.name} diunduh!`);
+}
+
+// Hubungkan tombol 'pdf' ke listener klik yang sudah ada
+const originalHandleAction = handleAthleteActionClick;
+document.getElementById('athleteTableBody').removeEventListener('click', handleAthleteActionClick);
+document.getElementById('athleteMobileCards').removeEventListener('click', handleAthleteActionClick);
+
+function enhancedHandleActionClick(e) {
+  const btn = e.target.closest('button[data-action="pdf"]');
+  if (btn) {
+    const id = btn.getAttribute('data-id');
+    const athlete = (getCurrentAthletes() || []).find(a => a.id === id);
+    if (athlete) generateReceiptPDF(athlete);
+    return;
+  }
+  originalHandleAction(e);
+}
+document.getElementById('athleteTableBody').addEventListener('click', enhancedHandleActionClick);
+document.getElementById('athleteMobileCards').addEventListener('click', enhancedHandleActionClick);
+
+// =======================================================
+// FITUR 2: SINKRONISASI CLOUD GOOGLE SHEETS
+// =======================================================
+const CLOUD_URL_KEY = 'marabunta_cloud_url';
+const cloudInput = document.getElementById('inputCloudUrl');
+if (cloudInput) {
+  cloudInput.value = localStorage.getItem(CLOUD_URL_KEY) || '';
+  cloudInput.addEventListener('input', (e) => {
+    localStorage.setItem(CLOUD_URL_KEY, e.target.value.trim());
+  });
+}
+
+document.getElementById('btnCloudPush')?.addEventListener('click', async () => {
+  const url = (cloudInput.value || '').trim();
+  if (!url) return alert('Masukkan URL Web App Google Sheets terlebih dahulu.');
+  showToast('Menyimpan data ke Google Sheets...');
+  try {
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(periodsDB)
+    });
+    showToast('✓ Data berhasil dikirim ke Google Sheets!');
+  } catch (err) {
+    alert('Gagal menyimpan ke Cloud: ' + err.message);
+  }
+});
+
+document.getElementById('btnCloudPull')?.addEventListener('click', async () => {
+  const url = (cloudInput.value || '').trim();
+  if (!url) return alert('Masukkan URL Web App Google Sheets terlebih dahulu.');
+  showToast('Menarik data terbaru dari Google Sheets...');
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (Object.keys(data).length === 0) return showToast('Database Cloud masih kosong.');
+    periodsDB = { ...periodsDB, ...data };
+    saveDatabase();
+    renderAll();
+    showToast('✓ Data terbaru berhasil ditarik dari Cloud!');
+  } catch (err) {
+    alert('Gagal menarik dari Cloud. Pastikan akses Web App diset "Anyone".');
+  }
+});
+
+// =======================================================
+// FITUR 3: DAFTARKAN SERVICE WORKER (WEB APP / PWA)
+// =======================================================
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

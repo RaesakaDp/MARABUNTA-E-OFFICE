@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c4a6e">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
@@ -464,6 +467,18 @@
         Simpan cadangan database seluruh bulan & tahun ke file <strong>.JSON</strong> agar data tetap aman atau bisa dipindahkan ke HP/laptop pengurus lainnya.
       </p>
       <div class="space-y-2.5">
+        <div class="p-3 bg-sky-50 border border-sky-200 rounded-xl space-y-2 mb-3">
+  <label class="block text-xs font-bold uppercase text-sky-900">URL Web App Google Sheets</label>
+  <input id="inputCloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+  <div class="grid grid-cols-2 gap-2">
+    <button id="btnCloudPush" class="btn-touch py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold cursor-pointer">
+      ↑ Simpan ke Cloud
+    </button>
+    <button id="btnCloudPull" class="btn-touch py-2 px-3 bg-sky-700 hover:bg-sky-800 text-white rounded-lg text-xs font-bold cursor-pointer">
+      ↓ Tarik dari Cloud
+    </button>
+  </div>
+</div>
         <button id="btnDownloadJson" class="btn-touch w-full py-2.5 px-4 bg-sky-700 hover:bg-sky-800 text-white rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
           <span>Download File Cadangan (.JSON)</span>
         </button>
