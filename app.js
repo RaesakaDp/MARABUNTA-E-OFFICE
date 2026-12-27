@@ -1126,36 +1126,6 @@ document.getElementById('btnOpenRollover').addEventListener('click', openRollove
 document.getElementById('btnCloseRollover').addEventListener('click', closeRolloverModal);
 document.getElementById('btnCancelRollover').addEventListener('click', closeRolloverModal);
 
-// Export CSV (Active Period)
-document.getElementById('btnExportCsv').addEventListener('click', () => {
-  const list = getCurrentAthletes();
-  if (!list) {
-    showToast('Tidak ada data pada periode ini untuk diexport');
-    return;
-  }
-  const key = getPeriodKey();
-  const headers = ['No', 'Periode', 'Nama Lengkap', 'Kelas', 'Status', 'Nominal', 'Tanggal Pembayaran', 'Catatan'];
-  const rows = list.map((a, i) => [
-    i + 1,
-    `"${formatPeriodLabel(key)}"`,
-    `"${a.name.replace(/"/g, '""')}"`,
-    `"${a.className}"`,
-    `"${a.status}"`,
-    a.amount,
-    `"${a.date}"`,
-    `"${(a.note || '').replace(/"/g, '""')}"`
-  ].join(','));
-  const csv = [headers.join(','), ...rows].join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `Laporan_SPP_Marabunta_${key}.csv`;
-  link.click();
-  URL.revokeObjectURL(url);
-  showToast(`File CSV ${formatPeriodLabel(key)} diunduh`);
-});
-
 // Backup & Restore Modal (Lokal JSON Darurat)
 const backupModal = document.getElementById('backupModal');
 document.getElementById('btnOpenBackup').addEventListener('click', () => {
@@ -1202,19 +1172,54 @@ document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
   e.target.value = '';
 });
 
-document.getElementById('btnResetAllData').addEventListener('click', () => {
-  if (confirm('Kembalikan seluruh database online ke data awal PDF (Desember 2026 + Pakisaji)? Semua bulan lain yang baru dibuat akan dihapus.')) {
-    periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
-    activeYear = '2026';
-    activeMonth = '12';
-    document.getElementById('selectYear').value = activeYear;
-    document.getElementById('selectMonth').value = activeMonth;
-    saveDatabase();
-    backupModal.classList.add('hidden');
-    backupModal.classList.remove('flex');
-    switchView('MONTHLY');
-    showToast('Database online dikembalikan ke data awal PDF');
-  }
+// =======================================================
+// MODAL KONFIRMASI RESET DATABASE (ANTI SALAH KLIK)
+// =======================================================
+const resetConfirmModal = document.getElementById('resetConfirmModal');
+const inputResetConfirmText = document.getElementById('inputResetConfirmText');
+const btnConfirmResetFinal = document.getElementById('btnConfirmResetFinal');
+
+function openResetConfirmModal() {
+  inputResetConfirmText.value = '';
+  btnConfirmResetFinal.disabled = true;
+  resetConfirmModal.classList.remove('hidden');
+  resetConfirmModal.classList.add('flex');
+  setTimeout(() => inputResetConfirmText.focus(), 100);
+}
+
+function closeResetConfirmModal() {
+  resetConfirmModal.classList.add('hidden');
+  resetConfirmModal.classList.remove('flex');
+}
+
+// Klik tombol Reset di menu Backup → buka modal konfirmasi
+document.getElementById('btnResetAllData')?.addEventListener('click', () => {
+  openResetConfirmModal();
+});
+
+// Tutup modal saat klik Batal
+document.getElementById('btnCancelResetModal')?.addEventListener('click', closeResetConfirmModal);
+
+// Aktifkan tombol "Ya, Reset Sekarang" hanya jika ketikan tepat "RESET"
+inputResetConfirmText?.addEventListener('input', (e) => {
+  const isValid = e.target.value.trim().toUpperCase() === 'RESET';
+  btnConfirmResetFinal.disabled = !isValid;
+});
+
+// Eksekusi reset ke data awal PDF
+btnConfirmResetFinal?.addEventListener('click', () => {
+  periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
+  activeYear = '2026';
+  activeMonth = '12';
+  document.getElementById('selectYear').value = activeYear;
+  document.getElementById('selectMonth').value = activeMonth;
+  saveDatabase();
+
+  closeResetConfirmModal();
+  backupModal.classList.add('hidden');
+  backupModal.classList.remove('flex');
+  switchView('MONTHLY');
+  showToast('Database online berhasil dikembalikan ke data awal PDF');
 });
 
 // Register Service Worker (PWA)
@@ -1640,6 +1645,222 @@ if (typeof renderExpenses === 'function') {
 }
 
 // =======================================================
+// 1. FILTER & SIMPAN METODE BAYAR (CASH / TRANSFER)
+// =======================================================
+let methodFilter = 'ALL';
+
+// Helper untuk membaca metode bayar dari field `method` atau teks `note` lama (misal "Cash")
+function detectPaymentMethod(a) {
+  if (a.method) return a.method.toUpperCase();
+  const n = (a.note || '').toLowerCase();
+  if (n.includes('cash') || n.includes('tunai')) return 'CASH';
+  if (n.includes('tf') || n.includes('transfer')) return 'TRANSFER';
+  return '';
+}
+
+// Perluas getFilteredAthletes agar ikut menyaring berdasarkan Metode Bayar
+const _origGetFiltered = getFilteredAthletes;
+getFilteredAthletes = function() {
+  const base = _origGetFiltered();
+  if (methodFilter === 'ALL') return base;
+  return base.filter(a => detectPaymentMethod(a) === methodFilter);
+};
+
+document.getElementById('methodFilter')?.addEventListener('change', (e) => {
+  methodFilter = e.target.value;
+  renderAthletesList();
+});
+
+// Reset filter metode saat tombol "Tampilkan Semua Atlet" diklik
+document.getElementById('btnClearFilters')?.addEventListener('click', () => {
+  methodFilter = 'ALL';
+  const mf = document.getElementById('methodFilter');
+  if (mf) mf.value = 'ALL';
+});
+
+// Isi & simpan pilihan metode bayar di Modal Edit/Tambah Atlet
+const _origOpenAthleteModal = openAthleteModal;
+openAthleteModal = function(athlete = null) {
+  _origOpenAthleteModal(athlete);
+  const methodEl = document.getElementById('inputMethod');
+  if (methodEl) methodEl.value = athlete ? detectPaymentMethod(athlete) : '';
+};
+
+document.getElementById('athleteForm')?.addEventListener('submit', () => {
+  const methodVal = document.getElementById('inputMethod')?.value || '';
+  const list = getCurrentAthletes();
+  if (!list || list.length === 0) return;
+  const id = document.getElementById('editId').value;
+  // Tunggu 1 tick agar handler utama selesai menyimpan data ke list
+  setTimeout(() => {
+    const target = id ? list.find(a => a.id === id) : list[0];
+    if (target) {
+      target.method = methodVal;
+      saveDatabase();
+    }
+  }, 50);
+});
+
+
+// =======================================================
+// 2. GRAFIK KEUANGAN INTERAKTIF (CHART.JS)
+// =======================================================
+let yearlyChartInstance = null;
+
+function renderYearlyChart() {
+  const canvas = document.getElementById('yearlyFinanceChart');
+  if (!canvas || typeof Chart === 'undefined') return;
+
+  const yearLabel = document.getElementById('chartYearLabel');
+  if (yearLabel) yearLabel.textContent = activeYear;
+
+  const months = Object.keys(MONTH_NAMES).sort();
+  const labels = months.map(m => MONTH_NAMES[m].slice(0, 3));
+
+  const incomeData = months.map(m => {
+    const list = periodsDB[`${activeYear}-${m}`] || [];
+    return list
+      .filter(a => a.status === 'LUNAS')
+      .reduce((sum, a) => sum + (Number(a.amount) || 0), 0);
+  });
+
+  const expenseData = months.map(m => {
+    const expList = (typeof expensesDB !== 'undefined' && expensesDB[`${activeYear}-${m}`])
+      ? expensesDB[`${activeYear}-${m}`]
+      : [];
+    return expList.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  });
+
+  if (yearlyChartInstance) {
+    yearlyChartInstance.destroy();
+  }
+
+  yearlyChartInstance = new Chart(canvas, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Pemasukan SPP',
+          data: incomeData,
+          backgroundColor: 'rgba(16, 185, 129, 0.85)',
+          borderRadius: 6
+        },
+        {
+          label: 'Pengeluaran (Gaji & Ops)',
+          data: expenseData,
+          backgroundColor: 'rgba(244, 63, 94, 0.8)',
+          borderRadius: 6
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `${ctx.dataset.label}: ${formatRupiah(ctx.raw)}`
+          }
+        },
+        legend: {
+          position: 'top',
+          labels: { boxWidth: 12, font: { weight: 'bold', size: 11 } }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: (val) => val >= 1000000 ? `Rp${(val / 1000000).toFixed(1)}jt` : formatRupiah(val),
+            font: { size: 10 }
+          }
+        },
+        x: {
+          ticks: { font: { size: 11, weight: 'bold' } }
+        }
+      }
+    }
+  });
+}
+
+// Sambungkan grafik agar ikut ter-update saat buka tab Rekap Tahunan
+const _origYearlyForChart = renderYearlyRecap;
+renderYearlyRecap = function() {
+  _origYearlyForChart();
+  renderYearlyChart();
+};
+
+
+// =======================================================
+// 3. ANTREAN PENGINGAT WA MASSAL (BELUM LUNAS)
+// =======================================================
+let waQueueList = [];
+let waQueueIndex = 0;
+
+const waQueueModal = document.getElementById('waQueueModal');
+
+function renderWaQueueItem() {
+  if (waQueueList.length === 0) return;
+
+  if (waQueueIndex >= waQueueList.length) {
+    waQueueModal.classList.add('hidden');
+    waQueueModal.classList.remove('flex');
+    showToast('Semua antrean pengingat WA selesai!');
+    return;
+  }
+
+  const athlete = waQueueList[waQueueIndex];
+  const fee = formatRupiah(CLASS_FEES[athlete.className] || 250000);
+  const periodLabel = formatPeriodLabel(getPeriodKey());
+  const extraNote = athlete.note ? `\nCatatan administrasi: *${athlete.note}*` : '';
+  const msg = `Halo Bapak/Ibu Orang Tua/Wali dari *${athlete.name}*,\n\nKami dari Pengurus *Marabunta Swimming Club* menginformasikan bahwa iuran SPP untuk kelompok *${athlete.className}* periode *${periodLabel}* sebesar *${fee}* tercatat *BELUM LUNAS*.${extraNote}\n\nMohon konfirmasi apabila sudah melakukan pembayaran. Terima kasih.`;
+
+  document.getElementById('waQueueProgress').textContent = `Atlet ${waQueueIndex + 1} dari ${waQueueList.length} belum lunas`;
+  document.getElementById('waQueueName').textContent = athlete.name;
+  document.getElementById('waQueueMeta').textContent = `${athlete.className} • ${periodLabel}`;
+  document.getElementById('waQueueFee').textContent = fee;
+  document.getElementById('waQueueMessage').value = msg;
+  document.getElementById('btnWaQueueSend').href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+}
+
+document.getElementById('btnOpenWaQueue')?.addEventListener('click', () => {
+  const list = getFilteredAthletes().filter(a => a.status !== 'LUNAS');
+  if (list.length === 0) {
+    showToast('Tidak ada atlet belum lunas pada filter saat ini!');
+    return;
+  }
+  waQueueList = list;
+  waQueueIndex = 0;
+  renderWaQueueItem();
+  waQueueModal.classList.remove('hidden');
+  waQueueModal.classList.add('flex');
+});
+
+document.getElementById('waQueueMessage')?.addEventListener('input', (e) => {
+  document.getElementById('btnWaQueueSend').href = `https://wa.me/?text=${encodeURIComponent(e.target.value)}`;
+});
+
+document.getElementById('btnWaQueueSkip')?.addEventListener('click', () => {
+  waQueueIndex += 1;
+  renderWaQueueItem();
+});
+
+document.getElementById('btnWaQueueSend')?.addEventListener('click', () => {
+  // Geser ke atlet berikutnya sesaat setelah WhatsApp terbuka
+  setTimeout(() => {
+    waQueueIndex += 1;
+    renderWaQueueItem();
+  }, 400);
+});
+
+document.getElementById('btnCloseWaQueue')?.addEventListener('click', () => {
+  waQueueModal.classList.add('hidden');
+  waQueueModal.classList.remove('flex');
+});
+
+// =======================================================
 // AUTENTIKASI FIREBASE (LOGIN / LOGOUT)
 // =======================================================
 const auth = firebase.auth();
@@ -1749,3 +1970,190 @@ if (typeof saveExpensesDB === 'function') {
     updateMonthlyNetProfit();
   };
 }
+
+// =======================================================
+// EKSPOR LAPORAN CSV OTOMATIS RAPI DI EXCEL (DENGAN TABEL)
+// =======================================================
+function exportMonthlyCSV() {
+  const key = getPeriodKey();
+  const periodLabel = formatPeriodLabel(key);
+  const athletes = getCurrentAthletes() || [];
+  const expenses = (typeof expensesDB !== 'undefined' && expensesDB[key]) ? expensesDB[key] : [];
+
+  // Hitung ringkasan keuangan
+  const paidAthletes = athletes.filter(a => a.status === 'LUNAS');
+  const totalIncome = paidAthletes.reduce((sum, a) => sum + (Number(a.amount) || 0), 0);
+  const totalCoachExp = expenses
+    .filter(e => (e.category || '').toUpperCase() === 'GAJI')
+    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  const totalOpsExp = expenses
+    .filter(e => (e.category || '').toUpperCase() !== 'GAJI')
+    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  const totalExpense = totalCoachExp + totalOpsExp;
+  const netProfit = totalIncome - totalExpense;
+
+  // Helper agar teks aman di dalam sel CSV (menggunakan pemisah titik koma ';' untuk Excel Indonesia)
+  const esc = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+  const row = (arr) => arr.map(esc).join(';');
+
+  const lines = [];
+
+  // Baris khusus agar Excel otomatis memisahkan kolom berdasarkan titik koma (;)
+  lines.push('sep=;');
+
+  // --- JUDUL & RINGKASAN ---
+  lines.push(row(['LAPORAN SPP & KEUANGAN MARABUNTA SWIMMING CLUB']));
+  lines.push(row(['Periode', periodLabel]));
+  lines.push(row(['Tanggal Ekspor', new Date().toLocaleDateString('id-ID')]));
+  lines.push('');
+
+  // --- TABEL 1: RINGKASAN KEUANGAN ---
+  lines.push(row(['RINGKASAN KEUANGAN', 'NOMINAL (Rp)']));
+  lines.push(row(['Total Atlet', athletes.length]));
+  lines.push(row(['Atlet Sudah Lunas', paidAthletes.length]));
+  lines.push(row(['Atlet Belum Lunas', athletes.length - paidAthletes.length]));
+  lines.push(row(['Total Pemasukan SPP', totalIncome]));
+  lines.push(row(['Pengeluaran Gaji Pelatih', totalCoachExp]));
+  lines.push(row(['Pengeluaran Operasional', totalOpsExp]));
+  lines.push(row(['Total Pengeluaran', totalExpense]));
+  lines.push(row(['LABA BERSIH', netProfit]));
+  lines.push('');
+
+  // --- TABEL 2: DAFTAR PEMBAYARAN SPP ATLET ---
+  lines.push(row(['DAFTAR PEMBAYARAN SPP ATLET']));
+  lines.push(row(['No', 'Nama Atlet', 'Kelompok / Kelas', 'Status', 'Metode Bayar', 'Nominal (Rp)', 'Tanggal Bayar', 'Catatan']));
+
+  athletes.forEach((a, idx) => {
+    const method = typeof detectPaymentMethod === 'function' ? detectPaymentMethod(a) : (a.method || '');
+    lines.push(row([
+      idx + 1,
+      a.name || '-',
+      a.className || '-',
+      a.status || 'BELUM LUNAS',
+      method || '-',
+      Number(a.amount) || 0,
+      a.date || '-',
+      a.note || ''
+    ]));
+  });
+  lines.push('');
+
+  // --- TABEL 3: RINCIAN PENGELUARAN KLUB ---
+  lines.push(row(['RINCIAN PENGELUARAN KLUB']));
+  lines.push(row(['No', 'Tanggal', 'Kategori', 'Keterangan', 'Nominal (Rp)']));
+
+  if (expenses.length === 0) {
+    lines.push(row(['-', '-', '-', 'Belum ada pengeluaran bulan ini', 0]));
+  } else {
+    expenses.forEach((e, idx) => {
+      lines.push(row([
+        idx + 1,
+        e.date || '-',
+        e.category || 'OPERASIONAL',
+        e.description || '-',
+        Number(e.amount) || 0
+      ]));
+    });
+  }
+
+  // Tambahkan UTF-8 BOM (\uFEFF) agar karakter & format terbaca benar di Microsoft Excel
+  const csvContent = '\uFEFF' + lines.join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `Laporan_SPP_Marabunta_${key}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+
+  if (typeof showToast === 'function') {
+    showToast(`Laporan CSV ${periodLabel} berhasil diunduh`);
+  }
+}
+
+// Sambungkan otomatis ke tombol ekspor CSV (sesuaikan ID tombol jika berbeda)
+document.getElementById('btnExportCSV')?.addEventListener('click', exportMonthlyCSV);
+
+// =======================================================
+// UI/UX: PROGRESS BAR, SKELETON, TRANSISI & HIGHLIGHT
+// =======================================================
+
+// 1. Update Progress Bar SPP Visual setiap kali renderSummary() jalan
+function updateSppProgressBar() {
+  const list = getCurrentAthletes();
+  if (!list) return;
+
+  const scoped = selectedClass === 'ALL' ? list : list.filter(a => a.className === selectedClass);
+  const total = scoped.length;
+  const paid = scoped.filter(a => a.status === 'LUNAS').length;
+  const pct = total > 0 ? Math.round((paid / total) * 100) : 0;
+
+  const fillEl = document.getElementById('sppProgressFill');
+  const textEl = document.getElementById('sppProgressText');
+
+  if (fillEl) fillEl.style.width = `${pct}%`;
+  if (textEl) textEl.textContent = `${pct}% (${paid} / ${total} atlet)`;
+}
+
+const _origRenderSummaryForUI = renderSummary;
+renderSummary = function() {
+  _origRenderSummaryForUI();
+  updateSppProgressBar();
+};
+
+// 2. Transisi halus setiap kali pindah tab (Bulanan / Pengeluaran / Tahunan)
+if (typeof switchView === 'function') {
+  const _origSwitchView = switchView;
+  switchView = function(view) {
+    _origSwitchView(view);
+    const map = {
+      MONTHLY: 'monthlyViewContainer',
+      YEARLY: 'yearlyViewContainer',
+      EXPENSES: 'expensesViewContainer'
+    };
+    const el = document.getElementById(map[view]);
+    if (el) {
+      el.classList.remove('view-animate');
+      void el.offsetWidth; // trigger ulang animasi
+      el.classList.add('view-animate');
+    }
+  };
+}
+
+// 3. Helper efek Skeleton Loading saat pertama kali tarik data
+function showAthletesSkeleton(show) {
+  const sk = document.getElementById('athletesSkeleton');
+  if (!sk) return;
+  sk.classList.toggle('hidden', !show);
+}
+
+// Tampilkan skeleton sesaat saat baru mulai memuat halaman (hilang otomatis saat data ada)
+showAthletesSkeleton(true);
+const _origRenderListForUI = renderAthletesList;
+renderAthletesList = function() {
+  _origRenderListForUI();
+  showAthletesSkeleton(false);
+};
+
+// 4. Efek highlight hijau lembut saat baris atlet diklik / di-update
+let lastUpdatedAthleteId = null;
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const row = btn.closest('[data-id], tr');
+  if (row && row.dataset.id) {
+    lastUpdatedAthleteId = row.dataset.id;
+    setTimeout(() => {
+      const updatedEl = document.querySelector(`[data-id="${lastUpdatedAthleteId}"]`);
+      if (updatedEl) {
+        updatedEl.classList.remove('row-updated-flash');
+        void updatedEl.offsetWidth;
+        updatedEl.classList.add('row-updated-flash');
+      }
+    }, 80);
+  }
+});
