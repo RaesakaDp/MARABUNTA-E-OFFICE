@@ -1226,3 +1226,526 @@ if ('serviceWorker' in navigator) {
 
 // Initialize App
 loadDatabase();
+
+// =======================================================
+// FITUR PENGELUARAN CLUB (GAJI PELATIH & OPERASIONAL)
+// =======================================================
+const EXP_STORAGE_KEY = 'marabunta_expenses_v1';
+const EXP_DOC_REF = db.collection('marabunta_spp').doc('pengeluaran_club');
+
+let expensesDB = {}; // Format: { "2026-12": [ { id, category, title, amount, date, note } ] }
+let selectedExpenseCat = 'ALL';
+
+function saveExpensesDB() {
+  localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(expensesDB));
+  EXP_DOC_REF.set({
+    expenses: expensesDB,
+    updatedAt: new Date().toISOString()
+  }).catch((err) => console.error('Gagal simpan pengeluaran ke Firestore:', err));
+}
+
+function loadExpensesDB() {
+  try {
+    const raw = localStorage.getItem(EXP_STORAGE_KEY);
+    if (raw) expensesDB = JSON.parse(raw);
+  } catch (e) {}
+
+  EXP_DOC_REF.onSnapshot((doc) => {
+    if (doc.exists && doc.data().expenses) {
+      expensesDB = doc.data().expenses;
+      localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(expensesDB));
+      if (activeView === 'EXPENSES') renderExpenses();
+    }
+  });
+}
+
+function getCurrentExpenses() {
+  const key = getPeriodKey();
+  if (!expensesDB[key]) expensesDB[key] = [];
+  return expensesDB[key];
+}
+
+function renderExpenses() {
+  const key = getPeriodKey();
+  const periodLabel = formatPeriodLabel(key);
+  document.getElementById('expPeriodLabel').textContent = periodLabel;
+
+  // Hitung pemasukan SPP bulan aktif
+  const athletes = periodsDB[key] || [];
+  const totalIncome = athletes
+    .filter(a => a.status === 'LUNAS')
+    .reduce((sum, a) => sum + (Number(a.amount) || 0), 0);
+
+  // Hitung pengeluaran bulan aktif
+  const expList = getCurrentExpenses();
+  const totalCoach = expList
+    .filter(e => e.category === 'GAJI_PELATIH')
+    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  const totalOps = expList
+    .filter(e => e.category === 'OPERASIONAL')
+    .reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+  const balance = totalIncome - (totalCoach + totalOps);
+
+  document.getElementById('expKpiIncome').textContent = formatRupiah(totalIncome);
+  document.getElementById('expKpiCoach').textContent = formatRupiah(totalCoach);
+  document.getElementById('expKpiOps').textContent = formatRupiah(totalOps);
+  const balEl = document.getElementById('expKpiBalance');
+  balEl.textContent = formatRupiah(balance);
+  balEl.className = `text-lg sm:text-2xl font-extrabold mt-1.5 truncate ${balance < 0 ? 'text-rose-600' : 'text-slate-900'}`;
+
+  // Filter kategori
+  const filtered = selectedExpenseCat === 'ALL'
+    ? expList
+    : expList.filter(e => e.category === selectedExpenseCat);
+
+  const tbody = document.getElementById('expenseTableBody');
+  const mobileBox = document.getElementById('expenseMobileCards');
+  const emptyBox = document.getElementById('expenseEmptyState');
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '';
+    mobileBox.innerHTML = '';
+    emptyBox.classList.remove('hidden');
+    return;
+  }
+  emptyBox.classList.add('hidden');
+
+  const catLabel = (c) => c === 'GAJI_PELATIH' ? 'Gaji Pelatih' : 'Operasional';
+  const catBadge = (c) => c === 'GAJI_PELATIH'
+    ? 'bg-sky-100 text-sky-800'
+    : 'bg-amber-100 text-amber-800';
+
+  // Mobile cards
+  mobileBox.innerHTML = filtered.map((e, i) => `
+    <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-xs space-y-2">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${catBadge(e.category)}">${catLabel(e.category)}</span>
+          <h4 class="font-extrabold text-sm text-slate-900 mt-1">${escapeHtml(e.title)}</h4>
+          <p class="text-[11px] text-slate-500">${escapeHtml(e.date || '-')}${e.note ? ' • ' + escapeHtml(e.note) : ''}</p>
+        </div>
+        <span class="font-extrabold text-sm text-rose-600 shrink-0">${formatRupiah(e.amount)}</span>
+      </div>
+      <div class="flex justify-end">
+        <button data-exp-edit="${e.id}" class="btn-touch px-3 py-1.5 bg-sky-100 text-sky-900 rounded-xl text-xs font-bold cursor-pointer">Edit</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Desktop table
+  tbody.innerHTML = filtered.map((e, i) => `
+    <tr class="hover:bg-slate-50 transition">
+      <td class="py-3 px-4 text-center text-slate-400 font-medium">${i + 1}</td>
+      <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(e.date || '-')}</td>
+      <td class="py-3 px-4 whitespace-nowrap">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${catBadge(e.category)}">${catLabel(e.category)}</span>
+      </td>
+      <td class="py-3 px-4 font-bold text-slate-900">
+        ${escapeHtml(e.title)}
+        ${e.note ? `<span class="block text-xs font-normal text-slate-500">${escapeHtml(e.note)}</span>` : ''}
+      </td>
+      <td class="py-3 px-4 font-bold text-rose-600 whitespace-nowrap">${formatRupiah(e.amount)}</td>
+      <td class="py-3 px-4 text-right">
+        <button data-exp-edit="${e.id}" class="px-2.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-lg text-xs font-bold cursor-pointer">Edit</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// Perluas fungsi switchView untuk mendukung tab EXPENSES
+const _origSwitchView = switchView;
+switchView = function(view) {
+  const expContainer = document.getElementById('expensesViewContainer');
+  const btnExp = document.getElementById('viewTabExpenses');
+  const btnM = document.getElementById('viewTabMonthly');
+  const btnY = document.getElementById('viewTabYearly');
+
+  if (view === 'EXPENSES') {
+    activeView = 'EXPENSES';
+    [btnM, btnY].forEach(b => {
+      b.className = 'view-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-sky-100 hover:bg-white/10 transition cursor-pointer';
+    });
+    btnExp.className = 'view-tab active flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white text-sky-900 shadow-sm transition cursor-pointer';
+    document.getElementById('monthlyViewContainer').classList.add('hidden');
+    document.getElementById('emptyPeriodBanner').classList.add('hidden');
+    document.getElementById('yearlyViewContainer').classList.add('hidden');
+    expContainer.classList.remove('hidden');
+    renderExpenses();
+  } else {
+    expContainer.classList.add('hidden');
+    btnExp.className = 'view-tab flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-sky-100 hover:bg-white/10 transition cursor-pointer';
+    _origSwitchView(view);
+  }
+};
+
+// Perluas renderAll agar ikut memperbarui tampilan pengeluaran saat bulan/tahun diganti
+const _origRenderAll = renderAll;
+renderAll = function() {
+  if (activeView === 'EXPENSES') {
+    renderSummary();
+    renderExpenses();
+  } else {
+    _origRenderAll();
+  }
+};
+
+document.getElementById('viewTabExpenses')?.addEventListener('click', () => switchView('EXPENSES'));
+
+// Filter kategori pengeluaran
+document.querySelectorAll('.exp-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedExpenseCat = btn.getAttribute('data-exp-cat');
+    document.querySelectorAll('.exp-tab').forEach(b => {
+      const active = b.getAttribute('data-exp-cat') === selectedExpenseCat;
+      b.className = active
+        ? 'exp-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-800 text-white shadow-sm transition whitespace-nowrap cursor-pointer'
+        : 'exp-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition whitespace-nowrap cursor-pointer';
+    });
+    renderExpenses();
+  });
+});
+
+// Modal Tambah / Edit Pengeluaran
+const expenseModal = document.getElementById('expenseModal');
+function openExpenseModal(item = null) {
+  document.getElementById('expenseModalTitle').textContent = item ? 'Edit Pengeluaran' : `Tambah Pengeluaran (${formatPeriodLabel(getPeriodKey())})`;
+  document.getElementById('editExpenseId').value = item ? item.id : '';
+  document.getElementById('expInputCategory').value = item ? item.category : (selectedExpenseCat !== 'ALL' ? selectedExpenseCat : 'GAJI_PELATIH');
+  document.getElementById('expInputTitle').value = item ? item.title : '';
+  document.getElementById('expInputAmount').value = item ? item.amount : '';
+  document.getElementById('expInputDate').value = item ? item.date : getTodayFormatted();
+  document.getElementById('expInputNote').value = item ? item.note : '';
+  document.getElementById('btnDeleteExpense').classList.toggle('hidden', !item);
+  expenseModal.classList.remove('hidden');
+  expenseModal.classList.add('flex');
+}
+function closeExpenseModal() {
+  expenseModal.classList.add('hidden');
+  expenseModal.classList.remove('flex');
+}
+
+document.getElementById('btnOpenExpenseModal')?.addEventListener('click', () => openExpenseModal(null));
+document.getElementById('btnCloseExpenseModal')?.addEventListener('click', closeExpenseModal);
+document.getElementById('btnCancelExpenseModal')?.addEventListener('click', closeExpenseModal);
+
+document.getElementById('expenseForm')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const list = getCurrentExpenses();
+  const id = document.getElementById('editExpenseId').value;
+  const payload = {
+    category: document.getElementById('expInputCategory').value,
+    title: document.getElementById('expInputTitle').value.trim(),
+    amount: Number(document.getElementById('expInputAmount').value) || 0,
+    date: document.getElementById('expInputDate').value.trim(),
+    note: document.getElementById('expInputNote').value.trim()
+  };
+
+  if (id) {
+    const idx = list.findIndex(x => x.id === id);
+    if (idx !== -1) list[idx] = { ...list[idx], ...payload };
+    showToast('Pengeluaran diperbarui');
+  } else {
+    list.unshift({ id: 'exp-' + Date.now(), ...payload });
+    showToast('Pengeluaran ditambahkan');
+  }
+  saveExpensesDB();
+  closeExpenseModal();
+  renderExpenses();
+});
+
+document.getElementById('btnDeleteExpense')?.addEventListener('click', () => {
+  const id = document.getElementById('editExpenseId').value;
+  if (!id || !confirm('Hapus catatan pengeluaran ini?')) return;
+  expensesDB[getPeriodKey()] = getCurrentExpenses().filter(x => x.id !== id);
+  saveExpensesDB();
+  closeExpenseModal();
+  renderExpenses();
+  showToast('Pengeluaran dihapus');
+});
+
+function handleExpenseEditClick(e) {
+  const btn = e.target.closest('button[data-exp-edit]');
+  if (!btn) return;
+  const item = getCurrentExpenses().find(x => x.id === btn.getAttribute('data-exp-edit'));
+  if (item) openExpenseModal(item);
+}
+document.getElementById('expenseTableBody')?.addEventListener('click', handleExpenseEditClick);
+document.getElementById('expenseMobileCards')?.addEventListener('click', handleExpenseEditClick);
+
+// Mulai sinkronisasi pengeluaran
+loadExpensesDB();
+
+// =======================================================
+// FITUR INTERAKTIVITAS & RESPONSIVITAS TAMBAHAN
+// =======================================================
+
+// 1. Indikator Koneksi Online / Offline Real-Time
+const connBadge = document.getElementById('connStatusBadge');
+function updateConnectionStatus() {
+  if (!connBadge) return;
+  if (navigator.onLine) {
+    connBadge.textContent = 'Online';
+    connBadge.className = 'ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-100 border border-emerald-300/30';
+  } else {
+    connBadge.textContent = 'Offline (Lokal)';
+    connBadge.className = 'ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/30 text-amber-100 border border-amber-300/40';
+  }
+}
+window.addEventListener('online', () => {
+  updateConnectionStatus();
+  showToast('Kembali online — data tersinkronisasi ke Firebase');
+});
+window.addEventListener('offline', () => {
+  updateConnectionStatus();
+  showToast('Mode Offline: Perubahan disimpan sementara di HP');
+});
+updateConnectionStatus();
+
+// 2. Floating Button "Kembali ke Atas"
+const btnBackToTop = document.getElementById('btnBackToTop');
+if (btnBackToTop) {
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 350) {
+      btnBackToTop.classList.remove('opacity-0', 'pointer-events-none');
+      btnBackToTop.classList.add('opacity-100');
+    } else {
+      btnBackToTop.classList.add('opacity-0', 'pointer-events-none');
+      btnBackToTop.classList.remove('opacity-100');
+    }
+  });
+  btnBackToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+// 3. Shortcut Keyboard di Laptop (Tekan '/' atau 'Ctrl+K' untuk langsung mencari)
+window.addEventListener('keydown', (e) => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+  if ((e.key === '/' && !isTyping) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+    e.preventDefault();
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl && activeView === 'MONTHLY') {
+      searchEl.focus();
+      searchEl.select();
+    }
+  }
+  // Tekan 'Escape' untuk menutup modal yang terbuka
+  if (e.key === 'Escape') {
+    ['athleteModal', 'rolloverModal', 'waModal', 'backupModal', 'expenseModal'].forEach(id => {
+      const m = document.getElementById(id);
+      if (m && !m.classList.contains('hidden')) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    });
+  }
+});
+
+// 4. Getaran halus (Haptic Feedback) saat menandai Lunas di HP
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action="quick-pay"]');
+  if (btn && navigator.vibrate) {
+    navigator.vibrate(25);
+  }
+});
+
+// =======================================================
+// ANIMASI COUNT-UP NOMINAL ANGKA KPI (EASE-OUT)
+// =======================================================
+function animateValue(el, endValue, { isCurrency = false, isPercent = false, duration = 650 } = {}) {
+  if (!el) return;
+  const target = Number(endValue) || 0;
+  const start = Number(el.dataset.lastVal) || 0;
+
+  // Jika nilainya sama persis, tidak perlu animasi ulang
+  if (start === target && el.textContent.trim() !== '') return;
+
+  // Batal animasi sebelumnya jika user cepat berpindah tab/filter
+  if (el._animFrame) cancelAnimationFrame(el._animFrame);
+
+  const startTime = performance.now();
+  el.dataset.lastVal = target;
+
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    // Kurva ease-out cubic agar cepat di awal & halus di akhir
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (target - start) * eased);
+
+    if (isCurrency) {
+      el.textContent = formatRupiah(current);
+    } else if (isPercent) {
+      el.textContent = `${current}%`;
+    } else {
+      el.textContent = current.toLocaleString('id-ID');
+    }
+
+    if (progress < 1) {
+      el._animFrame = requestAnimationFrame(step);
+    }
+  }
+
+  el._animFrame = requestAnimationFrame(step);
+}
+
+// Helper untuk mengubah teks "Rp1.250.000" atau "75%" menjadi angka murni
+function parseNumericText(text) {
+  const num = Number(String(text || '').replace(/[^0-9-]/g, ''));
+  return isNaN(num) ? 0 : num;
+}
+
+// Sambungkan ke renderSummary()
+const _origRenderSummaryForAnim = renderSummary;
+renderSummary = function() {
+  _origRenderSummaryForAnim();
+  const list = getCurrentAthletes();
+  if (!list) return;
+
+  const scoped = selectedClass === 'ALL' ? list : list.filter(a => a.className === selectedClass);
+  const total = scoped.length;
+  const paidList = scoped.filter(a => a.status === 'LUNAS');
+  const unpaidCount = total - paidList.length;
+  const totalAmount = paidList.reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
+  const paidPct = total > 0 ? Math.round((paidList.length / total) * 100) : 0;
+
+  animateValue(document.getElementById('kpiTotalAthletes'), total, { duration: 500 });
+  animateValue(document.getElementById('kpiTotalCollected'), totalAmount, { isCurrency: true, duration: 750 });
+  animateValue(document.getElementById('kpiPaidCount'), paidList.length, { duration: 550 });
+  animateValue(document.getElementById('kpiPaidPercent'), paidPct, { isPercent: true, duration: 550 });
+  animateValue(document.getElementById('kpiUnpaidCount'), unpaidCount, { duration: 550 });
+  animateValue(document.getElementById('kpiUnpaidPercent'), 100 - paidPct, { isPercent: true, duration: 550 });
+};
+
+// Sambungkan ke renderYearlyRecap()
+if (typeof renderYearlyRecap === 'function') {
+  const _origYearlyForAnim = renderYearlyRecap;
+  renderYearlyRecap = function() {
+    _origYearlyForAnim();
+    const el = document.getElementById('yearlyGrandTotal');
+    if (el) animateValue(el, parseNumericText(el.textContent), { isCurrency: true, duration: 800 });
+  };
+}
+
+// Sambungkan ke renderExpenses() (jika fitur Pengeluaran sudah terpasang)
+if (typeof renderExpenses === 'function') {
+  const _origExpForAnim = renderExpenses;
+  renderExpenses = function() {
+    _origExpForAnim();
+    animateValue(document.getElementById('expKpiIncome'), parseNumericText(document.getElementById('expKpiIncome')?.textContent), { isCurrency: true, duration: 700 });
+    animateValue(document.getElementById('expKpiCoach'), parseNumericText(document.getElementById('expKpiCoach')?.textContent), { isCurrency: true, duration: 700 });
+    animateValue(document.getElementById('expKpiOps'), parseNumericText(document.getElementById('expKpiOps')?.textContent), { isCurrency: true, duration: 700 });
+    animateValue(document.getElementById('expKpiBalance'), parseNumericText(document.getElementById('expKpiBalance')?.textContent), { isCurrency: true, duration: 800 });
+  };
+}
+
+// =======================================================
+// AUTENTIKASI FIREBASE (LOGIN / LOGOUT)
+// =======================================================
+const auth = firebase.auth();
+const loginScreen = document.getElementById('loginScreen');
+const loginCard = document.getElementById('loginCard');
+const loginForm = document.getElementById('loginForm');
+const loginError = document.getElementById('loginError');
+const btnLoginSubmit = document.getElementById('btnLoginSubmit');
+const loginBtnText = document.getElementById('loginBtnText');
+
+// Tombol lihat / sembunyikan password
+document.getElementById('togglePasswordBtn')?.addEventListener('click', () => {
+  const pwd = document.getElementById('loginPassword');
+  pwd.type = pwd.type === 'password' ? 'text' : 'password';
+});
+
+// Pantau status login pengguna
+auth.onAuthStateChanged((user) => {
+  if (user) {
+    // Berhasil login → sembunyikan layar login & muat database
+    loginScreen.classList.add('hidden');
+    loadDatabase();
+    if (typeof loadExpensesDB === 'function') loadExpensesDB();
+  } else {
+    // Belum login → tampilkan layar login
+    loginScreen.classList.remove('hidden');
+  }
+});
+
+// Proses submit form login
+loginForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  loginError.classList.add('hidden');
+  btnLoginSubmit.disabled = true;
+  loginBtnText.textContent = 'Memeriksa akun...';
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    showToast('Selamat datang kembali!');
+  } catch (err) {
+    loginError.textContent = 'Email atau password salah. Pastikan akun sudah terdaftar.';
+    loginError.classList.remove('hidden');
+    loginCard.classList.remove('shake');
+    void loginCard.offsetWidth; // trigger ulang animasi
+    loginCard.classList.add('shake');
+  } finally {
+    btnLoginSubmit.disabled = false;
+    loginBtnText.textContent = 'Masuk ke Dashboard';
+  }
+});
+
+// Proses Logout
+document.getElementById('btnLogout')?.addEventListener('click', () => {
+  if (confirm('Keluar dari akun pengurus?')) {
+    auth.signOut().then(() => {
+      showToast('Anda telah keluar');
+    });
+  }
+});
+
+// =======================================================
+// TAMPILKAN LABA BERSIH DI TAB LAPORAN BULANAN
+// =======================================================
+function updateMonthlyNetProfit() {
+  const key = getPeriodKey();
+  const list = periodsDB[key] || [];
+  const totalIncome = list
+    .filter(a => a.status === 'LUNAS')
+    .reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
+
+  const expList = (typeof expensesDB !== 'undefined' && expensesDB[key]) ? expensesDB[key] : [];
+  const totalExpense = expList.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+  const netProfit = totalIncome - totalExpense;
+
+  const profitEl = document.getElementById('kpiNetProfit');
+  const expLabelEl = document.getElementById('kpiTotalExpenseLabel');
+
+  if (profitEl) {
+    if (typeof animateValue === 'function') {
+      animateValue(profitEl, netProfit, { isCurrency: true, duration: 750 });
+    } else {
+      profitEl.textContent = formatRupiah(netProfit);
+    }
+    // Jika minus (rugi), teks otomatis berubah warna merah muda
+    profitEl.classList.toggle('text-rose-300', netProfit < 0);
+  }
+  if (expLabelEl) {
+    expLabelEl.textContent = `Keluar: ${formatRupiah(totalExpense)}`;
+  }
+}
+
+// Otomatis panggil setiap kali renderSummary() berjalan (termasuk saat ganti bulan/status)
+const _origRenderSummaryForProfit = renderSummary;
+renderSummary = function() {
+  _origRenderSummaryForProfit();
+  updateMonthlyNetProfit();
+};
+
+// Otomatis perbarui Laba Bersih di Laporan Bulanan setiap kali pengeluaran berubah
+if (typeof saveExpensesDB === 'function') {
+  const _origSaveExpForProfit = saveExpensesDB;
+  saveExpensesDB = function() {
+    _origSaveExpForProfit();
+    updateMonthlyNetProfit();
+  };
+}
