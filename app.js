@@ -1,3 +1,20 @@
+// =======================================================
+// KONFIGURASI FIREBASE FIRESTORE (MARABUNTA-SPP-WEB)
+// =======================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyBfQZbMc6cdjzlOWRGJ6lr43qOUaU1ynL4",
+  authDomain: "marabunta-spp.firebaseapp.com",
+  projectId: "marabunta-spp",
+  storageBucket: "marabunta-spp.firebasestorage.app",
+  messagingSenderId: "390648324017",
+  appId: "1:390648324017:web:4d3dc08dfc70fbedf1e790",
+  measurementId: "G-HC4DH54Q6Y"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const DB_DOC_REF = db.collection('marabunta_spp').doc('database_utama');
+
 const STORAGE_KEY = 'marabunta_spp_multiperiod_v2';
 const LEGACY_STORAGE_KEY = 'marabunta_spp_dec_2026_v1';
 
@@ -8,72 +25,27 @@ const MONTH_NAMES = {
 };
 
 const CLASS_ORDER = [
-  'Cabang Pakisaji',
   'Dasar 0 Rampal',
   'Dasar 1 Rampal',
   'Dasar 2 Rampal',
   'Pemula Rampal',
-  'Praprestasi Rampal',
-  'Prestasi Rampal'
+  'Prapres',
+  'Prestasi 2026',
+  'Cabang Pakisaji'
 ];
 
 const CLASS_FEES = {
-  'Cabang Pakisaji': 250000,
   'Dasar 0 Rampal': 225000,
   'Dasar 1 Rampal': 250000,
   'Dasar 2 Rampal': 275000,
   'Pemula Rampal': 300000,
-  'Praprestasi Rampal': 350000,
-  'Prestasi Rampal': 350000
+  'Prapres': 350000,
+  'Prestasi 2026': 350000,
+  'Cabang Pakisaji': 250000
 };
 
 // Complete Initial Dataset from Marabunta Swimming Club PDFs (December 2026)
 const INITIAL_DEC_2026 = [
-  // ================= CABANG PAKISAJI (44) =================
-  { id: 'pk-1', name: 'Abid Azzan Rajendra (Azzam)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
-  { id: 'pk-2', name: 'Adnan Haritsya (Adnan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
-  { id: 'pk-3', name: 'Aesha Hiromi Salsabila (Hiromi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
-  { id: 'pk-4', name: 'Allianzul Azhar Pazky Rahman (Red)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '30/11/2026', amount: 250000, note: '' },
-  { id: 'pk-5', name: 'Andharu Biantara Hastama (Tama)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-6', name: 'Arkhanza Putra Dyandra (Arkha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 250000, note: '' },
-  { id: 'pk-7', name: 'Shalina', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 250000, note: '' },
-  { id: 'pk-8', name: 'Pratista', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-9', name: 'Maka Wijaya (Devand)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 115000, note: '' },
-  { id: 'pk-10', name: 'Farzana Nasyaua Elysia (Farza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-11', name: 'Fathen Al Ghilari (AA)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-12', name: 'Flonatta Shidole Adiva (Flo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
-  { id: 'pk-13', name: 'Gayatri Sekar Tunjung Murakabi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '07/12/2026', amount: 250000, note: '' },
-  { id: 'pk-14', name: 'Gevarie Andreas Suvanto (Varie)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '04/12/2026', amount: 250000, note: '' },
-  { id: 'pk-15', name: 'Mizan Ahmad Al Fatih', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-16', name: 'Anna Mae Ayudisha Wijaya (Vanna)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '10/12/2026', amount: 225000, note: '' },
-  { id: 'pk-17', name: 'Izz Abinaya Alla A (Alkar)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-18', name: 'Kartika Suci Hayuningrat (Kartika)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-19', name: 'Enzi Kaivan Al Ghifari (AL)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
-  { id: 'pk-20', name: 'Lanika Althafunnisa Wijaya (Alpha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 125000, note: '' },
-  { id: 'pk-21', name: 'Lingga Nur T (Lingga)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-22', name: 'Mayra Albehintan Hafiz (Memey)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: 'Cuti Sakit' },
-  { id: 'pk-23', name: 'Muhammad Fahrizal Hakim (Hakim)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-24', name: 'Muhammad Git (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-25', name: 'Muhammad Haidar', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-26', name: 'Muhammad Ri', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
-  { id: 'pk-27', name: 'Muhammad Zafran Aryadzaki (Zafhan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
-  { id: 'pk-28', name: 'Nayla Zahrotun Nafisah (Nafisah)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
-  { id: 'pk-29', name: 'Pradipta Bajra Wicaksono (Dipta)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
-  { id: 'pk-30', name: 'Putri Yuela (Qianzhi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '29/11/2026', amount: 125000, note: '' },
-  { id: 'pk-31', name: 'R. Darrendra Putra Wahyudi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 250000, note: 'Tertulis 03/12/2027 di PDF' },
-  { id: 'pk-32', name: 'Satrya Alhallah Burhanudin (Satrya)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-33', name: 'Tsania Nur Arifiyana (Tsania)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 225000, note: '' },
-  { id: 'pk-34', name: 'Tanpa Nama (Baris 34 PDF)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '12/2026', amount: 250000, note: 'Nama terpotong di PDF' },
-  { id: 'pk-35', name: 'Zaskia Haq Mecca Putri (Mecca)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-36', name: 'Zieda Asyraf A (Zieda)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-37', name: 'Aqilla Jovanka (Aqla)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 25000, note: '' },
-  { id: 'pk-38', name: 'Kenzo Nanarya Ihawan (Kenzo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 225000, note: 'Tertulis 02/12/2006 di PDF' },
-  { id: 'pk-39', name: 'Asyifa Nindya Putri Laksono (Syifa)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 150000, note: '' },
-  { id: 'pk-40', name: 'M. Harun Ar Rasyid (Harun)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
-  { id: 'pk-41', name: 'Attaya Uraningtiarum (Attaya)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-42', name: 'Farhana Mumtaza Shidoi (Vuntzza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 225000, note: '' },
-  { id: 'pk-43', name: 'Gibran Dijan Altaria (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
-  { id: 'pk-44', name: 'Muhammad Hafiz Ramadha', className: 'Cabang Pakisaji', status: 'LUNAS', date: '', amount: 0, note: 'Lunas+Pendaftaran (Cek nominal)' },
   // ================= DASAR 0 RAMPAL (47) =================
   { id: 'd0-1', name: 'ARESA MAHERA RAFIKA', className: 'Dasar 0 Rampal', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
   { id: 'd0-2', name: 'JOVANKA ERIZA ANANDHITA', className: 'Dasar 0 Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
@@ -244,60 +216,106 @@ const INITIAL_DEC_2026 = [
   { id: 'pm-18', name: 'WINONA IXCHEL DIALEANDRA', className: 'Pemula Rampal', status: 'LUNAS', date: '09/12/2026', amount: 300000, note: '' },
   { id: 'pm-19', name: 'MUHAMMAD ASSEGAF', className: 'Pemula Rampal', status: 'LUNAS', date: '05/12/2025', amount: 300000, note: '' },
 
-  // ================= Praprestasi Rampal (26) =================
-  { id: 'pp-1', name: 'Tristan Fauzan Andyatama', className: 'Praprestasi Rampal', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: 'Cash' },
-  { id: 'pp-2', name: 'Danendra Arka S', className: 'Praprestasi Rampal', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: 'Cash' },
-  { id: 'pp-3', name: 'Ezio Chandra Agustav', className: 'Praprestasi Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pp-4', name: 'MUHAMMAD ALVINO ZAQHI P.', className: 'Praprestasi Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pp-5', name: 'Rahelliza Avira Windria B', className: 'Praprestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
-  { id: 'pp-6', name: 'Keishafa Al Khansa S.', className: 'Praprestasi Rampal', status: 'LUNAS', date: '09/12/2026', amount: 350000, note: '' },
-  { id: 'pp-7', name: 'Chyka Nashya Putri S', className: 'Praprestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
-  { id: 'pp-8', name: 'Ahmad Albani And', className: 'Praprestasi Rampal', status: 'LUNAS', date: '07/12/2026', amount: 350000, note: '' },
-  { id: 'pp-9', name: 'Joenior Anindyto Ozora', className: 'Praprestasi Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pp-10', name: 'Raisa Humaira Wange S', className: 'Praprestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
-  { id: 'pp-11', name: 'Ibnu Arkananta', className: 'Praprestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pp-12', name: 'Radinka Inesta', className: 'Praprestasi Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pp-13', name: 'Ferdinand anugrah sugiarto', className: 'Praprestasi Rampal', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: '' },
-  { id: 'pp-14', name: 'Almira Zaskia Kirana Putri', className: 'Praprestasi Rampal', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
-  { id: 'pp-15', name: 'Elsa Geovani Fariza Wibowo', className: 'Praprestasi Rampal', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
-  { id: 'pp-16', name: 'M. Risang Alfatih', className: 'Praprestasi Rampal', status: 'LUNAS', date: '12/01/2026', amount: 350000, note: '' },
-  { id: 'pp-17', name: 'Kenzi Adirajada Prayogi', className: 'Praprestasi Rampal', status: 'LUNAS', date: '03/12/2026', amount: 350000, note: '' },
-  { id: 'pp-18', name: 'Abizar Malikil Hisyam', className: 'Praprestasi Rampal', status: 'LUNAS', date: '03/12/2026', amount: 350000, note: '' },
-  { id: 'pp-19', name: 'M. Revalleo Ashari', className: 'Praprestasi Rampal', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: '' },
-  { id: 'pp-20', name: 'Afwan Maulana Azidan', className: 'Praprestasi Rampal', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
-  { id: 'pp-21', name: 'Zakaria Bismawarna', className: 'Praprestasi Rampal', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
-  { id: 'pp-22', name: 'Muhammad Arka Alfaqih', className: 'Praprestasi Rampal', status: 'LUNAS', date: '08/12/2026', amount: 350000, note: 'Cash' },
-  { id: 'pp-23', name: 'Gioborneo Tegar Bachtiar', className: 'Praprestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
-  { id: 'pp-24', name: 'Marwah Hafiza Putri Ramadhani', className: 'Praprestasi Rampal', status: 'LUNAS', date: '27/11/2026', amount: 350000, note: '' },
-  { id: 'pp-25', name: 'Muhammad Brian Pradipta', className: 'Praprestasi Rampal', status: 'LUNAS', date: '12/05/2026', amount: 350000, note: '' },
-  { id: 'pp-26', name: 'AI NAYLA AYUNINDIYA', className: 'Praprestasi Rampal', status: 'LUNAS', date: '11/12/2026', amount: 350000, note: '' },
+  // ================= PRAPRES (26) =================
+  { id: 'pp-1', name: 'Tristan Fauzan Andyatama', className: 'Prapres', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: 'Cash' },
+  { id: 'pp-2', name: 'Danendra Arka S', className: 'Prapres', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: 'Cash' },
+  { id: 'pp-3', name: 'Ezio Chandra Agustav', className: 'Prapres', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pp-4', name: 'MUHAMMAD ALVINO ZAQHI P.', className: 'Prapres', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pp-5', name: 'Rahelliza Avira Windria B', className: 'Prapres', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+  { id: 'pp-6', name: 'Keishafa Al Khansa S.', className: 'Prapres', status: 'LUNAS', date: '09/12/2026', amount: 350000, note: '' },
+  { id: 'pp-7', name: 'Chyka Nashya Putri S', className: 'Prapres', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
+  { id: 'pp-8', name: 'Ahmad Albani And', className: 'Prapres', status: 'LUNAS', date: '07/12/2026', amount: 350000, note: '' },
+  { id: 'pp-9', name: 'Joenior Anindyto Ozora', className: 'Prapres', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pp-10', name: 'Raisa Humaira Wange S', className: 'Prapres', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+  { id: 'pp-11', name: 'Ibnu Arkananta', className: 'Prapres', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pp-12', name: 'Radinka Inesta', className: 'Prapres', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pp-13', name: 'Ferdinand anugrah sugiarto', className: 'Prapres', status: 'LUNAS', date: '12/12/2026', amount: 350000, note: '' },
+  { id: 'pp-14', name: 'Almira Zaskia Kirana Putri', className: 'Prapres', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
+  { id: 'pp-15', name: 'Elsa Geovani Fariza Wibowo', className: 'Prapres', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
+  { id: 'pp-16', name: 'M. Risang Alfatih', className: 'Prapres', status: 'LUNAS', date: '12/01/2026', amount: 350000, note: '' },
+  { id: 'pp-17', name: 'Kenzi Adirajada Prayogi', className: 'Prapres', status: 'LUNAS', date: '03/12/2026', amount: 350000, note: '' },
+  { id: 'pp-18', name: 'Abizar Malikil Hisyam', className: 'Prapres', status: 'LUNAS', date: '03/12/2026', amount: 350000, note: '' },
+  { id: 'pp-19', name: 'M. Revalleo Ashari', className: 'Prapres', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: '' },
+  { id: 'pp-20', name: 'Afwan Maulana Azidan', className: 'Prapres', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
+  { id: 'pp-21', name: 'Zakaria Bismawarna', className: 'Prapres', status: 'LUNAS', date: '04/12/2026', amount: 350000, note: '' },
+  { id: 'pp-22', name: 'Muhammad Arka Alfaqih', className: 'Prapres', status: 'LUNAS', date: '08/12/2026', amount: 350000, note: 'Cash' },
+  { id: 'pp-23', name: 'Gioborneo Tegar Bachtiar', className: 'Prapres', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
+  { id: 'pp-24', name: 'Marwah Hafiza Putri Ramadhani', className: 'Prapres', status: 'LUNAS', date: '27/11/2026', amount: 350000, note: '' },
+  { id: 'pp-25', name: 'Muhammad Brian Pradipta', className: 'Prapres', status: 'LUNAS', date: '12/05/2026', amount: 350000, note: '' },
+  { id: 'pp-26', name: 'AI NAYLA AYUNINDIYA', className: 'Prapres', status: 'LUNAS', date: '11/12/2026', amount: 350000, note: '' },
 
-  // ================= Prestasi Rampal (21) =================
-  { id: 'pr-1', name: 'ANDHIKA DAISTYAJI PURWADI', className: 'Prestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
-  { id: 'pr-2', name: 'ABDUL KADIR MALIK SALAMPESSY', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
-  { id: 'pr-3', name: 'AGASTYA PARAMAYOGA', className: 'Prestasi Rampal', status: 'LUNAS', date: '10/11/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-4', name: 'FITRAH FADILLAH SUBAGYO', className: 'Prestasi Rampal', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-5', name: 'MUHAMAD ZIDAN ZUHRI', className: 'Prestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
-  { id: 'pr-6', name: 'JAVIER ADIBRATA GARUDA WIJAYA', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-7', name: 'M. IFFAT NABIL JANUGROHO', className: 'Prestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
-  { id: 'pr-8', name: 'KALYCA AZKIYA LEILANI AHMAD', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2029', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-9', name: 'EL SHAKIRA PUTRI AQEELA', className: 'Prestasi Rampal', status: 'LUNAS', date: '10/12/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-10', name: 'GISELLA PUTRI HADISTYA MAHESWARI', className: 'Prestasi Rampal', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: '' },
-  { id: 'pr-11', name: 'AQILAH FIKRIYYAH ROBBANI', className: 'Prestasi Rampal', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pr-12', name: 'SALPUNG PYANKA SALAMPESSY', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
-  { id: 'pr-13', name: 'CHLOE DAFINA PUTRI', className: 'Prestasi Rampal', status: 'LUNAS', date: '', amount: 350000, note: '' },
-  { id: 'pr-14', name: 'NUR WANDA SALAMPESSY', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
-  { id: 'pr-15', name: 'SADINA WIDYADHANA', className: 'Prestasi Rampal', status: 'LUNAS', date: '07/12/2026', amount: 350000, note: '' },
-  { id: 'pr-16', name: 'ELANG HARDJO UTOMO', className: 'Prestasi Rampal', status: 'LUNAS', date: '27/11/2026', amount: 350000, note: '' },
-  { id: 'pr-17', name: 'PRISCA JAYNA SOUMOKIL', className: 'Prestasi Rampal', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-18', name: 'ALIF ZHAFRAN ZAHABI', className: 'Prestasi Rampal', status: 'LUNAS', date: '31/10/2026', amount: 350000, note: 'Pengurus' },
-  { id: 'pr-19', name: 'AHMAD GALIH SYARIF R', className: 'Prestasi Rampal', status: 'LUNAS', date: '11/12/2026', amount: 350000, note: '' },
-  { id: 'pr-20', name: 'TRISHA RATIFAH M', className: 'Prestasi Rampal', status: 'LUNAS', date: '', amount: 350000, note: '' },
-  { id: 'pr-21', name: 'GISELINA', className: 'Prestasi Rampal', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' }
+  // ================= PRESTASI 2026 (21) =================
+  { id: 'pr-1', name: 'ANDHIKA DAISTYAJI PURWADI', className: 'Prestasi 2026', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+  { id: 'pr-2', name: 'ABDUL KADIR MALIK SALAMPESSY', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
+  { id: 'pr-3', name: 'AGASTYA PARAMAYOGA', className: 'Prestasi 2026', status: 'LUNAS', date: '10/11/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-4', name: 'FITRAH FADILLAH SUBAGYO', className: 'Prestasi 2026', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-5', name: 'MUHAMAD ZIDAN ZUHRI', className: 'Prestasi 2026', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+  { id: 'pr-6', name: 'JAVIER ADIBRATA GARUDA WIJAYA', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-7', name: 'M. IFFAT NABIL JANUGROHO', className: 'Prestasi 2026', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+  { id: 'pr-8', name: 'KALYCA AZKIYA LEILANI AHMAD', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2029', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-9', name: 'EL SHAKIRA PUTRI AQEELA', className: 'Prestasi 2026', status: 'LUNAS', date: '10/12/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-10', name: 'GISELLA PUTRI HADISTYA MAHESWARI', className: 'Prestasi 2026', status: 'LUNAS', date: '05/12/2026', amount: 350000, note: '' },
+  { id: 'pr-11', name: 'AQILAH FIKRIYYAH ROBBANI', className: 'Prestasi 2026', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pr-12', name: 'SALPUNG PYANKA SALAMPESSY', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
+  { id: 'pr-13', name: 'CHLOE DAFINA PUTRI', className: 'Prestasi 2026', status: 'LUNAS', date: '', amount: 350000, note: '' },
+  { id: 'pr-14', name: 'NUR WANDA SALAMPESSY', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: '' },
+  { id: 'pr-15', name: 'SADINA WIDYADHANA', className: 'Prestasi 2026', status: 'LUNAS', date: '07/12/2026', amount: 350000, note: '' },
+  { id: 'pr-16', name: 'ELANG HARDJO UTOMO', className: 'Prestasi 2026', status: 'LUNAS', date: '27/11/2026', amount: 350000, note: '' },
+  { id: 'pr-17', name: 'PRISCA JAYNA SOUMOKIL', className: 'Prestasi 2026', status: 'LUNAS', date: '02/12/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-18', name: 'ALIF ZHAFRAN ZAHABI', className: 'Prestasi 2026', status: 'LUNAS', date: '31/10/2026', amount: 350000, note: 'Pengurus' },
+  { id: 'pr-19', name: 'AHMAD GALIH SYARIF R', className: 'Prestasi 2026', status: 'LUNAS', date: '11/12/2026', amount: 350000, note: '' },
+  { id: 'pr-20', name: 'TRISHA RATIFAH M', className: 'Prestasi 2026', status: 'LUNAS', date: '', amount: 350000, note: '' },
+  { id: 'pr-21', name: 'GISELINA', className: 'Prestasi 2026', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
+
+  // ================= CABANG PAKISAJI (44) =================
+  { id: 'pk-1', name: 'Abid Azzan Rajendra (Azzam)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-2', name: 'Adnan Haritsya (Adnan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-3', name: 'Aesha Hiromi Salsabila (Hiromi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-4', name: 'Allianzul Azhar Pazky Rahman (Red)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '30/11/2026', amount: 250000, note: '' },
+  { id: 'pk-5', name: 'Andharu Biantara Hastama (Tama)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-6', name: 'Arkhanza Putra Dyandra (Arkha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 250000, note: '' },
+  { id: 'pk-7', name: 'Shalina', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 250000, note: '' },
+  { id: 'pk-8', name: 'Pratista', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-9', name: 'Maka Wijaya (Devand)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 115000, note: '' },
+  { id: 'pk-10', name: 'Farzana Nasyaua Elysia (Farza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-11', name: 'Fathen Al Ghilari (AA)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-12', name: 'Flonatta Shidole Adiva (Flo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
+  { id: 'pk-13', name: 'Gayatri Sekar Tunjung Murakabi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '07/12/2026', amount: 250000, note: '' },
+  { id: 'pk-14', name: 'Gevarie Andreas Suvanto (Varie)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '04/12/2026', amount: 250000, note: '' },
+  { id: 'pk-15', name: 'Mizan Ahmad Al Fatih', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-16', name: 'Anna Mae Ayudisha Wijaya (Vanna)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '10/12/2026', amount: 225000, note: '' },
+  { id: 'pk-17', name: 'Izz Abinaya Alla A (Alkar)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-18', name: 'Kartika Suci Hayuningrat (Kartika)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-19', name: 'Enzi Kaivan Al Ghifari (AL)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-20', name: 'Lanika Althafunnisa Wijaya (Alpha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 125000, note: '' },
+  { id: 'pk-21', name: 'Lingga Nur T (Lingga)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-22', name: 'Mayra Albehintan Hafiz (Memey)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: 'Cuti Sakit' },
+  { id: 'pk-23', name: 'Muhammad Fahrizal Hakim (Hakim)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-24', name: 'Muhammad Git (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-25', name: 'Muhammad Haidar', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-26', name: 'Muhammad Ri', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-27', name: 'Muhammad Zafran Aryadzaki (Zafhan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-28', name: 'Nayla Zahrotun Nafisah (Nafisah)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-29', name: 'Pradipta Bajra Wicaksono (Dipta)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-30', name: 'Putri Yuela (Qianzhi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '29/11/2026', amount: 125000, note: '' },
+  { id: 'pk-31', name: 'R. Darrendra Putra Wahyudi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 250000, note: 'Tertulis 03/12/2027 di PDF' },
+  { id: 'pk-32', name: 'Satrya Alhallah Burhanudin (Satrya)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-33', name: 'Tsania Nur Arifiyana (Tsania)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 225000, note: '' },
+  { id: 'pk-34', name: 'Tanpa Nama (Baris 34 PDF)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '12/2026', amount: 250000, note: 'Nama terpotong di PDF' },
+  { id: 'pk-35', name: 'Zaskia Haq Mecca Putri (Mecca)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-36', name: 'Zieda Asyraf A (Zieda)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-37', name: 'Aqilla Jovanka (Aqla)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 25000, note: '' },
+  { id: 'pk-38', name: 'Kenzo Nanarya Ihawan (Kenzo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 225000, note: 'Tertulis 02/12/2006 di PDF' },
+  { id: 'pk-39', name: 'Asyifa Nindya Putri Laksono (Syifa)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 150000, note: '' },
+  { id: 'pk-40', name: 'M. Harun Ar Rasyid (Harun)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-41', name: 'Attaya Uraningtiarum (Attaya)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-42', name: 'Farhana Mumtaza Shidoi (Vuntzza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 225000, note: '' },
+  { id: 'pk-43', name: 'Gibran Dijan Altaria (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-44', name: 'Muhammad Hafiz Ramadha', className: 'Cabang Pakisaji', status: 'LUNAS', date: '', amount: 0, note: 'Lunas+Pendaftaran (Cek nominal)' }
 ];
 
 // Multi-Period State
-let periodsDB = {}; // Format: { "2026-12": [ ...athletes ] }
+let periodsDB = {};
 let activeYear = '2026';
 let activeMonth = '12';
 let activeView = 'MONTHLY'; // 'MONTHLY' | 'YEARLY'
@@ -329,32 +347,57 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// =======================================================
+// SINKRONISASI REAL-TIME FIREBASE FIRESTORE
+// =======================================================
+function saveDatabase() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(periodsDB));
+  DB_DOC_REF.set({
+    periods: periodsDB,
+    updatedAt: new Date().toISOString()
+  }).then(() => {
+    console.log('Tersimpan real-time di Firebase Firestore');
+  }).catch((err) => {
+    console.error('Gagal menyimpan ke Cloud:', err);
+  });
+}
+
 function loadDatabase() {
+  // Tampilkan cache lokal sementara sambil menunggu respon server
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       periodsDB = JSON.parse(raw);
-      return;
-    }
-    const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacy) {
-      periodsDB = { '2026-12': JSON.parse(legacy) };
-      saveDatabase();
-      return;
+      renderAll();
     }
   } catch (e) {
-    console.error('Error loading database:', e);
+    console.error('Error loading local cache:', e);
   }
-  periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
-  saveDatabase();
-}
 
-function saveDatabase() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(periodsDB));
+  // Dengarkan perubahan secara real-time dari Firebase Firestore
+  DB_DOC_REF.onSnapshot((doc) => {
+    if (doc.exists && doc.data().periods) {
+      periodsDB = doc.data().periods;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(periodsDB));
+      renderAll();
+    } else {
+      // Jika Firestore masih kosong, unggah data awal PDF Desember 2026
+      periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
+      saveDatabase();
+      renderAll();
+    }
+  }, (err) => {
+    console.error('Gagal terhubung ke Firestore:', err);
+    if (Object.keys(periodsDB).length === 0) {
+      periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
+      renderAll();
+    }
+  });
 }
 
 function showToast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.remove('opacity-0');
   el.classList.add('opacity-100');
@@ -535,10 +578,12 @@ function renderAthletesList() {
               WA Tagih
             </button>
           ` : `
-            <button data-action="quick-unpay" data-id="${a.id}" class="btn-touch col-span-2 py-2 px-2 bg-slate-100 active:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition cursor-pointer">
-              Batalkan Lunas
+            <button data-action="quick-unpay" data-id="${a.id}" class="btn-touch col-span-1 py-2 px-2 bg-slate-100 active:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition cursor-pointer">
+              Batal
             </button>
-            <button data-action="pdf" data-id="${a.id}" class="btn-touch py-2 px-2 bg-sky-700 text-white rounded-xl text-xs font-extrabold cursor-pointer">PDF</button>
+            <button data-action="pdf" data-id="${a.id}" class="btn-touch col-span-1 py-2 px-2 bg-sky-700 active:bg-sky-800 text-white rounded-xl text-xs font-extrabold transition cursor-pointer">
+              PDF
+            </button>
           `}
           <button data-action="edit" data-id="${a.id}" class="btn-touch col-span-1 py-2 px-2 bg-sky-100 active:bg-sky-200 text-sky-900 rounded-xl text-xs font-extrabold transition cursor-pointer">
             Edit
@@ -588,6 +633,9 @@ function renderAthletesList() {
               <button data-action="quick-unpay" data-id="${a.id}" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold transition cursor-pointer">
                 Batal
               </button>
+              <button data-action="pdf" data-id="${a.id}" class="px-2.5 py-1.5 bg-sky-700 hover:bg-sky-800 text-white rounded-lg text-xs font-bold transition cursor-pointer">
+                PDF
+              </button>
             `}
             <button data-action="edit" data-id="${a.id}" class="px-2.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-lg text-xs font-bold transition cursor-pointer">
               Edit
@@ -605,7 +653,7 @@ function renderYearlyRecap() {
   document.getElementById('arrearsYearLabel').textContent = activeYear;
 
   let grandTotal = 0;
-  const arrearsMap = {}; // { normalizedName: { name, className, unpaidMonths: [] } }
+  const arrearsMap = {};
 
   const monthsHtml = Object.keys(MONTH_NAMES).sort().map(m => {
     const key = `${activeYear}-${m}`;
@@ -662,7 +710,6 @@ function renderYearlyRecap() {
     });
   });
 
-  // Render Multi-Month Arrears (> 1 month unpaid in activeYear)
   const multiArrears = Object.values(arrearsMap)
     .filter(item => item.unpaidMonths.length > 1)
     .sort((a, b) => b.unpaidMonths.length - a.unpaidMonths.length);
@@ -716,6 +763,68 @@ function renderAll() {
   }
 }
 
+// =======================================================
+// CETAK KUITANSI PDF OTOMATIS (jsPDF)
+// =======================================================
+function generateReceiptPDF(athlete) {
+  if (!window.jspdf) {
+    alert('Library PDF belum termuat. Pastikan koneksi internet aktif.');
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [148, 105] });
+  const periodLabel = formatPeriodLabel(getPeriodKey());
+  const noKwitansi = `MSC/${activeYear}${activeMonth}/${athlete.id.toUpperCase()}`;
+
+  doc.setFillColor(12, 74, 110);
+  doc.rect(0, 0, 148, 22, 'F');
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(14);
+  doc.setFont('helvetica', 'bold');
+  doc.text('MARABUNTA SWIMMING CLUB', 10, 11);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text('BUKTI PEMBAYARAN SPP RESMI', 10, 16.5);
+  doc.text(`No: ${noKwitansi}`, 138, 11, { align: 'right' });
+
+  doc.setTextColor(30, 41, 59);
+  doc.setFontSize(9);
+  const startY = 34;
+  const rows = [
+    ['Telah terima dari', `: Orang Tua / Wali dari ${athlete.name}`],
+    ['Kelompok / Kelas', `: ${athlete.className}`],
+    ['Untuk Pembayaran', `: Iuran SPP Periode ${periodLabel}`],
+    ['Tanggal Bayar', `: ${athlete.date || getTodayFormatted()}`],
+    ['Keterangan', `: ${athlete.note || 'Lunas'}`]
+  ];
+  rows.forEach(([label, val], idx) => {
+    doc.setFont('helvetica', 'bold');
+    doc.text(label, 10, startY + idx * 8);
+    doc.setFont('helvetica', 'normal');
+    doc.text(val, 46, startY + idx * 8);
+  });
+
+  doc.setFillColor(236, 253, 245);
+  doc.setDrawColor(16, 185, 129);
+  doc.roundedRect(10, 76, 65, 16, 2, 2, 'FD');
+  doc.setTextColor(6, 95, 70);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'bold');
+  doc.text('TOTAL DITERIMA:', 14, 82);
+  doc.setFontSize(12);
+  doc.text(formatRupiah(athlete.amount), 14, 89);
+
+  doc.setTextColor(30, 41, 59);
+  doc.setFontSize(8);
+  doc.setFont('helvetica', 'normal');
+  doc.text(`Malang, ${getTodayFormatted()}`, 112, 76, { align: 'center' });
+  doc.setFont('helvetica', 'bold');
+  doc.text('Pengurus / Bendahara', 112, 92, { align: 'center' });
+
+  doc.save(`Kuitansi_SPP_${athlete.name.replace(/\s+/g, '_')}_${getPeriodKey()}.pdf`);
+  showToast(`Kuitansi PDF ${athlete.name} diunduh!`);
+}
+
 // Event Delegation for Athlete Action Buttons (Mobile & Desktop)
 function handleAthleteActionClick(e) {
   const btn = e.target.closest('button[data-action]');
@@ -745,6 +854,8 @@ function handleAthleteActionClick(e) {
     openAthleteModal(athlete);
   } else if (action === 'wa') {
     openWaModal(athlete);
+  } else if (action === 'pdf') {
+    generateReceiptPDF(athlete);
   }
 }
 
@@ -877,7 +988,6 @@ function openRolloverModal() {
   const srcSelect = document.getElementById('rolloverSourcePeriod');
   srcSelect.innerHTML = keys.map(k => `<option value="${k}" ${k === keys[keys.length - 1] ? 'selected' : ''}>${formatPeriodLabel(k)} (${periodsDB[k].length} Atlet)</option>`).join('');
 
-  // Auto-suggest next month after latest existing period
   const latest = keys[keys.length - 1] || '2026-12';
   let [ly, lm] = latest.split('-').map(Number);
   lm += 1;
@@ -1046,7 +1156,7 @@ document.getElementById('btnExportCsv').addEventListener('click', () => {
   showToast(`File CSV ${formatPeriodLabel(key)} diunduh`);
 });
 
-// Backup & Restore Modal
+// Backup & Restore Modal (Lokal JSON Darurat)
 const backupModal = document.getElementById('backupModal');
 document.getElementById('btnOpenBackup').addEventListener('click', () => {
   backupModal.classList.remove('hidden');
@@ -1083,7 +1193,7 @@ document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
       backupModal.classList.add('hidden');
       backupModal.classList.remove('flex');
       renderAll();
-      showToast('Database berhasil dipulihkan!');
+      showToast('Database berhasil dipulihkan & dikirim ke Firebase!');
     } catch (err) {
       alert('Gagal membaca file cadangan JSON: ' + err.message);
     }
@@ -1093,7 +1203,7 @@ document.getElementById('inputRestoreJson').addEventListener('change', (e) => {
 });
 
 document.getElementById('btnResetAllData').addEventListener('click', () => {
-  if (confirm('Kembalikan seluruh database ke data awal PDF (Desember 2026)? Semua bulan lain yang baru dibuat akan dihapus.')) {
+  if (confirm('Kembalikan seluruh database online ke data awal PDF (Desember 2026 + Pakisaji)? Semua bulan lain yang baru dibuat akan dihapus.')) {
     periodsDB = { '2026-12': JSON.parse(JSON.stringify(INITIAL_DEC_2026)) };
     activeYear = '2026';
     activeMonth = '12';
@@ -1103,145 +1213,16 @@ document.getElementById('btnResetAllData').addEventListener('click', () => {
     backupModal.classList.add('hidden');
     backupModal.classList.remove('flex');
     switchView('MONTHLY');
-    showToast('Database dikembalikan ke data awal PDF');
+    showToast('Database online dikembalikan ke data awal PDF');
   }
 });
 
-// Initialize App
-loadDatabase();
-renderAll();
-
-// =======================================================
-// FITUR 1: CETAK KUITANSI PDF OTOMATIS (jsPDF)
-// =======================================================
-function generateReceiptPDF(athlete) {
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [148, 105] }); // Ukuran A6
-  const periodLabel = formatPeriodLabel(getPeriodKey());
-  const noKwitansi = `MSC/${activeYear}${activeMonth}/${athlete.id.toUpperCase()}`;
-
-  // Header Biru Marabunta
-  doc.setFillColor(12, 74, 110);
-  doc.rect(0, 0, 148, 22, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(14);
-  doc.setFont('helvetica', 'bold');
-  doc.text('MARABUNTA SWIMMING CLUB', 10, 11);
-  doc.setFontSize(8);
-  doc.setFont('helvetica', 'normal');
-  doc.text('BUKTI PEMBAYARAN SPP RESMI', 10, 16.5);
-  doc.text(`No: ${noKwitansi}`, 138, 11, { align: 'right' });
-
-  // Isi Kuitansi
-  doc.setTextColor(30, 41, 59);
-  doc.setFontSize(9);
-  const startY = 34;
-  const rows = [
-    ['Telah terima dari', `: Orang Tua / Wali dari ${athlete.name}`],
-    ['Kelompok / Kelas', `: ${athlete.className}`],
-    ['Untuk Pembayaran', `: Iuran SPP Periode ${periodLabel}`],
-    ['Tanggal Bayar', `: ${athlete.date || getTodayFormatted()}`],
-    ['Keterangan', `: ${athlete.note || 'Lunas'}`]
-  ];
-  rows.forEach(([label, val], idx) => {
-    doc.setFont('helvetica', 'bold');
-    doc.text(label, 10, startY + idx * 8);
-    doc.setFont('helvetica', 'normal');
-    doc.text(val, 46, startY + idx * 8);
-  });
-
-  // Kotak Nominal
-  doc.setFillColor(236, 253, 245);
-  doc.setDrawColor(16, 185, 129);
-  doc.roundedRect(10, 76, 65, 16, 2, 2, 'FD');
-  doc.setTextColor(6, 95, 70);
-  doc.setFontSize(8);
-  doc.setFont('helvetica', 'bold');
-  doc.text('TOTAL DITERIMA:', 14, 82);
-  doc.setFontSize(12);
-  doc.text(formatRupiah(athlete.amount), 14, 89);
-
-  // Stempel / Tanda Tangan
-  doc.setTextColor(30, 41, 59);
-  doc.setFontSize(8);
-  doc.setFont('helvetica', 'normal');
-  doc.text(`Malang, ${getTodayFormatted()}`, 112, 76, { align: 'center' });
-  doc.setFont('helvetica', 'bold');
-  doc.text('Pengurus / Bendahara', 112, 92, { align: 'center' });
-
-  doc.save(`Kuitansi_SPP_${athlete.name.replace(/\s+/g, '_')}_${getPeriodKey()}.pdf`);
-  showToast(`Kuitansi PDF ${athlete.name} diunduh!`);
-}
-
-// Hubungkan tombol 'pdf' ke listener klik yang sudah ada
-const originalHandleAction = handleAthleteActionClick;
-document.getElementById('athleteTableBody').removeEventListener('click', handleAthleteActionClick);
-document.getElementById('athleteMobileCards').removeEventListener('click', handleAthleteActionClick);
-
-function enhancedHandleActionClick(e) {
-  const btn = e.target.closest('button[data-action="pdf"]');
-  if (btn) {
-    const id = btn.getAttribute('data-id');
-    const athlete = (getCurrentAthletes() || []).find(a => a.id === id);
-    if (athlete) generateReceiptPDF(athlete);
-    return;
-  }
-  originalHandleAction(e);
-}
-document.getElementById('athleteTableBody').addEventListener('click', enhancedHandleActionClick);
-document.getElementById('athleteMobileCards').addEventListener('click', enhancedHandleActionClick);
-
-// =======================================================
-// FITUR 2: SINKRONISASI CLOUD GOOGLE SHEETS
-// =======================================================
-const CLOUD_URL_KEY = 'marabunta_cloud_url';
-const cloudInput = document.getElementById('inputCloudUrl');
-if (cloudInput) {
-  cloudInput.value = localStorage.getItem(CLOUD_URL_KEY) || '';
-  cloudInput.addEventListener('input', (e) => {
-    localStorage.setItem(CLOUD_URL_KEY, e.target.value.trim());
-  });
-}
-
-document.getElementById('btnCloudPush')?.addEventListener('click', async () => {
-  const url = (cloudInput.value || '').trim();
-  if (!url) return alert('Masukkan URL Web App Google Sheets terlebih dahulu.');
-  showToast('Menyimpan data ke Google Sheets...');
-  try {
-    await fetch(url, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(periodsDB)
-    });
-    showToast('✓ Data berhasil dikirim ke Google Sheets!');
-  } catch (err) {
-    alert('Gagal menyimpan ke Cloud: ' + err.message);
-  }
-});
-
-document.getElementById('btnCloudPull')?.addEventListener('click', async () => {
-  const url = (cloudInput.value || '').trim();
-  if (!url) return alert('Masukkan URL Web App Google Sheets terlebih dahulu.');
-  showToast('Menarik data terbaru dari Google Sheets...');
-  try {
-    const res = await fetch(url);
-    const data = await res.json();
-    if (Object.keys(data).length === 0) return showToast('Database Cloud masih kosong.');
-    periodsDB = { ...periodsDB, ...data };
-    saveDatabase();
-    renderAll();
-    showToast('✓ Data terbaru berhasil ditarik dari Cloud!');
-  } catch (err) {
-    alert('Gagal menarik dari Cloud. Pastikan akses Web App diset "Anyone".');
-  }
-});
-
-// =======================================================
-// FITUR 3: DAFTARKAN SERVICE WORKER (WEB APP / PWA)
-// =======================================================
+// Register Service Worker (PWA)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+// Initialize App
+loadDatabase();
