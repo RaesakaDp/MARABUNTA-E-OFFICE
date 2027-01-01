@@ -131,3 +131,297 @@ html {
 #sppProgressFill {
   transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Animasi Welcome Modal */
+@keyframes welcomePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(16px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.welcome-animate {
+  animation: welcomePopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =======================================================
+   ANIMASI HALAMAN LOGIN (AQUATIC / SWIMMING CLUB)
+   ======================================================= */
+@keyframes loginCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-card-enter {
+  animation: loginCardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.login-logo-float {
+  animation: logoFloat 3.5s ease-in-out infinite;
+}
+
+/* Gelembung Air */
+.login-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.login-bubbles span {
+  position: absolute;
+  bottom: -60px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  animation: bubbleRise linear infinite;
+}
+
+.login-bubbles span:nth-child(1)  { left: 8%;  width: 22px; height: 22px; animation-duration: 9s;  animation-delay: 0s; }
+.login-bubbles span:nth-child(2)  { left: 18%; width: 14px; height: 14px; animation-duration: 7s;  animation-delay: 2s; }
+.login-bubbles span:nth-child(3)  { left: 28%; width: 32px; height: 32px; animation-duration: 12s; animation-delay: 1s; }
+.login-bubbles span:nth-child(4)  { left: 42%; width: 18px; height: 18px; animation-duration: 8s;  animation-delay: 4s; }
+.login-bubbles span:nth-child(5)  { left: 55%; width: 26px; height: 26px; animation-duration: 10s; animation-delay: 0.5s; }
+.login-bubbles span:nth-child(6)  { left: 66%; width: 12px; height: 12px; animation-duration: 6.5s;animation-delay: 3s; }
+.login-bubbles span:nth-child(7)  { left: 74%; width: 36px; height: 36px; animation-duration: 13s; animation-delay: 1.5s; }
+.login-bubbles span:nth-child(8)  { left: 84%; width: 16px; height: 16px; animation-duration: 7.5s;animation-delay: 2.5s; }
+.login-bubbles span:nth-child(9)  { left: 92%; width: 24px; height: 24px; animation-duration: 11s; animation-delay: 0s; }
+.login-bubbles span:nth-child(10) { left: 48%; width: 10px; height: 10px; animation-duration: 6s;  animation-delay: 5s; }
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.9);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(12px) scale(1);
+  }
+  100% {
+    transform: translateY(-110vh) translateX(-10px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Ombak Lembut di Bawah */
+.login-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 90px;
+  pointer-events: none;
+  animation: waveSlide 12s ease-in-out infinite alternate;
+}
+
+.login-wave-2 {
+  height: 110px;
+  animation: waveSlide 16s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes waveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-25%); }
+}
+
+/* Efek Kilau pada Tombol Login */
+.login-btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: btnShimmer 3.2s infinite;
+}
+
+@keyframes btnShimmer {
+  0% { left: -100%; }
+  35%, 100% { left: 150%; }
+}
+
+/* =======================================================
+   ANIMASI MUNCUL BERURUTAN (STAGGER FADE-IN)
+   ======================================================= */
+@keyframes staggerFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: staggerFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =======================================================
+   1. ANIMASI FADE & SCALE DI SEMUA MODAL
+   ======================================================= */
+@keyframes modalOverlayFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes modalPanelPop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+#athleteModal.flex,
+#rolloverModal.flex,
+#waModal.flex,
+#backupModal.flex,
+#expenseModal.flex,
+#waQueueModal.flex,
+#resetConfirmModal.flex,
+#logoutConfirmModal.flex {
+  animation: modalOverlayFade 0.2s ease-out forwards;
+}
+
+#athleteModal.flex > div,
+#rolloverModal.flex > div,
+#waModal.flex > div,
+#backupModal.flex > div,
+#expenseModal.flex > div,
+#waQueueModal.flex > div,
+#resetConfirmModal.flex > div,
+#logoutConfirmModal.flex > div {
+  animation: modalPanelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =======================================================
+   2. EFEK SHIMMER PADA PROGRESS BAR KELAS
+   ======================================================= */
+.progress-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: progressShimmerMove 2.2s infinite;
+}
+
+@keyframes progressShimmerMove {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* =======================================================
+   3. ANIMASI SLIDE-IN & COUNTDOWN BAR PADA TOAST
+   ======================================================= */
+#toast {
+  overflow: hidden;
+  transform: translateY(18px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#toast.toast-show {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1);
+}
+
+.toast-countdown-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(56, 189, 248, 0.9);
+  transform-origin: left center;
+  animation: toastCountdown 2.8s linear forwards;
+}
+
+@keyframes toastCountdown {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0); }
+}
+
+/* =======================================================
+   1. STICKY HEADER & SCROLL SHADOW PADA TABEL DESKTOP
+   ======================================================= */
+.table-scroll-container {
+  max-height: 65vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.table-scroll-container thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f8fafc; /* bg-slate-50 */
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.table-scroll-container.is-scrolled thead th {
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 12px -6px rgba(15, 23, 42, 0.14);
+}
+
+/* =======================================================
+   2. ANIMASI MODAL KONFIRMASI HAPUS KUSTOM
+   ======================================================= */
+#deleteConfirmModal.flex {
+  animation: modalOverlayFade 0.2s ease-out forwards;
+}
+
+#deleteConfirmModal.flex > div {
+  animation: modalPanelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#athleteHistoryModal.flex {
+  animation: modalOverlayFade 0.2s ease-out forwards;
+}
+
+#athleteHistoryModal.flex > div {
+  animation: modalPanelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

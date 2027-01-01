@@ -26,57 +26,68 @@
 <link rel="apple-touch-icon" href="logo.png">
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
-<!-- HALAMAN LOGIN (GLASSMORPHISM) -->
-<div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gradient-to-br from-sky-950 via-sky-800 to-cyan-600 overflow-hidden">
-  <!-- Dekorasi gelembung latar -->
-  <div class="absolute -top-24 -left-24 w-72 h-72 bg-cyan-300/20 rounded-full blur-3xl animate-pulse"></div>
-  <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-sky-400/20 rounded-full blur-3xl animate-pulse"></div>
 
-  <div id="loginCard" class="relative w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/40 p-6 sm:p-8 space-y-6">
-    <!-- Brand -->
-    <div class="text-center space-y-2">
-    <div class="w-20 h-20 mx-auto rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-lg border border-slate-100 overflow-hidden">
-      <img src="logo.png" alt="Logo Marabunta Swimming Club" class="w-full h-full object-contain">
-    </div>
-      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Marabunta Swimming Club</h1>
-      <p class="text-xs sm:text-sm text-slate-500">Masuk untuk mengelola Laporan & Monitoring SPP</p>
+<!-- HALAMAN LOGIN (ANIMATED AQUATIC GLASSMORPHISM) -->
+  <div id="loginScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gradient-to-br from-sky-950 via-sky-800 to-cyan-600 overflow-hidden">
+    <!-- Gelembung Air Naik -->
+    <div class="login-bubbles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <!-- Pesan Error -->
-    <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold text-center"></div>
+    <!-- Cahaya Latar Halus -->
+    <div class="absolute -top-24 -left-24 w-80 h-80 bg-cyan-300/20 rounded-full blur-3xl animate-pulse"></div>
+    <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl animate-pulse"></div>
 
-    <!-- Form Login -->
-    <form id="loginForm" class="space-y-4">
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Pengurus / Pelatih</label>
-        <div class="relative">
+    <!-- Efek Ombak di Bawah -->
+    <svg class="login-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.08)"></path>
+    </svg>
+    <svg class="login-wave login-wave-2" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C360,110 720,10 1080,80 C1260,115 1380,60 1440,48 L1440,120 L0,120 Z" fill="rgba(186,230,253,0.12)"></path>
+    </svg>
+
+    <!-- Kartu Login -->
+    <div id="loginCard" class="login-card-enter relative w-full max-w-md bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/50 p-6 sm:p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="login-logo-float w-20 h-20 mx-auto rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-xl shadow-sky-900/20 border border-sky-100 overflow-hidden">
+          <img src="logo.png" alt="Logo Marabunta Swimming Club" class="w-full h-full object-contain">
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Marabunta Swimming Club</h1>
+        <p class="text-xs sm:text-sm text-slate-500">Masuk untuk mengelola Laporan & Monitoring SPP</p>
+      </div>
+
+      <div id="loginError" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold text-center"></div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Pengurus / Pelatih</label>
           <input id="loginEmail" type="email" required placeholder="admin@marabunta.com" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition font-medium">
         </div>
-      </div>
 
-      <div>
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
-        <div class="relative">
-          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full pl-4 pr-11 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition font-medium">
-          <button type="button" id="togglePasswordBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-700 p-1 cursor-pointer" title="Lihat/Sembunyikan Password">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-            </svg>
-          </button>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <div class="relative">
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full pl-4 pr-11 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition font-medium">
+            <button type="button" id="togglePasswordBtn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-sky-700 p-1 cursor-pointer" title="Lihat/Sembunyikan Password">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
 
-      <button id="btnLoginSubmit" type="submit" class="btn-touch w-full py-3 px-4 bg-gradient-to-r from-sky-800 to-cyan-600 hover:from-sky-900 hover:to-cyan-700 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-sky-900/20 transition cursor-pointer flex items-center justify-center gap-2">
-        <span id="loginBtnText">Masuk ke Dashboard</span>
-      </button>
-    </form>
+        <button id="btnLoginSubmit" type="submit" class="login-btn-shimmer btn-touch relative overflow-hidden w-full py-3 px-4 bg-gradient-to-r from-sky-800 to-cyan-600 hover:from-sky-900 hover:to-cyan-700 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-sky-900/20 transition cursor-pointer flex items-center justify-center gap-2">
+          <span id="loginBtnText">Masuk ke Dashboard</span>
+        </button>
+      </form>
 
-    <p class="text-[11px] text-center text-slate-400">
-      Akses dilindungi oleh <strong>Firebase Authentication</strong>
-    </p>
+      <p class="text-[11px] text-center text-slate-400">
+        Akses dilindungi oleh <strong>Firebase Authentication</strong>
+      </p>
+    </div>
   </div>
-</div>
 
   <!-- Header -->
   <header class="bg-gradient-to-r from-sky-900 via-sky-800 to-cyan-700 text-white shadow-lg md:sticky md:top-0 z-30">
@@ -619,6 +630,22 @@
           </select>
         </div>
 
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1.5">
+          <label for="inputExtraMonths" class="block text-xs font-bold uppercase text-sky-900">
+            Bayar Sekaligus (Opsional)
+          </label>
+          <select id="inputExtraMonths" class="w-full px-3 py-2 text-xs sm:text-sm font-semibold bg-white border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="0">Hanya bulan ini saja</option>
+            <option value="1">Bayar 2 bulan sekaligus (+1 bulan berikutnya)</option>
+            <option value="2">Bayar 3 bulan sekaligus (+2 bulan berikutnya)</option>
+            <option value="3">Bayar 4 bulan sekaligus (+3 bulan berikutnya)</option>
+            <option value="5">Bayar 6 bulan sekaligus (+5 bulan berikutnya)</option>
+          </select>
+          <p class="text-[11px] text-sky-800/80">
+            Otomatis menandai LUNAS pada bulan berikutnya (bulan baru akan dibuat otomatis jika belum tersedia).
+          </p>
+        </div>
+
         <div>
           <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Keterangan / Catatan</label>
           <input id="inputNote" type="text" placeholder="Contoh: Cash, Naik Kelas, Cuti, Tunggakan..." class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500">
@@ -808,6 +835,120 @@
       <a id="btnWaQueueSend" href="#" target="_blank" rel="noopener noreferrer" class="btn-touch px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold rounded-xl transition flex items-center justify-center gap-1.5">
         <span>Kirim WA & Next</span>
       </a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sambutan Setelah Login -->
+<div id="welcomeModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+  <div id="welcomeCard" class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 text-center shadow-2xl border border-sky-100 space-y-4">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-800 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-sky-900/20">
+      <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <div class="space-y-1">
+      <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">Login Berhasil</span>
+      <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Selamat Datang, Coach!</h2>
+      <p class="text-xs sm:text-sm text-slate-500">Dashboard SPP Marabunta Swimming Club siap digunakan.</p>
+    </div>
+    <button id="btnCloseWelcome" type="button" class="btn-touch w-full py-2.5 px-4 bg-gradient-to-r from-sky-800 to-cyan-600 hover:from-sky-900 hover:to-cyan-700 text-white font-bold text-sm rounded-xl shadow-md transition cursor-pointer">
+      Mulai Sekarang
+    </button>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Keluar (Logout) -->
+<div id="logoutConfirmModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+  <div id="logoutConfirmCard" class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-slate-100 space-y-5">
+    <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center shadow-inner">
+      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">Keluar dari Akun?</h3>
+      <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+        Sesi Anda akan diakhiri dan Anda perlu login kembali untuk mengelola data SPP.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <button id="btnCancelLogout" type="button" class="btn-touch py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl transition cursor-pointer">
+        Batal
+      </button>
+      <button id="btnConfirmLogout" type="button" class="btn-touch py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm rounded-xl shadow-md shadow-rose-600/20 transition cursor-pointer">
+        Ya, Keluar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Hapus Kustom -->
+<div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+  <div id="deleteConfirmCard" class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-sm w-full p-6 text-center space-y-4">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+      </svg>
+    </div>
+    <div>
+      <h3 id="deleteConfirmTitle" class="text-lg font-extrabold text-slate-900">Hapus Data?</h3>
+      <p id="deleteConfirmDesc" class="text-sm text-slate-500 mt-1">Tindakan ini tidak dapat dibatalkan.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-3 pt-2">
+      <button id="btnCancelDelete" type="button" class="btn-touch py-2.5 px-4 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+        Batal
+      </button>
+      <button id="btnConfirmDelete" type="button" class="btn-touch py-2.5 px-4 rounded-xl text-sm font-extrabold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition cursor-pointer">
+        Ya, Hapus
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Riwayat Transaksi per Atlet -->
+<div id="athleteHistoryModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+  <div class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+    <!-- Header -->
+    <div class="p-5 bg-gradient-to-r from-sky-900 to-sky-700 text-white flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[11px] uppercase tracking-wider font-bold text-sky-200">Riwayat Pembayaran SPP</p>
+        <h3 id="historyAthleteName" class="text-lg font-extrabold leading-snug truncate mt-0.5">-</h3>
+        <p id="historyAthleteClass" class="text-xs text-sky-100 mt-0.5">-</p>
+      </div>
+      <button id="btnCloseHistoryModal" type="button" class="shrink-0 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Ringkasan KPI Mini -->
+    <div class="grid grid-cols-3 gap-2 p-4 bg-slate-50 border-b border-slate-100 text-center">
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+        <span class="block text-[10px] font-bold uppercase text-slate-400">Lunas</span>
+        <span id="historyPaidCount" class="text-base font-extrabold text-emerald-600">0 Bln</span>
+      </div>
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+        <span class="block text-[10px] font-bold uppercase text-slate-400">Tunggakan</span>
+        <span id="historyUnpaidCount" class="text-base font-extrabold text-rose-600">0 Bln</span>
+      </div>
+      <div class="bg-white rounded-xl p-2.5 border border-slate-200/70">
+        <span class="block text-[10px] font-bold uppercase text-slate-400">Total Masuk</span>
+        <span id="historyTotalAmount" class="text-xs sm:text-sm font-extrabold text-sky-800 block mt-0.5 truncate">Rp0</span>
+      </div>
+    </div>
+
+    <!-- Daftar Timeline -->
+    <div id="historyTimelineList" class="p-4 overflow-y-auto space-y-2.5 flex-1">
+      <!-- Diisi otomatis oleh JavaScript -->
+    </div>
+
+    <!-- Footer -->
+    <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+      <button id="btnCloseHistoryFooter" type="button" class="btn-touch px-5 py-2 rounded-xl text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-700 transition cursor-pointer">
+        Tutup
+      </button>
     </div>
   </div>
 </div>

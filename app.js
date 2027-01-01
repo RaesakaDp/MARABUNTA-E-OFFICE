@@ -13,6 +13,7 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+const auth = firebase.auth();
 const DB_DOC_REF = db.collection('marabunta_spp').doc('database_utama');
 
 const STORAGE_KEY = 'marabunta_spp_multiperiod_v2';
@@ -268,50 +269,50 @@ const INITIAL_DEC_2026 = [
   { id: 'pr-21', name: 'GISELINA', className: 'Prestasi 2026', status: 'LUNAS', date: '01/12/2026', amount: 350000, note: '' },
 
   // ================= CABANG PAKISAJI (44) =================
-  { id: 'pk-1', name: 'Abid Azzan Rajendra (Azzam)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
-  { id: 'pk-2', name: 'Adnan Haritsya (Adnan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
-  { id: 'pk-3', name: 'Aesha Hiromi Salsabila (Hiromi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
-  { id: 'pk-4', name: 'Allianzul Azhar Pazky Rahman (Red)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '30/11/2026', amount: 250000, note: '' },
-  { id: 'pk-5', name: 'Andharu Biantara Hastama (Tama)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-6', name: 'Arkhanza Putra Dyandra (Arkha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 250000, note: '' },
-  { id: 'pk-7', name: 'Shalina', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 250000, note: '' },
-  { id: 'pk-8', name: 'Pratista', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-9', name: 'Maka Wijaya (Devand)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 115000, note: '' },
-  { id: 'pk-10', name: 'Farzana Nasyaua Elysia (Farza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-11', name: 'Fathen Al Ghilari (AA)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-12', name: 'Flonatta Shidole Adiva (Flo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
-  { id: 'pk-13', name: 'Gayatri Sekar Tunjung Murakabi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '07/12/2026', amount: 250000, note: '' },
-  { id: 'pk-14', name: 'Gevarie Andreas Suvanto (Varie)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '04/12/2026', amount: 250000, note: '' },
-  { id: 'pk-15', name: 'Mizan Ahmad Al Fatih', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-16', name: 'Anna Mae Ayudisha Wijaya (Vanna)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '10/12/2026', amount: 225000, note: '' },
-  { id: 'pk-17', name: 'Izz Abinaya Alla A (Alkar)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-18', name: 'Kartika Suci Hayuningrat (Kartika)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-19', name: 'Enzi Kaivan Al Ghifari (AL)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
-  { id: 'pk-20', name: 'Lanika Althafunnisa Wijaya (Alpha)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 125000, note: '' },
-  { id: 'pk-21', name: 'Lingga Nur T (Lingga)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-22', name: 'Mayra Albehintan Hafiz (Memey)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: 'Cuti Sakit' },
-  { id: 'pk-23', name: 'Muhammad Fahrizal Hakim (Hakim)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-24', name: 'Muhammad Git (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
-  { id: 'pk-25', name: 'Muhammad Haidar', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-26', name: 'Muhammad Ri', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
-  { id: 'pk-27', name: 'Muhammad Zafran Aryadzaki (Zafhan)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
-  { id: 'pk-28', name: 'Nayla Zahrotun Nafisah (Nafisah)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
-  { id: 'pk-29', name: 'Pradipta Bajra Wicaksono (Dipta)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
-  { id: 'pk-30', name: 'Putri Yuela (Qianzhi)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '29/11/2026', amount: 125000, note: '' },
-  { id: 'pk-31', name: 'R. Darrendra Putra Wahyudi', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 250000, note: 'Tertulis 03/12/2027 di PDF' },
-  { id: 'pk-32', name: 'Satrya Alhallah Burhanudin (Satrya)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
-  { id: 'pk-33', name: 'Tsania Nur Arifiyana (Tsania)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 225000, note: '' },
-  { id: 'pk-34', name: 'Tanpa Nama (Baris 34 PDF)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '12/2026', amount: 250000, note: 'Nama terpotong di PDF' },
-  { id: 'pk-35', name: 'Zaskia Haq Mecca Putri (Mecca)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-36', name: 'Zieda Asyraf A (Zieda)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-37', name: 'Aqilla Jovanka (Aqla)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 25000, note: '' },
-  { id: 'pk-38', name: 'Kenzo Nanarya Ihawan (Kenzo)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 225000, note: 'Tertulis 02/12/2006 di PDF' },
-  { id: 'pk-39', name: 'Asyifa Nindya Putri Laksono (Syifa)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 150000, note: '' },
-  { id: 'pk-40', name: 'M. Harun Ar Rasyid (Harun)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
-  { id: 'pk-41', name: 'Attaya Uraningtiarum (Attaya)', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
-  { id: 'pk-42', name: 'Farhana Mumtaza Shidoi (Vuntzza)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 225000, note: '' },
-  { id: 'pk-43', name: 'Gibran Dijan Altaria (Gibran)', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
-  { id: 'pk-44', name: 'Muhammad Hafiz Ramadha', className: 'Cabang Pakisaji', status: 'LUNAS', date: '', amount: 0, note: 'Lunas+Pendaftaran (Cek nominal)' }
+  { id: 'pk-1', name: 'ABID AZZAM RAJENDRA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-2', name: 'ADNAN AL ZAVAIR HARITSYA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-3', name: 'AESHA HIROMI SALSABILA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-4', name: 'ALFAEZEL AZFAR RAZKY RAHMAN', className: 'Cabang Pakisaji', status: 'LUNAS', date: '30/11/2026', amount: 250000, note: '' },
+  { id: 'pk-5', name: 'ANDHARU BIANTARA HASTAMA', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-6', name: 'ARKHANZA PUTRA DYANDRA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 250000, note: '' },
+  { id: 'pk-7', name: 'ASHALINA SAFA MALAIKA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 250000, note: '' },
+  { id: 'pk-8', name: 'DAVIRA ARSHINTA KIRANIA PRATISTA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-9', name: 'DEVANDRA ATHARRAZKA WIJAYA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 115000, note: '' },
+  { id: 'pk-10', name: 'FARZANA NASYAUQI ELYSIA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-11', name: 'FATHAN AKBAR AL GHIFARI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-12', name: 'FLONATTA SHIDQIE ADIVIA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 225000, note: '' },
+  { id: 'pk-13', name: 'GAYATRI SEKAR TANJUNG MURAKABI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '07/12/2026', amount: 250000, note: '' },
+  { id: 'pk-14', name: 'GEVARIEL ANDREAS SUWANTO', className: 'Cabang Pakisaji', status: 'LUNAS', date: '04/12/2026', amount: 250000, note: '' },
+  { id: 'pk-15', name: 'HAMIZAN AHMAD AL FATIH', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-16', name: 'IVANNA MAE AYUDISHA WIJAYA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '10/12/2026', amount: 225000, note: '' },
+  { id: 'pk-17', name: 'IZZ ABINAYA ALTAF A', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-18', name: 'KARTIKA SUCI HAYUNINGRAT', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-19', name: 'KENZI KAIVAN AL GHIFARI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 150000, note: '' },
+  { id: 'pk-20', name: 'LANIKA ALTHAFUNNISA WIJAYA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 125000, note: '' },
+  { id: 'pk-21', name: 'LINGGA NUR T', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-22', name: 'MAYRA ALOEHINTAN HAFIZ', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: 'Cuti Sakit' },
+  { id: 'pk-23', name: 'MUHAMMAD FAHRIZAL HAKIM', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-24', name: 'MUHAMMAD GIBRAN ABIPUTRA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 250000, note: '' },
+  { id: 'pk-25', name: 'MUHAMMAD HAIDAR ALFATIH', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-26', name: 'MUHAMMAD RIFKI PRAKOSO R', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 0, note: 'Cek nominal di PDF (kosong)' },
+  { id: 'pk-27', name: 'MUHAMMAD ZAFRAN ARYADZAKI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '09/12/2026', amount: 250000, note: '' },
+  { id: 'pk-28', name: 'NAYLA ZUHROTUN NAFISAH', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-29', name: 'PRADIPTA BAJRA WICAKSONO', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 250000, note: '' },
+  { id: 'pk-30', name: 'QIANZHI PUTRI YUELIA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '29/11/2026', amount: 125000, note: '' },
+  { id: 'pk-31', name: 'R. DARRENDRA PUTRA WAHYUDI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 250000, note: 'Tertulis 03/12/2027 di PDF' },
+  { id: 'pk-32', name: 'SATRYA ALHALLAH BURHANUDIN', className: 'Cabang Pakisaji', status: 'LUNAS', date: '01/12/2026', amount: 250000, note: '' },
+  { id: 'pk-33', name: 'TSANIA NUR ARIFIYANA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '26/11/2026', amount: 225000, note: '' },
+  { id: 'pk-34', name: 'ZAHWA OCTAVIA PUTRI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '12/2026', amount: 250000, note: 'Nama terpotong di PDF' },
+  { id: 'pk-35', name: 'ZASKIA HAQ MECCA PUTRI', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-36', name: 'ZIEDA ASYRAF A', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-37', name: 'AQILLA JOVANKA', className: 'Cabang Pakisaji', status: 'LUNAS', date: '13/12/2026', amount: 25000, note: '' },
+  { id: 'pk-38', name: 'KENZO NARARYA IRAWAN', className: 'Cabang Pakisaji', status: 'LUNAS', date: '02/12/2026', amount: 225000, note: 'Tertulis 02/12/2006 di PDF' },
+  { id: 'pk-39', name: 'ASYIFA NINDYA PUTRI LAKSONO', className: 'Cabang Pakisaji', status: 'LUNAS', date: '03/12/2026', amount: 150000, note: '' },
+  { id: 'pk-40', name: 'M. HARUN AR RASYID', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-41', name: 'ATTAYA URIANINGTIARUM', className: 'Cabang Pakisaji', status: 'BELUM LUNAS', date: '', amount: 0, note: '' },
+  { id: 'pk-42', name: 'FARHANA MUMTAZA SHIDOI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '11/12/2026', amount: 225000, note: '' },
+  { id: 'pk-43', name: 'GIBRAN DIJAN ALFARISQI', className: 'Cabang Pakisaji', status: 'LUNAS', date: '05/12/2026', amount: 225000, note: '' },
+  { id: 'pk-44', name: 'MUHAMMAD HAFIZ RAMADHAN SETYAWAN', className: 'Cabang Pakisaji', status: 'LUNAS', date: '', amount: 0, note: 'Lunas+Pendaftaran (Cek nominal)' }
 ];
 
 // Multi-Period State
@@ -330,6 +331,16 @@ const formatPeriodLabel = (key) => {
   return `${MONTH_NAMES[m] || m} ${y}`;
 };
 const formatRupiah = (num) => 'Rp' + Number(num || 0).toLocaleString('id-ID');
+
+function getNextPeriodKey(year, month, offset = 1) {
+  let y = Number(year);
+  let m = Number(month) + offset;
+  while (m > 12) {
+    m -= 12;
+    y += 1;
+  }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
 
 function getTodayFormatted() {
   const now = new Date();
@@ -398,12 +409,21 @@ function loadDatabase() {
 function showToast(msg) {
   const el = document.getElementById('toast');
   if (!el) return;
-  el.textContent = msg;
-  el.classList.remove('opacity-0');
-  el.classList.add('opacity-100');
+
+  // Isi teks + garis countdown
+  el.innerHTML = `
+    <span class="relative z-10">${escapeHtml(msg)}</span>
+    <span class="toast-countdown-bar"></span>
+  `;
+
+  // Restart animasi slide-in & countdown
+  el.classList.remove('opacity-0', 'toast-show');
+  void el.offsetWidth;
+  el.classList.add('toast-show');
+
   clearTimeout(window._toastTimer);
   window._toastTimer = setTimeout(() => {
-    el.classList.remove('opacity-100');
+    el.classList.remove('toast-show');
     el.classList.add('opacity-0');
   }, 2800);
 }
@@ -469,11 +489,30 @@ function renderSummary() {
           <span class="text-[11px] font-extrabold ${pct === 100 ? 'text-emerald-600' : 'text-sky-700'} shrink-0">${paid.length}/${members.length}</span>
         </div>
         <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden my-2">
-          <div class="h-full ${pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-sky-600' : 'bg-amber-500'} rounded-full transition-all" style="width: ${pct}%"></div>
+          <div class="progress-shimmer h-full ${pct >= 75 ? 'bg-emerald-500' : pct >= 50 ? 'bg-sky-600' : 'bg-amber-500'} rounded-full transition-all" style="width: ${pct}%"></div>
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-500">
           <span class="font-semibold text-slate-700 truncate">${formatRupiah(sum)}</span>
-          <span class="shrink-0">${pct}%</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              data-pdf-class="${cls}"
+              data-pdf-mode="ALL"
+              title="Download laporan lengkap ${cls}"
+              class="px-1.5 py-0.5 rounded-md bg-sky-700 hover:bg-sky-800 text-white text-[10px] font-bold transition cursor-pointer"
+            >
+              PDF
+            </button>
+            <button
+              type="button"
+              data-pdf-class="${cls}"
+              data-pdf-mode="UNPAID"
+              title="Download khusus belum lunas ${cls}"
+              class="px-1.5 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold transition cursor-pointer"
+            >
+              Belum
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -487,6 +526,16 @@ function renderSummary() {
       renderAll();
     });
   });
+
+grid.querySelectorAll('[data-pdf-class]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cls = btn.getAttribute('data-pdf-class');
+      const mode = btn.getAttribute('data-pdf-mode') || 'ALL';
+      generateClassReportPDF(cls, mode);
+    });
+  });
+
 }
 
 function syncClassTabsUI() {
@@ -498,7 +547,6 @@ function syncClassTabsUI() {
   });
 }
 
-// Render Mobile Cards & Desktop Table
 function renderAthletesList() {
   const list = getCurrentAthletes();
   const emptyBanner = document.getElementById('emptyPeriodBanner');
@@ -534,9 +582,10 @@ function renderAthletesList() {
     const isPaid = a.status === 'LUNAS';
     const isOff = `${a.date} ${a.note}`.toLowerCase().includes('off');
     const shortClass = a.className.replace(' Rampal', '').replace(' 2026', '');
+    const delayMs = Math.min(idx, 12) * 80;
 
     return `
-      <div class="bg-white rounded-2xl p-3.5 border ${isPaid ? 'border-slate-200/90' : 'border-rose-200 bg-rose-50/15'} shadow-xs space-y-2.5">
+      <div data-id="${a.id}" style="animation-delay: ${delayMs}ms" class="stagger-item bg-white rounded-2xl p-3.5 border ${isPaid ? 'border-slate-200/90' : 'border-rose-200 bg-rose-50/15'} shadow-xs space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
@@ -544,8 +593,7 @@ function renderAthletesList() {
               <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-50 text-sky-800 border border-sky-200/70">${escapeHtml(shortClass)}</span>
               ${isOff ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">OFF</span>' : ''}
             </div>
-            <h4 class="font-extrabold text-sm text-slate-900 mt-1 leading-snug break-words">${escapeHtml(a.name)}</h4>
-          </div>
+            <h4 data-open-history="${escapeHtml(a.name)}" class="font-extrabold text-sm text-slate-900 hover:text-sky-700 mt-1 leading-snug break-words cursor-pointer underline decoration-slate-300 underline-offset-2">${escapeHtml(a.name)}</h4>          </div>
           <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
             <span class="w-1.5 h-1.5 rounded-full ${isPaid ? 'bg-emerald-500' : 'bg-rose-500'}"></span>
             ${isPaid ? 'LUNAS' : 'BELUM'}
@@ -597,11 +645,13 @@ function renderAthletesList() {
   tbody.innerHTML = filtered.map((a, idx) => {
     const isPaid = a.status === 'LUNAS';
     const isOff = `${a.date} ${a.note}`.toLowerCase().includes('off');
+    const delayMs = Math.min(idx, 12) * 80;
+
     return `
-      <tr class="hover:bg-sky-50/40 transition">
+      <tr data-id="${a.id}" style="animation-delay: ${delayMs}ms" class="stagger-item hover:bg-sky-50/40 transition">
         <td class="py-3 px-4 text-center text-slate-400 font-medium">${idx + 1}</td>
         <td class="py-3 px-4 font-bold text-slate-900">
-          ${escapeHtml(a.name)}
+          <span data-open-history="${escapeHtml(a.name)}" class="cursor-pointer hover:text-sky-700 hover:underline underline-offset-2" title="Lihat riwayat pembayaran">${escapeHtml(a.name)}</span>
           ${isOff ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-bold bg-amber-100 text-amber-800 rounded">OFF</span>' : ''}
         </td>
         <td class="py-3 px-4">
@@ -874,6 +924,8 @@ function openAthleteModal(athlete = null) {
   document.getElementById('inputDate').value = athlete ? athlete.date : '';
   document.getElementById('inputNote').value = athlete ? athlete.note : '';
   document.getElementById('btnDeleteAthlete').classList.toggle('hidden', !athlete);
+  const extraEl = document.getElementById('inputExtraMonths');
+    if (extraEl) extraEl.value = '0';
   athleteModal.classList.remove('hidden');
   athleteModal.classList.add('flex');
 }
@@ -917,46 +969,112 @@ document.getElementById('inputStatus').addEventListener('change', (e) => {
   }
 });
 
-document.getElementById('athleteForm').addEventListener('submit', (e) => {
+document.getElementById('athleteForm')?.addEventListener('submit', (e) => {
   e.preventDefault();
   const list = getCurrentAthletes();
   if (!list) return;
 
   const id = document.getElementById('editId').value;
+  const extraMonths = Number(document.getElementById('inputExtraMonths')?.value || 0);
   const payload = {
     name: document.getElementById('inputName').value.trim(),
     className: document.getElementById('inputClass').value,
     status: document.getElementById('inputStatus').value,
     amount: Number(document.getElementById('inputAmount').value) || 0,
     date: document.getElementById('inputDate').value.trim(),
+    method: document.getElementById('inputMethod').value || '',
     note: document.getElementById('inputNote').value.trim()
   };
 
+  let targetId = id;
   if (id) {
     const idx = list.findIndex(a => a.id === id);
     if (idx !== -1) list[idx] = { ...list[idx], ...payload };
-    showToast('Data atlet diperbarui');
   } else {
-    list.unshift({ id: 'custom-' + Date.now(), ...payload });
-    showToast('Atlet baru ditambahkan');
+    targetId = 'custom-' + Date.now();
+    list.unshift({ id: targetId, ...payload });
+  }
+
+  // Jika memilih bayar beberapa bulan sekaligus & status LUNAS
+  let appliedMonths = 1;
+  if (payload.status === 'LUNAS' && extraMonths > 0) {
+    const sourceList = list;
+    const baseNameNorm = payload.name.toUpperCase();
+    const baseLabel = formatPeriodLabel(getPeriodKey());
+
+    for (let i = 1; i <= extraMonths; i++) {
+      const nextKey = getNextPeriodKey(activeYear, activeMonth, i);
+
+      // Jika bulan berikutnya belum ada, buat otomatis dari daftar bulan aktif
+      if (!periodsDB[nextKey]) {
+        periodsDB[nextKey] = sourceList.map((a, index) => ({
+          id: `${nextKey}-${index}-${Date.now()}-${i}`,
+          name: a.name,
+          className: a.className,
+          status: 'BELUM LUNAS',
+          date: '',
+          amount: 0,
+          note: ''
+        }));
+      }
+
+      const nextList = periodsDB[nextKey];
+      const existing = nextList.find(a => a.name.trim().toUpperCase() === baseNameNorm);
+      const multiNote = payload.note
+        ? `${payload.note} | Lunas di muka (${baseLabel})`
+        : `Lunas di muka (${baseLabel})`;
+
+      if (existing) {
+        existing.className = payload.className;
+        existing.status = 'LUNAS';
+        existing.amount = payload.amount || CLASS_FEES[payload.className] || 250000;
+        existing.date = payload.date || getTodayFormatted();
+        existing.method = payload.method;
+        existing.note = multiNote;
+      } else {
+        nextList.unshift({
+          id: `custom-${nextKey}-${Date.now()}-${i}`,
+          name: payload.name,
+          className: payload.className,
+          status: 'LUNAS',
+          amount: payload.amount || CLASS_FEES[payload.className] || 250000,
+          date: payload.date || getTodayFormatted(),
+          method: payload.method,
+          note: multiNote
+        });
+      }
+      appliedMonths++;
+    }
   }
 
   saveDatabase();
   closeAthleteModal();
   renderAll();
+  flashUpdatedRow(targetId);
+
+  if (appliedMonths > 1) {
+    showToast(`✓ ${payload.name} ditandai LUNAS untuk ${appliedMonths} bulan sekaligus!`);
+  } else {
+    showToast(id ? 'Data atlet diperbarui' : 'Atlet baru ditambahkan');
+  }
 });
 
 document.getElementById('btnDeleteAthlete').addEventListener('click', () => {
   const id = document.getElementById('editId').value;
   const list = getCurrentAthletes();
   if (!id || !list) return;
-  if (confirm('Hapus atlet ini dari periode bulan aktif?')) {
-    periodsDB[getPeriodKey()] = list.filter(a => a.id !== id);
-    saveDatabase();
-    closeAthleteModal();
-    renderAll();
-    showToast('Atlet dihapus dari bulan ini');
-  }
+  const target = list.find(a => a.id === id);
+  openDeleteConfirmModal({
+    title: 'Hapus Atlet?',
+    desc: `Hapus "${target ? target.name : 'atlet ini'}" dari periode ${formatPeriodLabel(getPeriodKey())}?`,
+    onConfirm: () => {
+      periodsDB[getPeriodKey()] = list.filter(a => a.id !== id);
+      saveDatabase();
+      closeAthleteModal();
+      renderAll();
+      showToast('Atlet dihapus dari bulan ini');
+    }
+  });
 });
 
 // WhatsApp Modal Logic
@@ -1230,7 +1348,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // Initialize App
-loadDatabase();
+// loadDatabase();
 
 // =======================================================
 // FITUR PENGELUARAN CLUB (GAJI PELATIH & OPERASIONAL)
@@ -1460,12 +1578,18 @@ document.getElementById('expenseForm')?.addEventListener('submit', (e) => {
 
 document.getElementById('btnDeleteExpense')?.addEventListener('click', () => {
   const id = document.getElementById('editExpenseId').value;
-  if (!id || !confirm('Hapus catatan pengeluaran ini?')) return;
-  expensesDB[getPeriodKey()] = getCurrentExpenses().filter(x => x.id !== id);
-  saveExpensesDB();
-  closeExpenseModal();
-  renderExpenses();
-  showToast('Pengeluaran dihapus');
+  if (!id) return;
+  openDeleteConfirmModal({
+    title: 'Hapus Pengeluaran?',
+    desc: 'Catatan pengeluaran ini akan dihapus dari bulan aktif.',
+    onConfirm: () => {
+      expensesDB[getPeriodKey()] = getCurrentExpenses().filter(x => x.id !== id);
+      saveExpensesDB();
+      closeExpenseModal();
+      renderExpenses();
+      showToast('Pengeluaran dihapus');
+    }
+  });
 });
 
 function handleExpenseEditClick(e) {
@@ -1478,7 +1602,7 @@ document.getElementById('expenseTableBody')?.addEventListener('click', handleExp
 document.getElementById('expenseMobileCards')?.addEventListener('click', handleExpenseEditClick);
 
 // Mulai sinkronisasi pengeluaran
-loadExpensesDB();
+// loadExpensesDB();
 
 // =======================================================
 // FITUR INTERAKTIVITAS & RESPONSIVITAS TAMBAHAN
@@ -1537,7 +1661,7 @@ window.addEventListener('keydown', (e) => {
   }
   // Tekan 'Escape' untuk menutup modal yang terbuka
   if (e.key === 'Escape') {
-    ['athleteModal', 'rolloverModal', 'waModal', 'backupModal', 'expenseModal'].forEach(id => {
+    ['athleteModal', 'rolloverModal', 'waModal', 'backupModal', 'expenseModal', 'waQueueModal', 'resetConfirmModal', 'logoutConfirmModal', 'deleteConfirmModal'].forEach(id => {
       const m = document.getElementById(id);
       if (m && !m.classList.contains('hidden')) {
         m.classList.add('hidden');
@@ -1686,20 +1810,7 @@ openAthleteModal = function(athlete = null) {
   if (methodEl) methodEl.value = athlete ? detectPaymentMethod(athlete) : '';
 };
 
-document.getElementById('athleteForm')?.addEventListener('submit', () => {
-  const methodVal = document.getElementById('inputMethod')?.value || '';
-  const list = getCurrentAthletes();
-  if (!list || list.length === 0) return;
-  const id = document.getElementById('editId').value;
-  // Tunggu 1 tick agar handler utama selesai menyimpan data ke list
-  setTimeout(() => {
-    const target = id ? list.find(a => a.id === id) : list[0];
-    if (target) {
-      target.method = methodVal;
-      saveDatabase();
-    }
-  }, 50);
-});
+
 
 
 // =======================================================
@@ -1861,9 +1972,55 @@ document.getElementById('btnCloseWaQueue')?.addEventListener('click', () => {
 });
 
 // =======================================================
-// AUTENTIKASI FIREBASE (LOGIN / LOGOUT)
+// AUTENTIKASI FIREBASE + AUTO LOGOUT (SESSION TIMEOUT)
 // =======================================================
-const auth = firebase.auth();
+const AUTO_LOGOUT_MINUTES = 15; // <-- Ubah angka menit sesuai kebutuhan (misal: 5, 10, 15, 30)
+const AUTO_LOGOUT_MS = AUTO_LOGOUT_MINUTES * 60 * 1000;
+const LAST_ACTIVITY_KEY = 'marabunta_last_activity';
+let sessionCheckTimer = null;
+
+function updateLastActivity() {
+  if (auth.currentUser) {
+    localStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now()));
+  }
+}
+
+function forceAutoLogout() {
+  clearInterval(sessionCheckTimer);
+  sessionCheckTimer = null;
+  localStorage.removeItem(LAST_ACTIVITY_KEY);
+  auth.signOut().then(() => {
+    showToast(`Sesi berakhir (${AUTO_LOGOUT_MINUTES} menit). Silakan login ulang.`);
+  });
+}
+
+function checkSessionTimeout() {
+  if (!auth.currentUser) return;
+  const last = Number(localStorage.getItem(LAST_ACTIVITY_KEY) || 0);
+  if (last && Date.now() - last >= AUTO_LOGOUT_MS) {
+    forceAutoLogout();
+  }
+}
+
+function startSessionWatcher() {
+  updateLastActivity();
+  if (sessionCheckTimer) clearInterval(sessionCheckTimer);
+  // Cek setiap 10 detik apakah waktu sesi sudah habis
+  sessionCheckTimer = setInterval(checkSessionTimeout, 10000);
+}
+
+// Perbarui waktu aktivitas setiap kali pengguna berinteraksi
+['click', 'keydown', 'scroll', 'touchstart', 'mousemove'].forEach((evt) => {
+  window.addEventListener(evt, updateLastActivity, { passive: true });
+});
+
+// Cek juga saat tab browser/HP dibuka kembali dari background
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    checkSessionTimeout();
+  }
+});
+
 const loginScreen = document.getElementById('loginScreen');
 const loginCard = document.getElementById('loginCard');
 const loginForm = document.getElementById('loginForm');
@@ -1871,26 +2028,64 @@ const loginError = document.getElementById('loginError');
 const btnLoginSubmit = document.getElementById('btnLoginSubmit');
 const loginBtnText = document.getElementById('loginBtnText');
 
-// Tombol lihat / sembunyikan password
 document.getElementById('togglePasswordBtn')?.addEventListener('click', () => {
   const pwd = document.getElementById('loginPassword');
   pwd.type = pwd.type === 'password' ? 'text' : 'password';
 });
 
-// Pantau status login pengguna
 auth.onAuthStateChanged((user) => {
   if (user) {
-    // Berhasil login → sembunyikan layar login & muat database
+    // Jika sesi sebelumnya sudah kadaluarsa, langsung logout
+    const last = Number(localStorage.getItem(LAST_ACTIVITY_KEY) || 0);
+    if (last && Date.now() - last >= AUTO_LOGOUT_MS) {
+      forceAutoLogout();
+      return;
+    }
     loginScreen.classList.add('hidden');
+    startSessionWatcher();
     loadDatabase();
-    if (typeof loadExpensesDB === 'function') loadExpensesDB();
+    loadExpensesDB();
   } else {
-    // Belum login → tampilkan layar login
+    if (sessionCheckTimer) {
+      clearInterval(sessionCheckTimer);
+      sessionCheckTimer = null;
+    }
+    localStorage.removeItem(LAST_ACTIVITY_KEY);
     loginScreen.classList.remove('hidden');
   }
 });
 
-// Proses submit form login
+const welcomeModal = document.getElementById('welcomeModal');
+const welcomeCard = document.getElementById('welcomeCard');
+let welcomeTimer = null;
+
+function showWelcomeModal() {
+  if (!welcomeModal || !welcomeCard) return;
+  welcomeModal.classList.remove('hidden');
+  welcomeModal.classList.add('flex');
+
+  // Restart animasi pop-in
+  welcomeCard.classList.remove('welcome-animate');
+  void welcomeCard.offsetWidth;
+  welcomeCard.classList.add('welcome-animate');
+
+  // Tutup otomatis setelah 2 detik
+  clearTimeout(welcomeTimer);
+  welcomeTimer = setTimeout(closeWelcomeModal, 3000);
+}
+
+function closeWelcomeModal() {
+  if (!welcomeModal) return;
+  clearTimeout(welcomeTimer);
+  welcomeModal.classList.add('hidden');
+  welcomeModal.classList.remove('flex');
+}
+
+document.getElementById('btnCloseWelcome')?.addEventListener('click', closeWelcomeModal);
+welcomeModal?.addEventListener('click', (e) => {
+  if (e.target === welcomeModal) closeWelcomeModal();
+});
+
 loginForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = document.getElementById('loginEmail').value.trim();
@@ -1902,12 +2097,13 @@ loginForm?.addEventListener('submit', async (e) => {
 
   try {
     await auth.signInWithEmailAndPassword(email, password);
-    showToast('Selamat datang kembali!');
+    localStorage.setItem(LAST_ACTIVITY_KEY, String(Date.now()));
+   showWelcomeModal();
   } catch (err) {
     loginError.textContent = 'Email atau password salah. Pastikan akun sudah terdaftar.';
     loginError.classList.remove('hidden');
     loginCard.classList.remove('shake');
-    void loginCard.offsetWidth; // trigger ulang animasi
+    void loginCard.offsetWidth;
     loginCard.classList.add('shake');
   } finally {
     btnLoginSubmit.disabled = false;
@@ -1915,13 +2111,41 @@ loginForm?.addEventListener('submit', async (e) => {
   }
 });
 
-// Proses Logout
-document.getElementById('btnLogout')?.addEventListener('click', () => {
-  if (confirm('Keluar dari akun pengurus?')) {
-    auth.signOut().then(() => {
-      showToast('Anda telah keluar');
-    });
+// =======================================================
+// MODAL KONFIRMASI KELUAR (LOGOUT)
+// =======================================================
+const logoutConfirmModal = document.getElementById('logoutConfirmModal');
+const logoutConfirmCard = document.getElementById('logoutConfirmCard');
+
+function openLogoutModal() {
+  if (!logoutConfirmModal || !logoutConfirmCard) return;
+  logoutConfirmModal.classList.remove('hidden');
+  logoutConfirmModal.classList.add('flex');
+
+  // Pakai ulang animasi pop-in dari welcome modal
+  logoutConfirmCard.classList.remove('welcome-animate');
+  void logoutConfirmCard.offsetWidth;
+  logoutConfirmCard.classList.add('welcome-animate');
+}
+
+function closeLogoutModal() {
+  if (!logoutConfirmModal) return;
+  logoutConfirmModal.classList.add('hidden');
+  logoutConfirmModal.classList.remove('flex');
+}
+
+document.getElementById('btnLogout')?.addEventListener('click', openLogoutModal);
+document.getElementById('btnCancelLogout')?.addEventListener('click', closeLogoutModal);
+logoutConfirmModal?.addEventListener('click', (e) => {
+  if (e.target === logoutConfirmModal) closeLogoutModal();
+});
+
+document.getElementById('btnConfirmLogout')?.addEventListener('click', () => {
+  closeLogoutModal();
+  if (typeof LAST_ACTIVITY_KEY !== 'undefined') {
+    localStorage.removeItem(LAST_ACTIVITY_KEY);
   }
+  auth.signOut().then(() => showToast('Anda telah keluar'));
 });
 
 // =======================================================
@@ -2157,3 +2381,339 @@ document.addEventListener('click', (e) => {
     }, 80);
   }
 });
+
+// =======================================================
+// FUNGSI HIGHLIGHT BARIS YANG BARU DIUPDATE
+// =======================================================
+function flashUpdatedRow(id) {
+  if (!id) return;
+  setTimeout(() => {
+    document.querySelectorAll(`[data-id="${id}"]`).forEach((el) => {
+      el.classList.remove('row-updated-flash');
+      void el.offsetWidth;
+      el.classList.add('row-updated-flash');
+    });
+  }, 80);
+}
+
+// =======================================================
+// MODAL KONFIRMASI HAPUS KUSTOM (PENGGANTI confirm())
+// =======================================================
+const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+let pendingDeleteAction = null;
+
+function openDeleteConfirmModal({ title, desc, onConfirm }) {
+  if (!deleteConfirmModal) return;
+  document.getElementById('deleteConfirmTitle').textContent = title || 'Hapus Data?';
+  document.getElementById('deleteConfirmDesc').textContent = desc || 'Tindakan ini tidak dapat dibatalkan.';
+  pendingDeleteAction = onConfirm;
+  deleteConfirmModal.classList.remove('hidden');
+  deleteConfirmModal.classList.add('flex');
+}
+
+function closeDeleteConfirmModal() {
+  if (!deleteConfirmModal) return;
+  deleteConfirmModal.classList.add('hidden');
+  deleteConfirmModal.classList.remove('flex');
+  pendingDeleteAction = null;
+}
+
+document.getElementById('btnCancelDelete')?.addEventListener('click', closeDeleteConfirmModal);
+deleteConfirmModal?.addEventListener('click', (e) => {
+  if (e.target === deleteConfirmModal) closeDeleteConfirmModal();
+});
+document.getElementById('btnConfirmDelete')?.addEventListener('click', () => {
+  if (typeof pendingDeleteAction === 'function') pendingDeleteAction();
+  closeDeleteConfirmModal();
+});
+
+// =======================================================
+// INDIKATOR SCROLL SHADOW PADA HEADER TABEL
+// =======================================================
+document.querySelectorAll('.table-scroll-container').forEach((container) => {
+  container.addEventListener('scroll', () => {
+    container.classList.toggle('is-scrolled', container.scrollTop > 4);
+  }, { passive: true });
+});
+
+// =======================================================
+// FITUR RIWAYAT TRANSAKSI PER ATLET (MULTI-BULAN)
+// =======================================================
+const athleteHistoryModal = document.getElementById('athleteHistoryModal');
+
+function openAthleteHistoryModal(athleteName) {
+  if (!athleteHistoryModal || !athleteName) return;
+
+  const targetNorm = athleteName.trim().toUpperCase();
+  const keys = Object.keys(periodsDB).sort().reverse(); // Bulan terbaru di atas
+  const records = [];
+  let latestClass = '-';
+
+  keys.forEach((key) => {
+    const list = periodsDB[key] || [];
+    const found = list.find(a => a.name.trim().toUpperCase() === targetNorm);
+    if (found) {
+      if (latestClass === '-') latestClass = found.className;
+      records.push({ periodKey: key, ...found });
+    }
+  });
+
+  const paidRecords = records.filter(r => r.status === 'LUNAS');
+  const unpaidCount = records.length - paidRecords.length;
+  const totalPaid = paidRecords.reduce((sum, r) => sum + (Number(r.amount) || 0), 0);
+
+  document.getElementById('historyAthleteName').textContent = athleteName;
+  document.getElementById('historyAthleteClass').textContent = `Kelas Terakhir: ${latestClass} • ${records.length} periode tercatat`;
+  document.getElementById('historyPaidCount').textContent = `${paidRecords.length} Bln`;
+  document.getElementById('historyUnpaidCount').textContent = `${unpaidCount} Bln`;
+  document.getElementById('historyTotalAmount').textContent = formatRupiah(totalPaid);
+
+  const listEl = document.getElementById('historyTimelineList');
+  if (records.length === 0) {
+    listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-6">Belum ada riwayat transaksi untuk atlet ini.</p>`;
+  } else {
+    listEl.innerHTML = records.map((r, idx) => {
+      const isPaid = r.status === 'LUNAS';
+      const method = typeof detectPaymentMethod === 'function' ? detectPaymentMethod(r) : (r.method || '');
+      return `
+        <div style="animation-delay: ${Math.min(idx, 10) * 45}ms" class="stagger-item flex items-start justify-between gap-3 p-3 rounded-2xl border ${isPaid ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'}">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-extrabold text-sm text-slate-900">${formatPeriodLabel(r.periodKey)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                ${isPaid ? 'LUNAS' : 'BELUM'}
+              </span>
+              ${method ? `<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">${escapeHtml(method)}</span>` : ''}
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              ${escapeHtml(r.className)} • Tgl: ${escapeHtml(r.date || '-')}
+            </p>
+            ${r.note ? `<p class="text-[11px] text-slate-600 italic mt-0.5">${escapeHtml(r.note)}</p>` : ''}
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-extrabold text-sm ${isPaid ? 'text-emerald-700' : 'text-slate-400'}">
+              ${isPaid ? formatRupiah(r.amount) : 'Rp0'}
+            </span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  athleteHistoryModal.classList.remove('hidden');
+  athleteHistoryModal.classList.add('flex');
+}
+
+function closeAthleteHistoryModal() {
+  if (!athleteHistoryModal) return;
+  athleteHistoryModal.classList.add('hidden');
+  athleteHistoryModal.classList.remove('flex');
+}
+
+document.getElementById('btnCloseHistoryModal')?.addEventListener('click', closeAthleteHistoryModal);
+document.getElementById('btnCloseHistoryFooter')?.addEventListener('click', closeAthleteHistoryModal);
+athleteHistoryModal?.addEventListener('click', (e) => {
+  if (e.target === athleteHistoryModal) closeAthleteHistoryModal();
+});
+
+// Buka riwayat saat nama atlet diklik di Kartu Mobile atau Tabel Desktop
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-open-history]');
+  if (!trigger) return;
+  openAthleteHistoryModal(trigger.getAttribute('data-open-history'));
+});
+
+// =======================================================
+// CETAK LAPORAN PDF PER KELAS (mode: 'ALL' | 'UNPAID')
+// =======================================================
+function generateClassReportPDF(className, mode = 'ALL') {
+  if (!window.jspdf) {
+    alert('Library PDF (jsPDF) belum termuat. Pastikan koneksi internet aktif.');
+    return;
+  }
+
+  const list = getCurrentAthletes() || [];
+  const members = list.filter(a => a.className === className);
+  if (members.length === 0) {
+    showToast(`Tidak ada data atlet di kelas ${className}`);
+    return;
+  }
+
+  const onlyUnpaid = mode === 'UNPAID';
+  const paid = members.filter(a => a.status === 'LUNAS');
+  const unpaid = members.filter(a => a.status !== 'LUNAS');
+
+  if (onlyUnpaid && unpaid.length === 0) {
+    showToast(`Hebat! Semua atlet di kelas ${className} sudah LUNAS 🎉`);
+    return;
+  }
+
+  const totalCollected = paid.reduce((sum, a) => sum + (Number(a.amount) || 0), 0);
+  const periodLabel = formatPeriodLabel(getPeriodKey());
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+  const pageW = 210;
+  const marginX = 12;
+  const contentW = pageW - marginX * 2;
+  let y = 12;
+
+  function drawPageHeader() {
+    // Warna header: Merah rose jika khusus tunggakan, Biru sky jika lengkap
+    if (onlyUnpaid) {
+      doc.setFillColor(190, 18, 60); // rose-700
+    } else {
+      doc.setFillColor(12, 74, 110); // sky-900
+    }
+    doc.rect(0, 0, pageW, 24, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(13);
+    doc.text('MARABUNTA SWIMMING CLUB', marginX, 10);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    const subtitle = onlyUnpaid
+      ? `DAFTAR TUNGGAKAN SPP (BELUM LUNAS) — ${className.toUpperCase()}`
+      : `LAPORAN STATUS SPP PER KELAS — ${className.toUpperCase()}`;
+    doc.text(subtitle, marginX, 16);
+    doc.text(`Periode: ${periodLabel}`, pageW - marginX, 10, { align: 'right' });
+    doc.text(`Cetak: ${getTodayFormatted()}`, pageW - marginX, 16, { align: 'right' });
+    y = 32;
+  }
+
+  function checkPageBreak(needed = 8) {
+    if (y + needed > 282) {
+      doc.addPage();
+      y = 16;
+    }
+  }
+
+  function clip(text, maxLen) {
+    const s = String(text || '-');
+    return s.length > maxLen ? s.slice(0, maxLen - 2) + '..' : s;
+  }
+
+  drawPageHeader();
+
+  // --- Kotak Ringkasan KPI ---
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(226, 232, 240);
+  doc.roundedRect(marginX, y, contentW, 18, 2, 2, 'FD');
+
+  const kpis = onlyUnpaid
+    ? [
+        { label: 'TOTAL ATLET', val: `${members.length} Orang`, color: [30, 41, 59] },
+        { label: 'BELUM LUNAS', val: `${unpaid.length} Orang`, color: [225, 29, 72] },
+        { label: 'SUDAH LUNAS', val: `${paid.length} Orang`, color: [5, 150, 105] },
+        { label: 'PERSENTASE LUNAS', val: `${Math.round((paid.length / members.length) * 100)}%`, color: [3, 105, 161] }
+      ]
+    : [
+        { label: 'TOTAL ATLET', val: `${members.length} Orang`, color: [30, 41, 59] },
+        { label: 'SUDAH LUNAS', val: `${paid.length} Orang`, color: [5, 150, 105] },
+        { label: 'BELUM LUNAS', val: `${unpaid.length} Orang`, color: [225, 29, 72] },
+        { label: 'TOTAL TERKUMPUL', val: formatRupiah(totalCollected), color: [3, 105, 161] }
+      ];
+
+  const colW = contentW / 4;
+  kpis.forEach((k, i) => {
+    const x = marginX + i * colW + 4;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(100, 116, 139);
+    doc.text(k.label, x, y + 6.5);
+    doc.setFontSize(10.5);
+    doc.setTextColor(...k.color);
+    doc.text(k.val, x, y + 13.5);
+  });
+  y += 25;
+
+  function drawSectionTable(title, rows, badgeColor) {
+    checkPageBreak(18);
+
+    doc.setFillColor(...badgeColor);
+    doc.roundedRect(marginX, y, contentW, 7, 1.5, 1.5, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.5);
+    doc.text(`${title} (${rows.length} Atlet)`, marginX + 3, y + 4.8);
+    y += 9;
+
+    if (rows.length === 0) {
+      doc.setTextColor(100, 116, 139);
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8);
+      doc.text('Tidak ada data pada bagian ini.', marginX + 2, y + 3);
+      y += 10;
+      return;
+    }
+
+    const cols = [
+      { label: 'No', x: marginX + 2 },
+      { label: 'Nama Atlet', x: marginX + 12 },
+      { label: 'Nominal', x: marginX + 86 },
+      { label: 'Tgl Bayar', x: marginX + 114 },
+      { label: 'Metode', x: marginX + 136 },
+      { label: 'Catatan', x: marginX + 154 }
+    ];
+
+    doc.setFillColor(241, 245, 249);
+    doc.rect(marginX, y, contentW, 6.5, 'F');
+    doc.setTextColor(51, 65, 85);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    cols.forEach(c => doc.text(c.label, c.x, y + 4.4));
+    y += 6.5;
+
+    rows.forEach((a, idx) => {
+      checkPageBreak(6.5);
+      if (idx % 2 === 1) {
+        doc.setFillColor(248, 250, 252);
+        doc.rect(marginX, y, contentW, 6, 'F');
+      }
+      doc.setTextColor(30, 41, 59);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+
+      const method = typeof detectPaymentMethod === 'function' ? detectPaymentMethod(a) : (a.method || '');
+      doc.text(String(idx + 1), cols[0].x, y + 4.1);
+      doc.setFont('helvetica', 'bold');
+      doc.text(clip(a.name, 38), cols[1].x, y + 4.1);
+      doc.setFont('helvetica', 'normal');
+      doc.text(a.status === 'LUNAS' ? formatRupiah(a.amount) : 'Rp0', cols[2].x, y + 4.1);
+      doc.text(clip(a.date || '-', 12), cols[3].x, y + 4.1);
+      doc.text(clip(method || '-', 9), cols[4].x, y + 4.1);
+      doc.text(clip(a.note || '-', 20), cols[5].x, y + 4.1);
+
+      doc.setDrawColor(226, 232, 240);
+      doc.line(marginX, y + 6, pageW - marginX, y + 6);
+      y += 6;
+    });
+
+    y += 7;
+  }
+
+  // Jika mode 'UNPAID', hanya gambar tabel Belum Lunas saja
+  if (!onlyUnpaid) {
+    drawSectionTable('SUDAH MEMBAYAR (LUNAS)', paid, [5, 150, 105]);
+  }
+  drawSectionTable('BELUM MEMBAYAR (BELUM LUNAS)', unpaid, [225, 29, 72]);
+
+  // Footer tanda tangan
+  checkPageBreak(22);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(71, 85, 105);
+  doc.text(`Malang, ${getTodayFormatted()}`, pageW - marginX - 20, y + 4, { align: 'center' });
+  doc.setFont('helvetica', 'bold');
+  doc.text('Pengurus / Bendahara', pageW - marginX - 20, y + 20, { align: 'center' });
+
+  const safeClass = className.replace(/\s+/g, '_');
+  const filePrefix = onlyUnpaid ? 'Tunggakan_SPP' : 'Laporan_SPP';
+  doc.save(`${filePrefix}_${safeClass}_${getPeriodKey()}.pdf`);
+  showToast(
+    onlyUnpaid
+      ? `PDF Tunggakan ${className} berhasil diunduh!`
+      : `Laporan PDF ${className} berhasil diunduh!`
+  );
+}
